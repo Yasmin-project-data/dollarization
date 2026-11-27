@@ -129,3 +129,19 @@ Significant in both OLS and GLS: dollarization(t-1) (GLS p = 0.0003), scaled dep
 USD purchases(t-1) (0.326, p = 0.003). Not significant: spread, inflation, Brent.
 Normality: Jarque-Bera p = 0.000; with an event dummy for 2019-06 p = 0.451 (dummy 3.29 pp, p = 0.0001).
 Non-normality is caused by one month (June 2019, early presidential election).
+
+## Scenario analysis (src/scenarios.py, outputs/scenarios.csv)
+Final model estimated on 2016-02 to 2026-08 (n = 127); 12 months ahead from 2026-08 (19.17%).
+Level 1, exchange rate: 10th / 50th / 90th percentile of 12-month changes of the end-of-month USD/KZT since 2016:
+-5.0% / +4.1% / +14.7% a year, spread evenly over 12 months.
+Level 2, USD buying: 10th / 50th / 90th percentile of the last 36 months: 0.37 / 0.65 / 1.02% of deposits per month.
+Spread, inflation, Brent held at last values. 80% intervals from 1,000 bootstrap paths of model errors.
+Result (dollarization in 2027-08): from 15.9% (strong tenge, low buying) to 19.8% (weak tenge, high buying).
+Dollarization falls in 8 of 9 scenarios; it rises only with a weak tenge and high USD buying (+0.66 pp).
+No amber or red months: gradual moves never exceed 0.60 pp a month; signals react to sudden shocks -> stress scenario added.
+
+Stress scenario: largest one-month weakening since 2016 (+17.6%, 2020-03) in the first month, then the baseline.
+Dollarization jumps by about 2 pp in month 1 -> amber in all three USD-buying cases, no red (the jump is revaluation).
+After 12 months: 18.7% / 19.4% / 20.4% (low / normal / high buying).
+Limitation: USD buying is held at normal ranges during the shock; panic buying (as in real shocks) is not modelled.
+
