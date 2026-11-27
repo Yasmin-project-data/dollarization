@@ -97,3 +97,35 @@ Part A, explanation: X (depreciation, spread, inflation, Brent) -> USD purchases
 indirect effect = a*b, 95% bootstrap interval (2,000 draws), data up to 2024-06.
 Part B, forecasting: M2 vs M2 + purchases of the previous month (the latest month published at nowcast time).
 Rule: lowest RMSE on validation 2022-07 to 2024-06; test opened only for the chosen model.
+
+### Results
+USD purchases: one outlier replaced (2019-06).
+
+Part A, mediation (2016-02 to 2024-06, n = 101): purchases -> dollarization b = 0.553 (p < 0.001);
+R-squared of the dollarization equation 0.534 with purchases (0.411 without).
+| Variable | a: X -> purchases (p) | Indirect a*b [95% CI] | Direct (p) |
+|---|---|---|---|
+| Depreciation (scaled) | -0.047 (0.725) | -0.026 [-0.165, 0.154] | 1.006 (<0.001) |
+| Rate spread | -0.047 (0.358) | -0.026 [-0.079, 0.032] | -0.052 (0.395) |
+| Inflation yoy | -0.073 (0.001) | -0.041 [-0.076, -0.010] significant | 0.041 (0.113) |
+| Log Brent (lag 1) | 0.614 (0.030) | 0.340 [-0.071, 0.643] | -0.039 (0.920) |
+Inflation acts through USD purchases; its indirect and direct effects have opposite signs and offset each other,
+which explains why it was insignificant in M2 (suppression).
+
+Part B, forecasting: chosen on validation: M2 + USD purchases (previous month), RMSE 0.600 vs M2 0.621 vs naive 0.629.
+Test: RMSE 0.503 vs naive 0.521 (ratio 0.966), MAE 0.373 vs 0.438 (ratio 0.853), better in 18 of 26 months, DM p = 0.868.
+
+## Autocorrelation and normality (no HAC)
+Candidates (script src/revision_autocorr.py): A; A + dy lag 4; A with purchases not cleaned; A with AR(4) errors (GLS).
+In-sample: lag 4 and AR(4) errors remove autocorrelation (Ljung-Box(4) p = 0.135 and 0.918), A does not (p = 0.017).
+Validation RMSE: A not cleaned 0.598, A 0.600, naive 0.629, GLS 0.667, A + lag 4 0.745.
+Models that remove autocorrelation forecast worse -> autocorrelation at lag 4 is not used for forecasting.
+FINAL FORECAST MODEL: M2 + USD purchases of the previous month, purchases NOT cleaned (2019-06 spike kept:
+early presidential election, a real event). Test: RMSE 0.500 vs naive 0.521 (ratio 0.960), MAE 0.373 vs 0.438 (0.853),
+better in 18 of 26 months, DM p = 0.838.
+
+Inference without HAC: same model by GLS with AR(4) errors (rho = -0.165, -0.142, 0.013, -0.285).
+Significant in both OLS and GLS: dollarization(t-1) (GLS p = 0.0003), scaled depreciation (1.053, p < 0.001),
+USD purchases(t-1) (0.326, p = 0.003). Not significant: spread, inflation, Brent.
+Normality: Jarque-Bera p = 0.000; with an event dummy for 2019-06 p = 0.451 (dummy 3.29 pp, p = 0.0001).
+Non-normality is caused by one month (June 2019, early presidential election).

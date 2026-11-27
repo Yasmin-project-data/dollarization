@@ -1,0 +1,7 @@
+test,p-value,problem at 5%
+Breusch-Godfrey (4),0.013288592298647303,True
+Breusch-Godfrey (12),0.06630433637354606,False
+Ljung-Box (12),0.21752527919794,False
+Breusch-Pagan,0.6199215647234915,False
+Jarque-Bera,1.9251950156047394e-07,True
+CUSUM,0.9994934763868899,False
