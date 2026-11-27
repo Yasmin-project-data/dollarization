@@ -73,3 +73,27 @@ Several models are within 2 AIC points (e.g. Brent with 2 lags: 274.42), so the 
 BIC prefers it clearly (next best +3.8, Brent with 2 lags +5.7).
 Consistent with ACF/PACF: only lag 1 of d_dollarization is significant.
 Original model (3,1,1,2,2) needed more lags mainly to fit shock-and-reversal patterns that cleaning removed.
+
+## Model estimation: ARDL(1,0,0,0,0), error-correction form
+Sample 2016-02 to 2024-06, n = 101. Full results: outputs/revision_diagnostics.csv, outputs/revision_coefficients.csv.
+
+Diagnostics: Breusch-Godfrey(4) p = 0.576, Ljung-Box(12) p = 0.739, Breusch-Pagan p = 0.076,
+Jarque-Bera p < 0.001, CUSUM p = 0.987. Residual ACF: no significant lags.
+Standard errors: plain OLS (no heteroskedasticity at 5%; original model had BP p < 0.001 and needed HAC).
+HAC (4 lags) reported as a check: same variables significant.
+Non-normal residuals (fat tails from a few months: mid-2019, late 2021, early 2022); acceptable with n = 101.
+
+Coefficients: depreciation 0.227 (p < 0.001), alpha -0.032 (p = 0.005, half-life 21 months);
+spread, inflation, Brent not significant.
+Bounds test (PSS 2001, case III, k = 4): F = 9.28 > I(1) bound at 1% (5.06) -> level relationship;
+t = -2.87, inconclusive at 5%. Moderate-to-strong evidence of a long-run relationship.
+Long-run effect of depreciation: 7.07 (t = 2.41).
+
+## New variable: households' net USD purchases (pre-specified before running)
+Source: NBK exchange office statistics, 2016-01 to 2026-10 (data/processed/fx_purchases.csv).
+Variable: net USD purchases as % of total deposits of the previous month; cleaned with the same 3*IQR rule.
+Idea (instructor feedback): insignificant drivers may act through a third variable.
+Part A, explanation: X (depreciation, spread, inflation, Brent) -> USD purchases -> dollarization;
+indirect effect = a*b, 95% bootstrap interval (2,000 draws), data up to 2024-06.
+Part B, forecasting: M2 vs M2 + purchases of the previous month (the latest month published at nowcast time).
+Rule: lowest RMSE on validation 2022-07 to 2024-06; test opened only for the chosen model.
