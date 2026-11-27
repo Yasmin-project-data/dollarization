@@ -145,3 +145,24 @@ Dollarization jumps by about 2 pp in month 1 -> amber in all three USD-buying ca
 After 12 months: 18.7% / 19.4% / 20.4% (low / normal / high buying).
 Limitation: USD buying is held at normal ranges during the shock; panic buying (as in real shocks) is not modelled.
 
+## Deposit calculator (src/deposit_calculator.py, outputs/deposit_history.csv, outputs/deposit_calculator.csv)
+History: one-year deposits opened 2016-01 to 2025-08 (n = 116), average NBK rates, end-of-month USD/KZT.
+Tenge deposit won in 69% of months; average nominal return 11.2% vs 5.6%; average real return +1.7% vs -3.3%;
+real return below zero in 16% vs 63% of months; USD deposit range -12.9% to +21.5%.
+USD deposit won mainly before tenge shocks (deposits opened in 2018, early 2019, 2021).
+Interpretation: households hold dollars as insurance against rare devaluations, at an average cost of about 5.6 pp a year.
+Now (2026-08): tenge 14.6%, USD 0.9%; break-even weakening 13.6% a year (exceeded in 11% of past 12-month periods).
+Calculator, 1,000,000 KZT: tenge deposit better in the strengthening and baseline scenarios; USD deposit better by
+11,109 KZT in the p90 weakening scenario and by 84,363 KZT in the stress scenario.
+Assumptions: market-average rates fixed at opening, no taxes or deposit-insurance limits, not financial advice.
+
+## Rolling-origin backtest, interval coverage, asymmetric loss (src/backtest.py)
+Model re-estimated each month on cleaned data up to the previous month; real-time inputs from raw data.
+Period 2019-01 to 2026-08, 92 months.
+RMSE 0.923 vs naive 1.120 (ratio 0.824); MAE 0.650 vs 0.777 (ratio 0.837); better in 58 of 92 months;
+DM p = 0.137 (squared), 0.412 (asymmetric). Seasonal naive: RMSE ratio 3.96.
+By year (RMSE ratio): 2019 1.04, 2020 0.60, 2021 0.92, 2022 0.91, 2023 0.76, 2024 0.70, 2025 1.57, 2026 0.57.
+Worse in 2019 (June 2019 election) and 2025 (months of tenge appreciation).
+Coverage: 80% interval 79% of months, 95% interval 91% (width 1.88 and 3.41 pp; intervals from empirical residual quantiles).
+Asymmetric loss (missed rise weighted w): model/naive = 0.837 (w=1), 0.875 (2), 0.899 (3, main), 0.927 (5).
+Caveat: specification chosen on data up to 2024-06, which overlaps the backtest; the strict test remains 2024-07 to 2026-08.
