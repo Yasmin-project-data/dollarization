@@ -284,8 +284,8 @@ para("Endterm report, Stage A. Data Analysis and Economic Forecasting, KBTU Busi
      size=12, after=2)
 para("Team: Yasmin Pipilova, Gulzat Maratova", size=11, after=2)
 para(f"Data to {art['meta']['data_last_month']}. Numbers built {art['meta']['generated_at'][:10]}.", size=10, after=2)
-para("Repository: https://github.com/Yasmin-project-data/dollarization (branch endterm). The repository is private: "
-     "TEAM TO CONFIRM that the instructor has read access.", size=10, after=8)
+para("Repository (public): https://github.com/Yasmin-project-data/dollarization, branch endterm. The default branch "
+     "main still shows the first-term version; the work described here is on the branch endterm.", size=10, after=8)
 callout("DRAFT prepared with AI assistance (Claude Code, Anthropic). The team rewrites it in its own words and "
         "checks every number before submission. Use of AI is described in Appendix C and in AI_USE.md. "
         "Items the team still has to confirm are listed in section 10.")
