@@ -1,7 +1,6 @@
-test,p-value,problem at 5%
-Breusch-Godfrey (4),0.013288592298647303,True
-Breusch-Godfrey (12),0.06630433637354606,False
-Ljung-Box (12),0.21752527919794,False
-Breusch-Pagan,0.6199215647234915,False
-Jarque-Bera,1.9251950156047394e-07,True
-CUSUM,0.9994934763868899,False
+test,H0,p-value,problem at 5%
+Breusch-Godfrey (4),no autocorrelation,0.009909394483771308,True
+Ljung-Box (12),no autocorrelation,0.04368281360943198,True
+Breusch-Pagan,homoskedastic,0.19056816627485382,False
+Jarque-Bera,normal residuals,0.00027368154595745563,True
+CUSUM,stable coefficients,0.9920881433848598,False
