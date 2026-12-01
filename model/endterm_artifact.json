@@ -1,0 +1,1932 @@
+{
+ "meta": {
+  "generated_at": "2026-12-01T10:51:36+00:00",
+  "git_commit": null,
+  "data_last_month": "2026-08",
+  "sources": {
+   "NBK, household deposits by currency": {
+    "retrieved": "2026-10-04"
+   },
+   "NBK official USD/KZT rate (API)": {
+    "retrieved": "2026-10-04"
+   },
+   "NBK, household deposit interest rates": {
+    "retrieved": "2026-10-04"
+   },
+   "Bureau of National Statistics (Taldau), CPI": {
+    "retrieved": "2026-10-04"
+   },
+   "IMF via FRED, Brent crude (POILBREUSDM)": {
+    "retrieved": "2026-10-04"
+   },
+   "NBK, purchase and sale of cash foreign currency by exchange offices": {
+    "retrieved": "TO CONFIRM (team: add the download date)"
+   }
+  },
+  "note": "Every number in 'numbers' has a row in ledger/evidence_ledger.csv."
+ },
+ "numbers": {
+  "dollarization_latest": 19.1706,
+  "dollarization_change": -0.09110000000000085,
+  "usd_kzt_last": 464.77,
+  "deposit_rate_kzt": 14.6,
+  "deposit_rate_fx": 0.9,
+  "breakeven_change": 13.577799801783952,
+  "forecast_naive_rate": 464.77,
+  "forecast_drift12_rate": 401.1051229249453,
+  "forecast_drift60_rate": 472.99528739436954,
+  "forecast_ar1_rate": 480.3087679722187,
+  "forecast_origin": "2026-08",
+  "forecast_target": "2027-08",
+  "depreciation_p90": 14.678838060461574,
+  "depreciation_median": 4.073039739595363,
+  "depreciation_stress": 21.93886418424118,
+  "fx_naive_rmse": 8.188126638243041,
+  "fx_best_other_ratio": 1.2908257800438594,
+  "fx_naive_coverage": 79.01234567901234,
+  "fx_origins": 116,
+  "regret_mean_tengegoal_tenge": 1.1690012349407526,
+  "regret_worst_tengegoal_tenge": 11.442119317646338,
+  "regret_mean_tengegoal_usd": 6.75774718242718,
+  "regret_worst_tengegoal_usd": 27.2214301630334,
+  "regret_mean_usdgoal_tenge": 1.0200534115684852,
+  "regret_worst_usdgoal_tenge": 9.583572781812457,
+  "regret_mean_usdgoal_usd": 6.9707372560063705,
+  "regret_worst_usdgoal_usd": 31.54211545495622,
+  "tenge_won_share": 68.96551724137932,
+  "threshold_pp": 0.5983400000000025,
+  "threshold_const_pp": 0.4392999999999987,
+  "treasury_signal": "green",
+  "nowcast_rmse_ratio": 0.8238395809621586,
+  "nowcast_dm_p": 0.1371668692851827,
+  "nowcast_months": 92,
+  "nowcast_coverage80": 79.34782608695652
+ },
+ "decision": {
+  "status": "DRAFT written with AI help: the team must confirm every choice and rewrite the text in its own words (see AI_USE.md, entry D01)",
+  "primary": {
+   "decision_maker": "A Kazakhstani household with free savings (the example used is 1,000,000 tenge) that has to choose the currency of a deposit.",
+   "decision": "Put a 12-month deposit in tenge or in US dollars (or split it) when the previous deposit matures.",
+   "date": "After the National Bank base-rate decision of 4 December 2026, when banks reprice deposits. TEAM TO CONFIRM the date from the National Bank calendar.",
+   "without_product": "Compare the headline rates of the banks and rely on the feeling that the dollar is safer. Nobody tells them how large a depreciation they are betting on.",
+   "change": "Open the dollar deposit only if the depreciation they must expect to break even ({breakeven_pct}% over 12 months today) is smaller than the depreciation they consider plausible. Past anchor: the tenge weakened by more than {p90_pct}% in only one 12-month window out of ten since 2016.",
+   "cost_of_error": "Regret = what the household loses compared with the better deposit, in percent of the amount. In the backtest the rule 'always tenge' lost on average {regret_tenge}% of the amount and 'always dollars' {regret_usd}%; in the worst window the wrong choice cost {worst_tenge}% (tenge deposit when the dollar won) and {worst_usd}% (dollar deposit when the tenge won).",
+   "who_benefits": "The household if it stops overpaying for 'safety'. Banks that fund themselves with dollar deposits could be worse off if households move to tenge deposits."
+  },
+  "secondary": {
+   "decision_maker": "The treasury of a commercial bank (foreign-currency liquidity).",
+   "decision": "Raise the foreign-currency liquidity buffer this month or not.",
+   "rule": "Red signal: dollarization rises by more than {threshold_pp} pp in a month and by more than {threshold_const_pp} pp at a constant exchange rate; amber: only the first condition; green otherwise.",
+   "status": "Secondary view. Its evidence (nowcast of dollarization, one month ahead) is separate from the household evidence (exchange rate, 12 months ahead)."
+  },
+  "levels_of_evidence": {
+   "established": "Published data: deposits, rates, exchange rate, prices (National Bank, Bureau of National Statistics, FRED).",
+   "estimated": "Backtests and model coefficients: associations in 2016-2026, not proof of cause.",
+   "assumed": "The household example (amount, 12 months, average rates instead of a bank's offer, no spread or tax); the loss function (regret); the decision date."
+  }
+ },
+ "household": {
+  "defaults": {
+   "amount_kzt": 1000000,
+   "months": 12
+  },
+  "scenario_table": [
+   {
+    "scenario": "Tenge strengthens (p10)",
+    "tenge change, %": -5.002318363206215,
+    "tenge deposit, KZT": 1146000.0,
+    "USD deposit, KZT": 958526.6077152492,
+    "better": "tenge",
+    "difference, KZT": 187473.3922847508,
+    "tenge deposit real, KZT": 1042554.6044797098,
+    "USD deposit real, KZT": 872003.7769544934
+   },
+   {
+    "scenario": "Baseline (median)",
+    "tenge change, %": 4.073039739595363,
+    "tenge deposit, KZT": 1146000.0,
+    "USD deposit, KZT": 1050096.970972517,
+    "better": "tenge",
+    "difference, KZT": 95903.02902748296,
+    "tenge deposit real, KZT": 1042554.6044797098,
+    "USD deposit real, KZT": 955308.4050938864
+   },
+   {
+    "scenario": "Tenge weakens (p90)",
+    "tenge change, %": 14.678838060461574,
+    "tenge deposit, KZT": 1146000.0,
+    "USD deposit, KZT": 1157109.476030057,
+    "better": "USD",
+    "difference, KZT": 11109.476030057063,
+    "tenge deposit real, KZT": 1042554.6044797098,
+    "USD deposit real, KZT": 1052661.2671223737
+   },
+   {
+    "scenario": "STRESS: shock in month 1",
+    "tenge change, %": 21.93886418424118,
+    "tenge deposit, KZT": 1146000.0,
+    "USD deposit, KZT": 1230363.1396189933,
+    "better": "USD",
+    "difference, KZT": 84363.13961899327,
+    "tenge deposit real, KZT": 1042554.6044797098,
+    "USD deposit real, KZT": 1119302.5797485982
+   }
+  ],
+  "history": [
+   {
+    "period": "2016-01-01",
+    "KZT deposit, %": 8.8,
+    "USD deposit in tenge, %": -7.635599485255873,
+    "tenge weakening over the year, %": -10.67272677490897,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-02-01",
+    "KZT deposit, %": 11.2,
+    "USD deposit in tenge, %": -7.997227145389041,
+    "tenge weakening over the year, %": -10.676919558630138,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-03-01",
+    "KZT deposit, %": 11.8,
+    "USD deposit in tenge, %": -5.579516702617616,
+    "tenge weakening over the year, %": -8.240541013233827,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-04-01",
+    "KZT deposit, %": 11.8,
+    "USD deposit in tenge, %": -1.2642373191723344,
+    "tenge weakening over the year, %": -4.046877861197595,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-05-01",
+    "KZT deposit, %": 12.1,
+    "USD deposit in tenge, %": -4.800017818430202,
+    "tenge weakening over the year, %": -7.572832833427379,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-06-01",
+    "KZT deposit, %": 11.2,
+    "USD deposit in tenge, %": -2.386655649659175,
+    "tenge weakening over the year, %": -5.137663410747495,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-07-01",
+    "KZT deposit, %": 11.9,
+    "USD deposit in tenge, %": -4.73755003548616,
+    "tenge weakening over the year, %": -7.242015613910569,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-08-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": 1.6007729069561494,
+    "tenge weakening over the year, %": -1.262611363502275,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-09-01",
+    "KZT deposit, %": 11.2,
+    "USD deposit in tenge, %": 4.517642492461116,
+    "tenge weakening over the year, %": 1.8690472636073263,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-10-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": 2.8539730134932384,
+    "tenge weakening over the year, %": 0.1499250374812577,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-11-01",
+    "KZT deposit, %": 12.5,
+    "USD deposit in tenge, %": 0.0774228621804207,
+    "tenge weakening over the year, %": -2.553629150749337,
+    "winner": "KZT"
+   },
+   {
+    "period": "2016-12-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": 2.3044735815656026,
+    "tenge weakening over the year, %": -0.2880374448678391,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-01-01",
+    "KZT deposit, %": 12.3,
+    "USD deposit in tenge, %": 1.102188505747126,
+    "tenge weakening over the year, %": -1.1708812260536328,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-02-01",
+    "KZT deposit, %": 11.8,
+    "USD deposit in tenge, %": 4.435088168464185,
+    "tenge weakening over the year, %": 1.9873907895157967,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-03-01",
+    "KZT deposit, %": 12.1,
+    "USD deposit in tenge, %": 3.6461609326852606,
+    "tenge weakening over the year, %": 1.1182057879856266,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-04-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": 6.7934160305343605,
+    "tenge weakening over the year, %": 4.087150127226469,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-05-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": 8.583600552645954,
+    "tenge weakening over the year, %": 6.246184493782736,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-06-01",
+    "KZT deposit, %": 12.1,
+    "USD deposit in tenge, %": 8.543781496920278,
+    "tenge weakening over the year, %": 6.103403222795989,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-07-01",
+    "KZT deposit, %": 11.9,
+    "USD deposit in tenge, %": 8.662049335863365,
+    "tenge weakening over the year, %": 6.21901205851747,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-08-01",
+    "KZT deposit, %": 11.9,
+    "USD deposit in tenge, %": 10.864066328054967,
+    "tenge weakening over the year, %": 8.583806393785487,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-09-01",
+    "KZT deposit, %": 11.9,
+    "USD deposit in tenge, %": 8.54110612855008,
+    "tenge weakening over the year, %": 6.412849145637334,
+    "winner": "KZT"
+   },
+   {
+    "period": "2017-10-01",
+    "KZT deposit, %": 11.5,
+    "USD deposit in tenge, %": 12.661541916167662,
+    "tenge weakening over the year, %": 10.344311377245518,
+    "winner": "USD"
+   },
+   {
+    "period": "2017-11-01",
+    "KZT deposit, %": 10.3,
+    "USD deposit in tenge, %": 14.314067730164926,
+    "tenge weakening over the year, %": 11.962847923765851,
+    "winner": "USD"
+   },
+   {
+    "period": "2017-12-01",
+    "KZT deposit, %": 10.5,
+    "USD deposit in tenge, %": 18.03574760027684,
+    "tenge weakening over the year, %": 15.607980019859792,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-01-01",
+    "KZT deposit, %": 10.7,
+    "USD deposit in tenge, %": 20.49148962565517,
+    "tenge weakening over the year, %": 18.013212170083428,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-02-01",
+    "KZT deposit, %": 10.3,
+    "USD deposit in tenge, %": 20.394571356846967,
+    "tenge weakening over the year, %": 18.38207606376301,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-03-01",
+    "KZT deposit, %": 10.1,
+    "USD deposit in tenge, %": 21.542119317646332,
+    "tenge weakening over the year, %": 19.393044516352,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-04-01",
+    "KZT deposit, %": 10.3,
+    "USD deposit in tenge, %": 18.81280977845683,
+    "tenge weakening over the year, %": 16.71199388846447,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-05-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": 17.408491849880537,
+    "tenge weakening over the year, %": 15.332506728762809,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-06-01",
+    "KZT deposit, %": 10.0,
+    "USD deposit in tenge, %": 13.685959305734707,
+    "tenge weakening over the year, %": 11.566201477659188,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-07-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": 12.688733936495122,
+    "tenge weakening over the year, %": 10.805048118480954,
+    "winner": "USD"
+   },
+   {
+    "period": "2018-08-01",
+    "KZT deposit, %": 9.7,
+    "USD deposit in tenge, %": 8.531018352915275,
+    "tenge weakening over the year, %": 6.612002311311671,
+    "winner": "KZT"
+   },
+   {
+    "period": "2018-09-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": 8.579532872448814,
+    "tenge weakening over the year, %": 6.764535764453128,
+    "winner": "KZT"
+   },
+   {
+    "period": "2018-10-01",
+    "KZT deposit, %": 9.5,
+    "USD deposit in tenge, %": 7.110742097408762,
+    "tenge weakening over the year, %": 5.423958757292091,
+    "winner": "KZT"
+   },
+   {
+    "period": "2018-11-01",
+    "KZT deposit, %": 9.7,
+    "USD deposit in tenge, %": 5.515756302521013,
+    "tenge weakening over the year, %": 4.0589312648136255,
+    "winner": "KZT"
+   },
+   {
+    "period": "2018-12-01",
+    "KZT deposit, %": 9.7,
+    "USD deposit in tenge, %": 0.5037324310255054,
+    "tenge weakening over the year, %": -0.7860489328474718,
+    "winner": "KZT"
+   },
+   {
+    "period": "2019-01-01",
+    "KZT deposit, %": 9.5,
+    "USD deposit in tenge, %": 1.0438621849622851,
+    "tenge weakening over the year, %": -0.4493968621061106,
+    "winner": "KZT"
+   },
+   {
+    "period": "2019-02-01",
+    "KZT deposit, %": 9.1,
+    "USD deposit in tenge, %": 2.2300800508933127,
+    "tenge weakening over the year, %": 1.0178656629380445,
+    "winner": "KZT"
+   },
+   {
+    "period": "2019-03-01",
+    "KZT deposit, %": 9.3,
+    "USD deposit in tenge, %": 19.18169403220711,
+    "tenge weakening over the year, %": 17.88495947794968,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-04-01",
+    "KZT deposit, %": 9.7,
+    "USD deposit in tenge, %": 13.552940252395684,
+    "tenge weakening over the year, %": 12.428653715243245,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-05-01",
+    "KZT deposit, %": 9.2,
+    "USD deposit in tenge, %": 9.205884049610605,
+    "tenge weakening over the year, %": 7.910952618192302,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-06-01",
+    "KZT deposit, %": 9.3,
+    "USD deposit in tenge, %": 7.39651538643471,
+    "tenge weakening over the year, %": 6.123038919401891,
+    "winner": "KZT"
+   },
+   {
+    "period": "2019-07-01",
+    "KZT deposit, %": 9.6,
+    "USD deposit in tenge, %": 9.999999999999986,
+    "tenge weakening over the year, %": 8.695652173913038,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-08-01",
+    "KZT deposit, %": 9.2,
+    "USD deposit in tenge, %": 9.619369741392658,
+    "tenge weakening over the year, %": 8.426676302069902,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-09-01",
+    "KZT deposit, %": 9.2,
+    "USD deposit in tenge, %": 12.022962618992338,
+    "tenge weakening over the year, %": 10.804117328380158,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-10-01",
+    "KZT deposit, %": 9.1,
+    "USD deposit in tenge, %": 12.686384928192718,
+    "tenge weakening over the year, %": 11.350182735368296,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-11-01",
+    "KZT deposit, %": 9.0,
+    "USD deposit in tenge, %": 11.13764979940466,
+    "tenge weakening over the year, %": 9.711401578879242,
+    "winner": "USD"
+   },
+   {
+    "period": "2019-12-01",
+    "KZT deposit, %": 8.8,
+    "USD deposit in tenge, %": 11.915614670234543,
+    "tenge weakening over the year, %": 10.370428668870346,
+    "winner": "USD"
+   },
+   {
+    "period": "2020-01-01",
+    "KZT deposit, %": 9.2,
+    "USD deposit in tenge, %": 13.446372756071812,
+    "tenge weakening over the year, %": 11.99049630411828,
+    "winner": "USD"
+   },
+   {
+    "period": "2020-02-01",
+    "KZT deposit, %": 8.8,
+    "USD deposit in tenge, %": 10.847877197585907,
+    "tenge weakening over the year, %": 9.425347677774852,
+    "winner": "USD"
+   },
+   {
+    "period": "2020-03-01",
+    "KZT deposit, %": 9.0,
+    "USD deposit in tenge, %": -4.241481216937137,
+    "tenge weakening over the year, %": -5.2833642106203005,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-04-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": 0.8087841456882572,
+    "tenge weakening over the year, %": -0.3865769311380829,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-05-01",
+    "KZT deposit, %": 10.2,
+    "USD deposit in tenge, %": 5.119040676483433,
+    "tenge weakening over the year, %": 3.975312241823392,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-06-01",
+    "KZT deposit, %": 9.8,
+    "USD deposit in tenge, %": 7.204387985043215,
+    "tenge weakening over the year, %": 5.933189708540732,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-07-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": 2.657617224880382,
+    "tenge weakening over the year, %": 1.5406698564593313,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-08-01",
+    "KZT deposit, %": 9.8,
+    "USD deposit in tenge, %": 2.758886958177631,
+    "tenge weakening over the year, %": 1.3401252053033774,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-09-01",
+    "KZT deposit, %": 9.7,
+    "USD deposit in tenge, %": 0.1961234895578645,
+    "tenge weakening over the year, %": -0.8940420479150557,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-10-01",
+    "KZT deposit, %": 9.4,
+    "USD deposit in tenge, %": -0.2909809541420061,
+    "tenge weakening over the year, %": -1.2781989644970349,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-11-01",
+    "KZT deposit, %": 9.3,
+    "USD deposit in tenge, %": 3.3518295703871326,
+    "tenge weakening over the year, %": 2.3285441290961773,
+    "winner": "KZT"
+   },
+   {
+    "period": "2020-12-01",
+    "KZT deposit, %": 9.2,
+    "USD deposit in tenge, %": 3.6311711154952464,
+    "tenge weakening over the year, %": 2.6051199163319216,
+    "winner": "KZT"
+   },
+   {
+    "period": "2021-01-01",
+    "KZT deposit, %": 9.4,
+    "USD deposit in tenge, %": 3.185722031021632,
+    "tenge weakening over the year, %": 2.265334024798449,
+    "winner": "KZT"
+   },
+   {
+    "period": "2021-02-01",
+    "KZT deposit, %": 8.9,
+    "USD deposit in tenge, %": 13.014677953095768,
+    "tenge weakening over the year, %": 12.006618387607304,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-03-01",
+    "KZT deposit, %": 9.3,
+    "USD deposit in tenge, %": 9.383183296413232,
+    "tenge weakening over the year, %": 7.979450440684355,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-04-01",
+    "KZT deposit, %": 8.9,
+    "USD deposit in tenge, %": 5.398901227352426,
+    "tenge weakening over the year, %": 4.355347749853888,
+    "winner": "KZT"
+   },
+   {
+    "period": "2021-05-01",
+    "KZT deposit, %": 8.6,
+    "USD deposit in tenge, %": 0.7797405935966228,
+    "tenge weakening over the year, %": -0.1191867258705237,
+    "winner": "KZT"
+   },
+   {
+    "period": "2021-06-01",
+    "KZT deposit, %": 8.3,
+    "USD deposit in tenge, %": 9.695345847261503,
+    "tenge weakening over the year, %": 8.716893803034198,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-07-01",
+    "KZT deposit, %": 8.5,
+    "USD deposit in tenge, %": 13.416221374045769,
+    "tenge weakening over the year, %": 12.40458015267174,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-08-01",
+    "KZT deposit, %": 8.2,
+    "USD deposit in tenge, %": 11.049231925588398,
+    "tenge weakening over the year, %": 9.949734579790492,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-09-01",
+    "KZT deposit, %": 8.2,
+    "USD deposit in tenge, %": 13.153123311485416,
+    "tenge weakening over the year, %": 12.032795357906355,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-10-01",
+    "KZT deposit, %": 8.4,
+    "USD deposit in tenge, %": 10.32357004050477,
+    "tenge weakening over the year, %": 9.339514410807514,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-11-01",
+    "KZT deposit, %": 8.4,
+    "USD deposit in tenge, %": 8.969859823857607,
+    "tenge weakening over the year, %": 7.997878913634904,
+    "winner": "USD"
+   },
+   {
+    "period": "2021-12-01",
+    "KZT deposit, %": 8.0,
+    "USD deposit in tenge, %": 8.03419278615607,
+    "tenge weakening over the year, %": 7.176778557694519,
+    "winner": "USD"
+   },
+   {
+    "period": "2022-01-01",
+    "KZT deposit, %": 8.4,
+    "USD deposit in tenge, %": 6.861987414425008,
+    "tenge weakening over the year, %": 6.013876403199414,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-02-01",
+    "KZT deposit, %": 8.5,
+    "USD deposit in tenge, %": -3.0736860134021216,
+    "tenge weakening over the year, %": -3.84294247361322,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-03-01",
+    "KZT deposit, %": 9.9,
+    "USD deposit in tenge, %": -1.4329113924050565,
+    "tenge weakening over the year, %": -2.215189873417711,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-04-01",
+    "KZT deposit, %": 10.6,
+    "USD deposit in tenge, %": 2.382974147587258,
+    "tenge weakening over the year, %": 1.5704108607016432,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-05-01",
+    "KZT deposit, %": 11.0,
+    "USD deposit in tenge, %": 5.44388965581788,
+    "tenge weakening over the year, %": 4.607033388708204,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-06-01",
+    "KZT deposit, %": 11.4,
+    "USD deposit in tenge, %": -1.5732691149909717,
+    "tenge weakening over the year, %": -2.354433645824372,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-07-01",
+    "KZT deposit, %": 11.8,
+    "USD deposit in tenge, %": -6.13001320505564,
+    "tenge weakening over the year, %": -6.875013100253613,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-08-01",
+    "KZT deposit, %": 12.0,
+    "USD deposit in tenge, %": -0.5355778679769441,
+    "tenge weakening over the year, %": -1.4227729117709975,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-09-01",
+    "KZT deposit, %": 12.2,
+    "USD deposit in tenge, %": 0.288485814338757,
+    "tenge weakening over the year, %": -0.5074545492671168,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-10-01",
+    "KZT deposit, %": 12.6,
+    "USD deposit in tenge, %": 1.9522119914346716,
+    "tenge weakening over the year, %": 1.042826552462528,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-11-01",
+    "KZT deposit, %": 13.0,
+    "USD deposit in tenge, %": -1.21630126166129,
+    "tenge weakening over the year, %": -2.000298870695727,
+    "winner": "KZT"
+   },
+   {
+    "period": "2022-12-01",
+    "KZT deposit, %": 13.3,
+    "USD deposit in tenge, %": -0.864359667134984,
+    "tenge weakening over the year, %": -1.748622068518313,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-01-01",
+    "KZT deposit, %": 13.699999999999998,
+    "USD deposit in tenge, %": -1.775230474865186,
+    "tenge weakening over the year, %": -2.5547921377630844,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-02-01",
+    "KZT deposit, %": 13.5,
+    "USD deposit in tenge, %": 1.3874938771875067,
+    "tenge weakening over the year, %": 0.4831455670837536,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-03-01",
+    "KZT deposit, %": 13.5,
+    "USD deposit in tenge, %": 0.5142818881820999,
+    "tenge weakening over the year, %": -0.2834505077558447,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-04-01",
+    "KZT deposit, %": 13.900000000000002,
+    "USD deposit in tenge, %": -1.856785548865214,
+    "tenge weakening over the year, %": -2.635699949271042,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-05-01",
+    "KZT deposit, %": 13.8,
+    "USD deposit in tenge, %": 0.2836897199606447,
+    "tenge weakening over the year, %": -0.5122125794041255,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-06-01",
+    "KZT deposit, %": 14.000000000000002,
+    "USD deposit in tenge, %": 4.750432695483675,
+    "tenge weakening over the year, %": 3.8160879043445775,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-07-01",
+    "KZT deposit, %": 13.900000000000002,
+    "USD deposit in tenge, %": 7.958389790452158,
+    "tenge weakening over the year, %": 6.995430912241996,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-08-01",
+    "KZT deposit, %": 13.900000000000002,
+    "USD deposit in tenge, %": 5.31481232662967,
+    "tenge weakening over the year, %": 4.3754334257974925,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-09-01",
+    "KZT deposit, %": 14.000000000000002,
+    "USD deposit in tenge, %": 1.9122536725187933,
+    "tenge weakening over the year, %": 1.0032246506628484,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-10-01",
+    "KZT deposit, %": 14.000000000000002,
+    "USD deposit in tenge, %": 4.445302731684553,
+    "tenge weakening over the year, %": 3.5136796151482352,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-11-01",
+    "KZT deposit, %": 13.900000000000002,
+    "USD deposit in tenge, %": 12.364610290593811,
+    "tenge weakening over the year, %": 11.362349148259486,
+    "winner": "KZT"
+   },
+   {
+    "period": "2023-12-01",
+    "KZT deposit, %": 13.699999999999998,
+    "USD deposit in tenge, %": 16.211690425906355,
+    "tenge weakening over the year, %": 15.175114396339318,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-01-01",
+    "KZT deposit, %": 14.000000000000002,
+    "USD deposit in tenge, %": 16.909547716268357,
+    "tenge weakening over the year, %": 15.866746993328418,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-02-01",
+    "KZT deposit, %": 13.6,
+    "USD deposit in tenge, %": 12.118811903126447,
+    "tenge weakening over the year, %": 11.11874321419868,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-03-01",
+    "KZT deposit, %": 13.8,
+    "USD deposit in tenge, %": 13.691476789471334,
+    "tenge weakening over the year, %": 12.67738036617576,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-04-01",
+    "KZT deposit, %": 13.699999999999998,
+    "USD deposit in tenge, %": 17.101051105472997,
+    "tenge weakening over the year, %": 16.056542225444016,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-05-01",
+    "KZT deposit, %": 13.6,
+    "USD deposit in tenge, %": 15.876546235302037,
+    "tenge weakening over the year, %": 14.842959598911843,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-06-01",
+    "KZT deposit, %": 13.6,
+    "USD deposit in tenge, %": 11.371804606965586,
+    "tenge weakening over the year, %": 10.37839901582318,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-07-01",
+    "KZT deposit, %": 13.5,
+    "USD deposit in tenge, %": 15.96803332141279,
+    "tenge weakening over the year, %": 14.93363064560238,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-08-01",
+    "KZT deposit, %": 13.5,
+    "USD deposit in tenge, %": 12.822469530552482,
+    "tenge weakening over the year, %": 11.8161244108548,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-09-01",
+    "KZT deposit, %": 13.4,
+    "USD deposit in tenge, %": 15.545585626943192,
+    "tenge weakening over the year, %": 14.51495106733718,
+    "winner": "USD"
+   },
+   {
+    "period": "2024-10-01",
+    "KZT deposit, %": 13.3,
+    "USD deposit in tenge, %": 9.49751868154365,
+    "tenge weakening over the year, %": 8.520831200737033,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-11-01",
+    "KZT deposit, %": 13.2,
+    "USD deposit in tenge, %": 1.1585560032862263,
+    "tenge weakening over the year, %": 0.2562497554868592,
+    "winner": "KZT"
+   },
+   {
+    "period": "2024-12-01",
+    "KZT deposit, %": 13.2,
+    "USD deposit in tenge, %": -3.141473430874442,
+    "tenge weakening over the year, %": -4.005424609389918,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-01-01",
+    "KZT deposit, %": 13.5,
+    "USD deposit in tenge, %": -2.6480549992297098,
+    "tenge weakening over the year, %": -3.51640733323062,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-02-01",
+    "KZT deposit, %": 13.3,
+    "USD deposit in tenge, %": 0.1092823386308561,
+    "tenge weakening over the year, %": -0.7836646792558244,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-03-01",
+    "KZT deposit, %": 13.6,
+    "USD deposit in tenge, %": -3.4853879464463167,
+    "tenge weakening over the year, %": -4.346271502920029,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-04-01",
+    "KZT deposit, %": 14.000000000000002,
+    "USD deposit in tenge, %": -9.099010384134932,
+    "tenge weakening over the year, %": -9.909821986258594,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-05-01",
+    "KZT deposit, %": 14.2,
+    "USD deposit in tenge, %": -3.9154480139386494,
+    "tenge weakening over the year, %": -4.866780211820442,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-06-01",
+    "KZT deposit, %": 14.2,
+    "USD deposit in tenge, %": -5.709525548146588,
+    "tenge weakening over the year, %": -6.643094602125332,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-07-01",
+    "KZT deposit, %": 14.3,
+    "USD deposit in tenge, %": -12.346864704590388,
+    "tenge weakening over the year, %": -13.128706347463217,
+    "winner": "KZT"
+   },
+   {
+    "period": "2025-08-01",
+    "KZT deposit, %": 14.3,
+    "USD deposit in tenge, %": -12.9214301630334,
+    "tenge weakening over the year, %": -13.698146841460249,
+    "winner": "KZT"
+   }
+  ],
+  "accuracy": [
+   {
+    "method": "naive",
+    "horizon": 12,
+    "n_origins": 116,
+    "RMSE_pp": 8.188126638243041,
+    "MAE_pp": 6.647006266709682,
+    "RMSE_ratio_vs_naive": 1.0,
+    "MAE_ratio_vs_naive": 1.0,
+    "DM_stat": null,
+    "DM_p": null,
+    "coverage80_pct": 79.01234567901234,
+    "n_with_interval": 81
+   },
+   {
+    "method": "drift12",
+    "horizon": 12,
+    "n_origins": 116,
+    "RMSE_pp": 20.718516255043514,
+    "MAE_pp": 13.666366388055582,
+    "RMSE_ratio_vs_naive": 2.530312142252012,
+    "MAE_ratio_vs_naive": 2.0560182794623025,
+    "DM_stat": 1.2433016321347166,
+    "DM_p": 0.2162854336907856,
+    "coverage80_pct": 88.88888888888889,
+    "n_with_interval": 81
+   },
+   {
+    "method": "drift60",
+    "horizon": 12,
+    "n_origins": 116,
+    "RMSE_pp": 11.236440288480342,
+    "MAE_pp": 9.23844133805394,
+    "RMSE_ratio_vs_naive": 1.3722846244219042,
+    "MAE_ratio_vs_naive": 1.389864995964121,
+    "DM_stat": 1.2387679597114971,
+    "DM_p": 0.2179539638758811,
+    "coverage80_pct": 66.66666666666666,
+    "n_with_interval": 81
+   },
+   {
+    "method": "ar1",
+    "horizon": 12,
+    "n_origins": 116,
+    "RMSE_pp": 10.569444954907976,
+    "MAE_pp": 8.387431483687228,
+    "RMSE_ratio_vs_naive": 1.2908257800438594,
+    "MAE_ratio_vs_naive": 1.2618359524789602,
+    "DM_stat": 1.0834053066099378,
+    "DM_p": 0.2808948481305283,
+    "coverage80_pct": 82.71604938271605,
+    "n_with_interval": 81
+   }
+  ],
+  "accuracy_all_horizons": [
+   {
+    "horizon": 3,
+    "method": "naive",
+    "n_origins": 125,
+    "RMSE_pp": 4.662340051218014,
+    "MAE_pp": 3.619946618922401,
+    "RMSE_ratio_vs_naive": 1.0,
+    "MAE_ratio_vs_naive": 1.0,
+    "DM_stat": null,
+    "DM_p": null,
+    "coverage80_pct": 76.76767676767676,
+    "n_with_interval": 99
+   },
+   {
+    "horizon": 3,
+    "method": "drift12",
+    "n_origins": 125,
+    "RMSE_pp": 6.689523954801769,
+    "MAE_pp": 4.883357395857725,
+    "RMSE_ratio_vs_naive": 1.434799667401815,
+    "MAE_ratio_vs_naive": 1.3490136485248565,
+    "DM_stat": 2.0948727337689137,
+    "DM_p": 0.0382174929749757,
+    "coverage80_pct": 81.81818181818183,
+    "n_with_interval": 99
+   },
+   {
+    "horizon": 3,
+    "method": "drift60",
+    "n_origins": 125,
+    "RMSE_pp": 5.136399334002098,
+    "MAE_pp": 4.140111393157401,
+    "RMSE_ratio_vs_naive": 1.1016784013127137,
+    "MAE_ratio_vs_naive": 1.1436940455187832,
+    "DM_stat": 1.332980875630558,
+    "DM_p": 0.1849820355485007,
+    "coverage80_pct": 77.77777777777779,
+    "n_with_interval": 99
+   },
+   {
+    "horizon": 3,
+    "method": "ar1",
+    "n_origins": 125,
+    "RMSE_pp": 5.374351030104651,
+    "MAE_pp": 4.111912217763649,
+    "RMSE_ratio_vs_naive": 1.1527153684769578,
+    "MAE_ratio_vs_naive": 1.135904103190256,
+    "DM_stat": 1.8044350550456567,
+    "DM_p": 0.0735902600056325,
+    "coverage80_pct": 76.76767676767676,
+    "n_with_interval": 99
+   },
+   {
+    "horizon": 6,
+    "method": "naive",
+    "n_origins": 122,
+    "RMSE_pp": 6.013553118454014,
+    "MAE_pp": 4.782546180221424,
+    "RMSE_ratio_vs_naive": 1.0,
+    "MAE_ratio_vs_naive": 1.0,
+    "DM_stat": null,
+    "DM_p": null,
+    "coverage80_pct": 80.64516129032258,
+    "n_with_interval": 93
+   },
+   {
+    "horizon": 6,
+    "method": "drift12",
+    "n_origins": 122,
+    "RMSE_pp": 11.045787312430848,
+    "MAE_pp": 7.983792334862076,
+    "RMSE_ratio_vs_naive": 1.8368154558299703,
+    "MAE_ratio_vs_naive": 1.6693602181782676,
+    "DM_stat": 1.6365311039229749,
+    "DM_p": 0.1043269102628333,
+    "coverage80_pct": 92.47311827956987,
+    "n_with_interval": 93
+   },
+   {
+    "horizon": 6,
+    "method": "drift60",
+    "n_origins": 122,
+    "RMSE_pp": 7.204693258152027,
+    "MAE_pp": 5.911149608354222,
+    "RMSE_ratio_vs_naive": 1.1980759321876973,
+    "MAE_ratio_vs_naive": 1.2359838014320117,
+    "DM_stat": 1.2952001418014685,
+    "DM_p": 0.1977169322001276,
+    "coverage80_pct": 79.56989247311827,
+    "n_with_interval": 93
+   },
+   {
+    "horizon": 6,
+    "method": "ar1",
+    "n_origins": 122,
+    "RMSE_pp": 7.078520815208923,
+    "MAE_pp": 5.8090349456232016,
+    "RMSE_ratio_vs_naive": 1.1770945854767298,
+    "MAE_ratio_vs_naive": 1.214632274675548,
+    "DM_stat": 1.3947838194069335,
+    "DM_p": 0.1656362863769034,
+    "coverage80_pct": 84.94623655913979,
+    "n_with_interval": 93
+   },
+   {
+    "horizon": 12,
+    "method": "naive",
+    "n_origins": 116,
+    "RMSE_pp": 8.188126638243041,
+    "MAE_pp": 6.647006266709682,
+    "RMSE_ratio_vs_naive": 1.0,
+    "MAE_ratio_vs_naive": 1.0,
+    "DM_stat": null,
+    "DM_p": null,
+    "coverage80_pct": 79.01234567901234,
+    "n_with_interval": 81
+   },
+   {
+    "horizon": 12,
+    "method": "drift12",
+    "n_origins": 116,
+    "RMSE_pp": 20.718516255043514,
+    "MAE_pp": 13.666366388055582,
+    "RMSE_ratio_vs_naive": 2.530312142252012,
+    "MAE_ratio_vs_naive": 2.0560182794623025,
+    "DM_stat": 1.2433016321347166,
+    "DM_p": 0.2162854336907856,
+    "coverage80_pct": 88.88888888888889,
+    "n_with_interval": 81
+   },
+   {
+    "horizon": 12,
+    "method": "drift60",
+    "n_origins": 116,
+    "RMSE_pp": 11.236440288480342,
+    "MAE_pp": 9.23844133805394,
+    "RMSE_ratio_vs_naive": 1.3722846244219042,
+    "MAE_ratio_vs_naive": 1.389864995964121,
+    "DM_stat": 1.2387679597114971,
+    "DM_p": 0.2179539638758811,
+    "coverage80_pct": 66.66666666666666,
+    "n_with_interval": 81
+   },
+   {
+    "horizon": 12,
+    "method": "ar1",
+    "n_origins": 116,
+    "RMSE_pp": 10.569444954907976,
+    "MAE_pp": 8.387431483687228,
+    "RMSE_ratio_vs_naive": 1.2908257800438594,
+    "MAE_ratio_vs_naive": 1.2618359524789602,
+    "DM_stat": 1.0834053066099378,
+    "DM_p": 0.2808948481305283,
+    "coverage80_pct": 82.71604938271605,
+    "n_with_interval": 81
+   }
+  ],
+  "decisions": [
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "always tenge deposit",
+    "dollar deposit chosen, % of origins": 0.0,
+    "mean regret, % of principal": 1.1690012349407526,
+    "worst regret, % of principal": 11.442119317646338,
+    "DM p vs always tenge": null
+   },
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "always dollar deposit",
+    "dollar deposit chosen, % of origins": 100.0,
+    "mean regret, % of principal": 6.75774718242718,
+    "worst regret, % of principal": 27.2214301630334,
+    "DM p vs always tenge": 0.0097734359260222
+   },
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "follow forecast: naive",
+    "dollar deposit chosen, % of origins": 0.0,
+    "mean regret, % of principal": 1.1690012349407526,
+    "worst regret, % of principal": 11.442119317646338,
+    "DM p vs always tenge": null
+   },
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "follow forecast: drift12",
+    "dollar deposit chosen, % of origins": 34.48275862068966,
+    "mean regret, % of principal": 4.556203713660877,
+    "worst regret, % of principal": 26.64686470459039,
+    "DM p vs always tenge": 0.0123734449026201
+   },
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "follow forecast: drift60",
+    "dollar deposit chosen, % of origins": 50.86206896551724,
+    "mean regret, % of principal": 3.0644568158245127,
+    "worst regret, % of principal": 19.19722714538905,
+    "DM p vs always tenge": 0.2027628172816075
+   },
+   {
+    "horizon": 12,
+    "household goal": "tenge",
+    "strategy": "follow forecast: ar1",
+    "dollar deposit chosen, % of origins": 67.24137931034483,
+    "mean regret, % of principal": 3.875134538023932,
+    "worst regret, % of principal": 19.19722714538905,
+    "DM p vs always tenge": 0.0687472495586649
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "always tenge deposit",
+    "dollar deposit chosen, % of origins": 0.0,
+    "mean regret, % of principal": 1.0200534115684852,
+    "worst regret, % of principal": 9.583572781812457,
+    "DM p vs always tenge": null
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "always dollar deposit",
+    "dollar deposit chosen, % of origins": 100.0,
+    "mean regret, % of principal": 6.9707372560063705,
+    "worst regret, % of principal": 31.54211545495622,
+    "DM p vs always tenge": 0.0074864638532135
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "follow forecast: naive",
+    "dollar deposit chosen, % of origins": 0.0,
+    "mean regret, % of principal": 1.0200534115684852,
+    "worst regret, % of principal": 9.583572781812457,
+    "DM p vs always tenge": null
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "follow forecast: drift12",
+    "dollar deposit chosen, % of origins": 34.48275862068966,
+    "mean regret, % of principal": 4.613720035991104,
+    "worst regret, % of principal": 30.67395866253715,
+    "DM p vs always tenge": 0.0134424886869062
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "follow forecast: drift60",
+    "dollar deposit chosen, % of origins": 50.86206896551724,
+    "mean regret, % of principal": 3.108934794794016,
+    "worst regret, % of principal": 21.49190002240213,
+    "DM p vs always tenge": 0.1692756011563043
+   },
+   {
+    "horizon": 12,
+    "household goal": "usd",
+    "strategy": "follow forecast: ar1",
+    "dollar deposit chosen, % of origins": 67.24137931034483,
+    "mean regret, % of principal": 3.9392862384701743,
+    "worst regret, % of principal": 21.49190002240213,
+    "DM p vs always tenge": 0.0549022744275387
+   }
+  ],
+  "tenge_won_by_period": {
+   "2016-2019": 60.41666666666666,
+   "2020-2021": 54.16666666666666,
+   "2022-2023": 95.83333333333334,
+   "2024-2026": 75.0
+  }
+ },
+ "treasury": {
+  "rule": {
+   "percentile": 90,
+   "threshold_pp": 0.5983400000000025,
+   "threshold_const_pp": 0.4392999999999987,
+   "chosen_on": "2016-01 to 2024-06",
+   "holdout_period": "2024-07 to 2026-08",
+   "latest": {
+    "period": "2026-08",
+    "change_pp": -0.09110000000000085,
+    "change_const_pp": 0.19919999999999938,
+    "signal": "green",
+    "label": "No signal",
+    "action": "Normal month. No change to the foreign-currency liquidity buffer is needed."
+   },
+   "actions": {
+    "green": {
+     "label": "No signal",
+     "action": "Normal month. No change to the foreign-currency liquidity buffer is needed."
+    },
+    "amber": {
+     "label": "Watch",
+     "action": "Dollarization rose faster than usual, but mostly because the tenge weakened and existing dollar deposits were revalued. Monitor closely; no extra buffer yet."
+    },
+    "red": {
+     "label": "Act",
+     "action": "Dollarization rose faster than usual even at a constant exchange rate: households are converting tenge into foreign currency. Raise the foreign-currency liquidity buffer."
+    }
+   },
+   "estimation_counts": {
+    "green": 91,
+    "amber": 3,
+    "red": 8
+   },
+   "holdout_counts": {
+    "green": 25,
+    "amber": 1,
+    "red": 0
+   }
+  },
+  "scenarios": [
+   {
+    "exchange rate": "Tenge strengthens (p10)",
+    "USD buying": "Low USD buying (p10)",
+    "dollarization 2027-08, %": 15.94165761968526,
+    "80% interval low": 13.234326575612366,
+    "80% interval high": 18.76424501292585,
+    "change over 12 months, pp": -3.22894238031474,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Tenge strengthens (p10)",
+    "USD buying": "Normal USD buying (p50)",
+    "dollarization 2027-08, %": 16.645766770397607,
+    "80% interval low": 13.770515147739266,
+    "80% interval high": 19.37014616398533,
+    "change over 12 months, pp": -2.524833229602393,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Tenge strengthens (p10)",
+    "USD buying": "High USD buying (p90)",
+    "dollarization 2027-08, %": 17.604028689482508,
+    "80% interval low": 14.809255546042396,
+    "80% interval high": 20.376680733317578,
+    "change over 12 months, pp": -1.5665713105174923,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Baseline (median)",
+    "USD buying": "Low USD buying (p10)",
+    "dollarization 2027-08, %": 16.95424017182784,
+    "80% interval low": 13.9294193634431,
+    "80% interval high": 19.762650760177983,
+    "change over 12 months, pp": -2.216359828172159,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Baseline (median)",
+    "USD buying": "Normal USD buying (p50)",
+    "dollarization 2027-08, %": 17.67370747409221,
+    "80% interval low": 14.59387119403502,
+    "80% interval high": 20.90022194548439,
+    "change over 12 months, pp": -1.4968925259077892,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Baseline (median)",
+    "USD buying": "High USD buying (p90)",
+    "dollarization 2027-08, %": 18.652502600118414,
+    "80% interval low": 15.618653879604429,
+    "80% interval high": 21.53568118897784,
+    "change over 12 months, pp": -0.5180973998815865,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Tenge weakens (p90)",
+    "USD buying": "Low USD buying (p10)",
+    "dollarization 2027-08, %": 18.09456858721027,
+    "80% interval low": 15.353899746535308,
+    "80% interval high": 21.271546164827,
+    "change over 12 months, pp": -1.0760314127897317,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Tenge weakens (p90)",
+    "USD buying": "Normal USD buying (p50)",
+    "dollarization 2027-08, %": 18.830139127033192,
+    "80% interval low": 15.801406231724838,
+    "80% interval high": 22.043700511626604,
+    "change over 12 months, pp": -0.3404608729668084,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "Tenge weakens (p90)",
+    "USD buying": "High USD buying (p90)",
+    "dollarization 2027-08, %": 19.830423241240243,
+    "80% interval low": 17.00802708184296,
+    "80% interval high": 22.994391558686797,
+    "change over 12 months, pp": 0.6598232412402432,
+    "amber months": 0,
+    "red months": 0
+   },
+   {
+    "exchange rate": "STRESS: shock in month 1",
+    "USD buying": "Low USD buying (p10)",
+    "dollarization 2027-08, %": 18.685802451919425,
+    "80% interval low": 15.919902160924227,
+    "80% interval high": 21.59009508197724,
+    "change over 12 months, pp": -0.484797548080575,
+    "amber months": 1,
+    "red months": 0
+   },
+   {
+    "exchange rate": "STRESS: shock in month 1",
+    "USD buying": "Normal USD buying (p50)",
+    "dollarization 2027-08, %": 19.404860758062306,
+    "80% interval low": 16.41214945655781,
+    "80% interval high": 22.18944539133064,
+    "change over 12 months, pp": 0.2342607580623017,
+    "amber months": 1,
+    "red months": 0
+   },
+   {
+    "exchange rate": "STRESS: shock in month 1",
+    "USD buying": "High USD buying (p90)",
+    "dollarization 2027-08, %": 20.383099551184134,
+    "80% interval low": 17.550454847988522,
+    "80% interval high": 23.204322782212078,
+    "change over 12 months, pp": 1.2124995511841377,
+    "amber months": 1,
+    "red months": 0
+   }
+  ],
+  "nowcast_accuracy": [
+   {
+    "forecast": "model",
+    "RMSE": 0.9226420279535752,
+    "MAE": 0.6503378224959663,
+    "asym loss (w=3)": 1.1180647151483845,
+    "RMSE ratio": 0.8238395809621586,
+    "MAE ratio": 0.8370816369964224,
+    "asym ratio": 0.8992089785757984,
+    "better months": 58.0,
+    "DM p (squared)": 0.1371668692851827,
+    "DM p (asym)": 0.4121479606289492
+   },
+   {
+    "forecast": "naive",
+    "RMSE": 1.119929230489297,
+    "MAE": 0.7769108695652176,
+    "asym loss (w=3)": 1.24338695652174,
+    "RMSE ratio": 1.0,
+    "MAE ratio": 1.0,
+    "asym ratio": 1.0,
+    "better months": null,
+    "DM p (squared)": null,
+    "DM p (asym)": null
+   },
+   {
+    "forecast": "seasonal naive",
+    "RMSE": 4.434066207696851,
+    "MAE": 3.77898804347826,
+    "asym loss (w=3)": 3.9219489130434777,
+    "RMSE ratio": 3.959237858056092,
+    "MAE ratio": 4.864120443562714,
+    "asym ratio": 3.154246465649573,
+    "better months": 11.0,
+    "DM p (squared)": 1.1584549415780753e-12,
+    "DM p (asym)": 3.513701349411606e-13
+   }
+  ],
+  "nowcast_by_year": [
+   {
+    "month": 2019,
+    "months": 12.0,
+    "RMSE ratio vs naive": 1.0375493397053306,
+    "better months": 8.0
+   },
+   {
+    "month": 2020,
+    "months": 12.0,
+    "RMSE ratio vs naive": 0.5952042698367155,
+    "better months": 9.0
+   },
+   {
+    "month": 2021,
+    "months": 12.0,
+    "RMSE ratio vs naive": 0.919803357915531,
+    "better months": 7.0
+   },
+   {
+    "month": 2022,
+    "months": 12.0,
+    "RMSE ratio vs naive": 0.9127754233148232,
+    "better months": 7.0
+   },
+   {
+    "month": 2023,
+    "months": 12.0,
+    "RMSE ratio vs naive": 0.7549316829587329,
+    "better months": 6.0
+   },
+   {
+    "month": 2024,
+    "months": 12.0,
+    "RMSE ratio vs naive": 0.6971216713715073,
+    "better months": 9.0
+   },
+   {
+    "month": 2025,
+    "months": 12.0,
+    "RMSE ratio vs naive": 1.5709833933062145,
+    "better months": 6.0
+   },
+   {
+    "month": 2026,
+    "months": 8.0,
+    "RMSE ratio vs naive": 0.5707548714250742,
+    "better months": 6.0
+   }
+  ]
+ },
+ "model": {
+  "coefficients": [
+   {
+    "term": "const",
+    "OLS coef": 0.3829538642719284,
+    "OLS p": 0.8546217182954007,
+    "GLS coef": 0.1540331373577095,
+    "GLS p": 0.9105840434718944
+   },
+   {
+    "term": "y_L1",
+    "OLS coef": -0.0290606136174575,
+    "OLS p": 0.0054943946661406,
+    "GLS coef": -0.0247459967375678,
+    "GLS p": 0.0002750026643549
+   },
+   {
+    "term": "dep_scaled",
+    "OLS coef": 0.9935581998639323,
+    "OLS p": 1.0175949610494113e-08,
+    "GLS coef": 1.0531505582915848,
+    "GLS p": 2.078283847886325e-10
+   },
+   {
+    "term": "rate_spread",
+    "OLS coef": -0.0705423204241566,
+    "OLS p": 0.2918908888672998,
+    "GLS coef": -0.0565561784321297,
+    "GLS p": 0.1947213968989339
+   },
+   {
+    "term": "inflation_yoy",
+    "OLS coef": 0.025028400848114,
+    "OLS p": 0.369524573265284,
+    "GLS coef": 0.0286566481318962,
+    "GLS p": 0.1375662566985944
+   },
+   {
+    "term": "log_brent_lag1",
+    "OLS coef": 0.0875366161995274,
+    "OLS p": 0.8346289723758326,
+    "GLS coef": 0.0432005341949509,
+    "GLS p": 0.8786369655043869
+   },
+   {
+    "term": "purchases_raw_L1",
+    "OLS coef": 0.2796281876866327,
+    "OLS p": 0.0153152529739177,
+    "GLS coef": 0.3264356233102409,
+    "GLS p": 0.0029031454265007
+   }
+  ],
+  "diagnostics_candidates": [
+   {
+    "model": "A current",
+    "n": 101,
+    "Ljung-Box(4) p": 0.0167953435073775,
+    "Ljung-Box(12) p": 0.0436828136094319,
+    "Jarque-Bera p": 0.0002736815459574,
+    "largest |error|": 3.137092788276632,
+    "month of largest": "2019-06"
+   },
+   {
+    "model": "A + dy lag 4",
+    "n": 97,
+    "Ljung-Box(4) p": 0.1346954967420371,
+    "Ljung-Box(12) p": 0.307530632558498,
+    "Jarque-Bera p": 0.0085654364208323,
+    "largest |error|": 2.903668921052293,
+    "month of largest": "2019-06"
+   },
+   {
+    "model": "A, purchases not cleaned",
+    "n": 101,
+    "Ljung-Box(4) p": 0.0190447197663151,
+    "Ljung-Box(12) p": 0.0565324115805286,
+    "Jarque-Bera p": 0.0001753414820021,
+    "largest |error|": 3.190203412249751,
+    "month of largest": "2019-06"
+   },
+   {
+    "model": "A with AR(4) errors (GLS)",
+    "n": 101,
+    "Ljung-Box(4) p": 0.917751311136957,
+    "Ljung-Box(12) p": 0.4592593455761397,
+    "Jarque-Bera p": 0.0001380548125507,
+    "largest |error|": 3.122347320229391,
+    "month of largest": "2019-06"
+   }
+  ],
+  "diagnostics_final_script": [
+   {
+    "test": "Breusch-Godfrey (4)",
+    "H0": "no autocorrelation",
+    "p-value": 0.0099093944837713,
+    "problem at 5%": true
+   },
+   {
+    "test": "Ljung-Box (12)",
+    "H0": "no autocorrelation",
+    "p-value": 0.0436828136094319,
+    "problem at 5%": true
+   },
+   {
+    "test": "Breusch-Pagan",
+    "H0": "homoskedastic",
+    "p-value": 0.1905681662748538,
+    "problem at 5%": false
+   },
+   {
+    "test": "Jarque-Bera",
+    "H0": "normal residuals",
+    "p-value": 0.0002736815459574,
+    "problem at 5%": true
+   },
+   {
+    "test": "CUSUM",
+    "H0": "stable coefficients",
+    "p-value": 0.9920881433848598,
+    "problem at 5%": false
+   }
+  ],
+  "mediation": [
+   {
+    "variable": "dep_scaled",
+    "a: X -> purchases": -0.047070619202461,
+    "p(a)": 0.725131658990266,
+    "indirect a*b": -0.0260295778461612,
+    "95% CI low": -0.1651563275472067,
+    "95% CI high": 0.1543973583942602,
+    "significant indirect": false,
+    "direct (in eq. b)": 1.005504952395182,
+    "p(direct)": 5.277146696029909e-10
+   },
+   {
+    "variable": "rate_spread",
+    "a: X -> purchases": -0.0467958437541733,
+    "p(a)": 0.3574537630692977,
+    "indirect a*b": -0.0258776297935839,
+    "95% CI low": -0.0789598095961379,
+    "95% CI high": 0.0315097968469103,
+    "significant indirect": false,
+    "direct (in eq. b)": -0.0522616860533278,
+    "p(direct)": 0.3951366570006072
+   },
+   {
+    "variable": "inflation_yoy",
+    "a: X -> purchases": -0.0732329220671273,
+    "p(a)": 0.0005257746614091,
+    "indirect a*b": -0.0404970675581953,
+    "95% CI low": -0.0759493437511621,
+    "95% CI high": -0.010256895588124,
+    "significant indirect": true,
+    "direct (in eq. b)": 0.0405618682161909,
+    "p(direct)": 0.1130654368911533
+   },
+   {
+    "variable": "log_brent_lag1",
+    "a: X -> purchases": 0.6140084788020103,
+    "p(a)": 0.0296241433800078,
+    "indirect a*b": 0.3395404982551057,
+    "95% CI low": -0.0710991731388609,
+    "95% CI high": 0.643442816436061,
+    "significant indirect": false,
+    "direct (in eq. b)": -0.0387337615642109,
+    "p(direct)": 0.919996850215307
+   }
+  ],
+  "significant_indirect": [
+   "inflation_yoy"
+  ],
+  "final_choice_test": [
+   {
+    "forecast": "A simple (BIC choice)",
+    "RMSE": 0.5034625160263693,
+    "MAE": 0.373314250791427,
+    "RMSE ratio vs naive": 0.965946030783226,
+    "MAE ratio vs naive": 0.8528548538395453,
+    "better months": 18.0,
+    "DM p": 0.8680563251875383
+   },
+   {
+    "forecast": "naive",
+    "RMSE": 0.521211848262519,
+    "MAE": 0.4377230769230772,
+    "RMSE ratio vs naive": 1.0,
+    "MAE ratio vs naive": 1.0,
+    "better months": null,
+    "DM p": null
+   }
+  ],
+  "stationarity": [
+   {
+    "series": "dollarization_pct",
+    "form": "level",
+    "ADF p": 0.0,
+    "KPSS p": 0.01,
+    "verdict": "unclear"
+   },
+   {
+    "series": "dollarization_pct",
+    "form": "level+trend",
+    "ADF p": 0.0,
+    "KPSS p": 0.01,
+    "verdict": "unclear"
+   },
+   {
+    "series": "dollarization_pct",
+    "form": "diff",
+    "ADF p": 0.0,
+    "KPSS p": 0.017,
+    "verdict": "unclear"
+   },
+   {
+    "series": "dollarization_const_pct",
+    "form": "level",
+    "ADF p": 0.002,
+    "KPSS p": 0.01,
+    "verdict": "unclear"
+   },
+   {
+    "series": "dollarization_const_pct",
+    "form": "level+trend",
+    "ADF p": 0.017,
+    "KPSS p": 0.01,
+    "verdict": "unclear"
+   },
+   {
+    "series": "dollarization_const_pct",
+    "form": "diff",
+    "ADF p": 0.069,
+    "KPSS p": 0.01,
+    "verdict": "non-stationary"
+   },
+   {
+    "series": "depreciation_1m_pct",
+    "form": "level",
+    "ADF p": 0.0,
+    "KPSS p": 0.1,
+    "verdict": "stationary"
+   },
+   {
+    "series": "depreciation_1m_pct",
+    "form": "level+trend",
+    "ADF p": 0.0,
+    "KPSS p": 0.061,
+    "verdict": "stationary"
+   },
+   {
+    "series": "depreciation_1m_pct",
+    "form": "diff",
+    "ADF p": 0.0,
+    "KPSS p": 0.1,
+    "verdict": "stationary"
+   },
+   {
+    "series": "rate_spread",
+    "form": "level",
+    "ADF p": 0.901,
+    "KPSS p": 0.01,
+    "verdict": "non-stationary"
+   },
+   {
+    "series": "rate_spread",
+    "form": "level+trend",
+    "ADF p": 0.572,
+    "KPSS p": 0.01,
+    "verdict": "non-stationary"
+   },
+   {
+    "series": "rate_spread",
+    "form": "diff",
+    "ADF p": 0.0,
+    "KPSS p": 0.1,
+    "verdict": "stationary"
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "form": "level",
+    "ADF p": 0.24,
+    "KPSS p": 0.1,
+    "verdict": "unclear"
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "form": "level+trend",
+    "ADF p": 0.389,
+    "KPSS p": 0.025,
+    "verdict": "non-stationary"
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "form": "diff",
+    "ADF p": 0.062,
+    "KPSS p": 0.1,
+    "verdict": "unclear"
+   },
+   {
+    "series": "log_brent",
+    "form": "level",
+    "ADF p": 0.188,
+    "KPSS p": 0.01,
+    "verdict": "non-stationary"
+   },
+   {
+    "series": "log_brent",
+    "form": "level+trend",
+    "ADF p": 0.039,
+    "KPSS p": 0.1,
+    "verdict": "stationary"
+   },
+   {
+    "series": "log_brent",
+    "form": "diff",
+    "ADF p": 0.0,
+    "KPSS p": 0.1,
+    "verdict": "stationary"
+   }
+  ]
+ },
+ "data": {
+  "outliers": [
+   {
+    "series": "dollarization_pct",
+    "month": "2020-03",
+    "old_value": 47.437,
+    "change": 5.046
+   },
+   {
+    "series": "dollarization_const_pct",
+    "month": "2019-06",
+    "old_value": 44.854,
+    "change": 2.864
+   },
+   {
+    "series": "usd_kzt_avg",
+    "month": "2020-03",
+    "old_value": 415.301,
+    "change": 0.095
+   },
+   {
+    "series": "usd_kzt_avg",
+    "month": "2022-03",
+    "old_value": 499.749,
+    "change": 0.137
+   },
+   {
+    "series": "usd_kzt_avg",
+    "month": "2022-04",
+    "old_value": 453.384,
+    "change": -0.097
+   },
+   {
+    "series": "rate_spread",
+    "month": "2016-02",
+    "old_value": 8.2,
+    "change": 2.8
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "month": "2016-10",
+    "old_value": 11.297,
+    "change": -5.089
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "month": "2016-11",
+    "old_value": 8.614,
+    "change": -2.683
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "month": "2022-03",
+    "old_value": 12.08,
+    "change": 3.35
+   },
+   {
+    "series": "inflation_yoy_pct",
+    "month": "2023-03",
+    "old_value": 18.15,
+    "change": -3.279
+   },
+   {
+    "series": "brent_usd",
+    "month": "2020-03",
+    "old_value": 33.947,
+    "change": -0.495
+   },
+   {
+    "series": "usd_kzt_eom",
+    "month": "2020-03",
+    "old_value": 448.01,
+    "change": 0.162
+   }
+  ],
+  "cleaning_rule": "Monthly change beyond Q1 - 3*IQR or Q3 + 3*IQR from 2016-01 is replaced by linear interpolation."
+ },
+ "flags": [
+  "The dollarization nowcast is lower in error than the naive forecast but not significantly (Diebold-Mariano p = 0.14).",
+  "No exchange-rate method beat the naive 'no change' forecast at 12 months (best ratio 1.29).",
+  "Residual tests failed at 5%: Breusch-Godfrey (4), Ljung-Box (12), Jarque-Bera.",
+  "The nowcast was worse than naive in 2019, 2025."
+ ]
+}

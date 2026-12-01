@@ -1,0 +1,23 @@
+{
+  "status": "DRAFT written with AI help: the team must confirm every choice and rewrite the text in its own words (see AI_USE.md, entry D01)",
+  "primary": {
+    "decision_maker": "A Kazakhstani household with free savings (the example used is 1,000,000 tenge) that has to choose the currency of a deposit.",
+    "decision": "Put a 12-month deposit in tenge or in US dollars (or split it) when the previous deposit matures.",
+    "date": "After the National Bank base-rate decision of 4 December 2026, when banks reprice deposits. TEAM TO CONFIRM the date from the National Bank calendar.",
+    "without_product": "Compare the headline rates of the banks and rely on the feeling that the dollar is safer. Nobody tells them how large a depreciation they are betting on.",
+    "change": "Open the dollar deposit only if the depreciation they must expect to break even ({breakeven_pct}% over 12 months today) is smaller than the depreciation they consider plausible. Past anchor: the tenge weakened by more than {p90_pct}% in only one 12-month window out of ten since 2016.",
+    "cost_of_error": "Regret = what the household loses compared with the better deposit, in percent of the amount. In the backtest the rule 'always tenge' lost on average {regret_tenge}% of the amount and 'always dollars' {regret_usd}%; in the worst window the wrong choice cost {worst_tenge}% (tenge deposit when the dollar won) and {worst_usd}% (dollar deposit when the tenge won).",
+    "who_benefits": "The household if it stops overpaying for 'safety'. Banks that fund themselves with dollar deposits could be worse off if households move to tenge deposits."
+  },
+  "secondary": {
+    "decision_maker": "The treasury of a commercial bank (foreign-currency liquidity).",
+    "decision": "Raise the foreign-currency liquidity buffer this month or not.",
+    "rule": "Red signal: dollarization rises by more than {threshold_pp} pp in a month and by more than {threshold_const_pp} pp at a constant exchange rate; amber: only the first condition; green otherwise.",
+    "status": "Secondary view. Its evidence (nowcast of dollarization, one month ahead) is separate from the household evidence (exchange rate, 12 months ahead)."
+  },
+  "levels_of_evidence": {
+    "established": "Published data: deposits, rates, exchange rate, prices (National Bank, Bureau of National Statistics, FRED).",
+    "estimated": "Backtests and model coefficients: associations in 2016-2026, not proof of cause.",
+    "assumed": "The household example (amount, 12 months, average rates instead of a bank's offer, no spread or tax); the loss function (regret); the decision date."
+  }
+}

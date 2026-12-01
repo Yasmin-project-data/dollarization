@@ -1,0 +1,142 @@
+{
+ "dollarization_latest": {
+  "value": 19.1706,
+  "tolerance": 0.01
+ },
+ "dollarization_change": {
+  "value": -0.09110000000000085,
+  "tolerance": 0.01
+ },
+ "usd_kzt_last": {
+  "value": 464.77,
+  "tolerance": 0.01
+ },
+ "deposit_rate_kzt": {
+  "value": 14.6,
+  "tolerance": 0.01
+ },
+ "deposit_rate_fx": {
+  "value": 0.9,
+  "tolerance": 0.01
+ },
+ "breakeven_change": {
+  "value": 13.577799801783952,
+  "tolerance": 0.01
+ },
+ "forecast_naive_rate": {
+  "value": 464.77,
+  "tolerance": 0.01
+ },
+ "forecast_drift12_rate": {
+  "value": 401.1051229249453,
+  "tolerance": 0.01
+ },
+ "forecast_drift60_rate": {
+  "value": 472.99528739436954,
+  "tolerance": 0.01
+ },
+ "forecast_ar1_rate": {
+  "value": 480.3087679722187,
+  "tolerance": 0.01
+ },
+ "forecast_origin": {
+  "value": "2026-08",
+  "tolerance": 0.01
+ },
+ "forecast_target": {
+  "value": "2027-08",
+  "tolerance": 0.01
+ },
+ "depreciation_p90": {
+  "value": 14.678838060461574,
+  "tolerance": 0.01
+ },
+ "depreciation_median": {
+  "value": 4.073039739595363,
+  "tolerance": 0.01
+ },
+ "depreciation_stress": {
+  "value": 21.93886418424118,
+  "tolerance": 0.01
+ },
+ "fx_naive_rmse": {
+  "value": 8.188126638243041,
+  "tolerance": 0.01
+ },
+ "fx_best_other_ratio": {
+  "value": 1.2908257800438594,
+  "tolerance": 0.001
+ },
+ "fx_naive_coverage": {
+  "value": 79.01234567901234,
+  "tolerance": 0.01
+ },
+ "fx_origins": {
+  "value": 116,
+  "tolerance": 0.01
+ },
+ "regret_mean_tengegoal_tenge": {
+  "value": 1.1690012349407526,
+  "tolerance": 0.01
+ },
+ "regret_worst_tengegoal_tenge": {
+  "value": 11.442119317646338,
+  "tolerance": 0.01
+ },
+ "regret_mean_tengegoal_usd": {
+  "value": 6.75774718242718,
+  "tolerance": 0.01
+ },
+ "regret_worst_tengegoal_usd": {
+  "value": 27.2214301630334,
+  "tolerance": 0.01
+ },
+ "regret_mean_usdgoal_tenge": {
+  "value": 1.0200534115684852,
+  "tolerance": 0.01
+ },
+ "regret_worst_usdgoal_tenge": {
+  "value": 9.583572781812457,
+  "tolerance": 0.01
+ },
+ "regret_mean_usdgoal_usd": {
+  "value": 6.9707372560063705,
+  "tolerance": 0.01
+ },
+ "regret_worst_usdgoal_usd": {
+  "value": 31.54211545495622,
+  "tolerance": 0.01
+ },
+ "tenge_won_share": {
+  "value": 68.96551724137932,
+  "tolerance": 0.5
+ },
+ "threshold_pp": {
+  "value": 0.5983400000000025,
+  "tolerance": 0.01
+ },
+ "threshold_const_pp": {
+  "value": 0.4392999999999987,
+  "tolerance": 0.01
+ },
+ "treasury_signal": {
+  "value": "green",
+  "tolerance": 0.01
+ },
+ "nowcast_rmse_ratio": {
+  "value": 0.8238395809621586,
+  "tolerance": 0.001
+ },
+ "nowcast_dm_p": {
+  "value": 0.1371668692851827,
+  "tolerance": 0.01
+ },
+ "nowcast_months": {
+  "value": 92,
+  "tolerance": 0.01
+ },
+ "nowcast_coverage80": {
+  "value": 79.34782608695652,
+  "tolerance": 0.01
+ }
+}
