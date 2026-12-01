@@ -39,6 +39,14 @@
   "value": 480.3087679722187,
   "tolerance": 0.01
  },
+ "forecast_naive_lo80": {
+  "value": 441.52072494332646,
+  "tolerance": 0.01
+ },
+ "forecast_naive_hi80": {
+  "value": 532.9928356536072,
+  "tolerance": 0.01
+ },
  "forecast_origin": {
   "value": "2026-08",
   "tolerance": 0.01

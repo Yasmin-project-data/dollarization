@@ -230,10 +230,16 @@ def latest_forecast(rate, deposit_kzt, deposit_fx, h):
     out = {"origin": str(origin), "target": str(origin + h), "horizon": h,
            "last_rate": float(rate[origin]),
            "deposit_rate_kzt": float(deposit_kzt[origin]), "deposit_rate_fx": float(deposit_fx[origin])}
+    # 80% interval from the method's own past h-month errors; every backtest origin has a
+    # realised outcome by the last observed month, so all of them are known at this origin.
+    history = run_backtest(rate, deposit_kzt, deposit_fx, h)
     for method in METHODS:
         point = forecast_change(rate, origin, h, method)
+        low, high = np.percentile(history["actual"] - history[method], [10, 90])
         out[f"{method}_change_pct"] = float((np.exp(point) - 1) * 100)
         out[f"{method}_rate"] = float(rate[origin] * np.exp(point))
+        out[f"{method}_lo80_rate"] = float(rate[origin] * np.exp(point + low))
+        out[f"{method}_hi80_rate"] = float(rate[origin] * np.exp(point + high))
     growth_kzt = 1 + deposit_kzt[origin] / 100 * h / 12
     growth_fx = 1 + deposit_fx[origin] / 100 * h / 12
     out["breakeven_change_pct"] = float((growth_kzt / growth_fx - 1) * 100)

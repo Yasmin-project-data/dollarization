@@ -125,6 +125,11 @@ def main():
         led.add(f"forecast_{method}_rate", latest[f"{method}_rate"], "KZT per USD",
                 f"12-month-ahead USD/KZT, method {method}", src_fx, "see src/fx_backtest.py",
                 "src/fx_backtest.py", fx_file, "Household: forecast; prereg/prereg.md")
+    for bound in ("lo80", "hi80"):
+        led.add(f"forecast_naive_{bound}", latest[f"naive_{bound}_rate"], "KZT per USD",
+                f"{'Lower' if bound == 'lo80' else 'Upper'} end of the naive 80% interval, 12 months ahead",
+                src_fx, "naive point plus 10th/90th percentile of past 12-month errors",
+                "src/fx_backtest.py", fx_file, "Household: forecast; prereg/prereg.md")
     led.add("forecast_origin", latest["origin"], "month", "Month the forecast is made", src_fx,
             "last observed month", "src/fx_backtest.py", fx_file, "Household: forecast")
     led.add("forecast_target", latest["target"], "month", "Month being forecast", src_fx,

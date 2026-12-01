@@ -205,7 +205,8 @@ with tab_forecast:
     st.dataframe(dec_tab.round(2), hide_index=True, width="stretch")
     st.markdown("**The forecast made now** (frozen in `prereg/prereg.md`):")
     st.write(f"Made at the end of {N['forecast_origin']} for {N['forecast_target']}. "
-             f"Naive: {N['forecast_naive_rate']:.1f} KZT per USD; 12-month average drift: "
+             f"Naive: {N['forecast_naive_rate']:.1f} KZT per USD "
+             f"(80% interval {N['forecast_naive_lo80']:.0f} to {N['forecast_naive_hi80']:.0f}); 12-month average drift: "
              f"{N['forecast_drift12_rate']:.1f}; 5-year drift: {N['forecast_drift60_rate']:.1f}; "
              f"AR(1): {N['forecast_ar1_rate']:.1f}. Last observed: {N['usd_kzt_last']:.1f}.")
 

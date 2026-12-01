@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-01T10:51:36+00:00",
+  "generated_at": "2026-12-01T10:55:59+00:00",
   "git_commit": null,
   "data_last_month": "2026-08",
   "sources": {
@@ -36,6 +36,8 @@
   "forecast_drift12_rate": 401.1051229249453,
   "forecast_drift60_rate": 472.99528739436954,
   "forecast_ar1_rate": 480.3087679722187,
+  "forecast_naive_lo80": 441.52072494332646,
+  "forecast_naive_hi80": 532.9928356536072,
   "forecast_origin": "2026-08",
   "forecast_target": "2027-08",
   "depreciation_p90": 14.678838060461574,
