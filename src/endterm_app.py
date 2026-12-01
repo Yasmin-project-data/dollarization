@@ -81,10 +81,10 @@ fields = {
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Tenge deposit rate (average)", pct(N["deposit_rate_kzt"]))
 c2.metric("Dollar deposit rate (average)", pct(N["deposit_rate_fx"]))
-c3.metric("Break-even: tenge must weaken by more than", pct(N["breakeven_change"]),
-          help="Over 12 months, for the dollar deposit to pay more than the tenge deposit.")
-c4.metric("Tenge deposit won in", pct(N["tenge_won_share"], 0) + " of windows",
-          help="12-month deposits opened 2016-01 to 2025-08, same average rates, no spreads or tax.")
+c3.metric("Break-even depreciation", pct(N["breakeven_change"]),
+          help="The tenge must weaken by more than this over 12 months for the dollar deposit to pay more than the tenge deposit.")
+c4.metric("Tenge deposit won", pct(N["tenge_won_share"], 0),
+          help="Share of 12-month windows (deposits opened 2016-01 to 2025-08) in which the tenge deposit paid more; same average rates, no spreads or tax.")
 
 st.subheader("1. The decision")
 st.write(f"**Who:** {dec['decision_maker']}")

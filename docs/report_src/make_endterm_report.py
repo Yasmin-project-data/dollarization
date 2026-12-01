@@ -283,8 +283,9 @@ run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
 para("Endterm report, Stage A. Data Analysis and Economic Forecasting, KBTU Business School, Fall 2026",
      size=12, after=2)
 para("Team: Yasmin Pipilova, Gulzat Maratova", size=11, after=2)
-para(f"Data to {art['meta']['data_last_month']}. Numbers built {art['meta']['generated_at'][:10]}. "
-     "Repository branch: endterm.", size=10, after=8)
+para(f"Data to {art['meta']['data_last_month']}. Numbers built {art['meta']['generated_at'][:10]}.", size=10, after=2)
+para("Repository: https://github.com/Yasmin-project-data/dollarization (branch endterm). The repository is private: "
+     "TEAM TO CONFIRM that the instructor has read access.", size=10, after=8)
 callout("DRAFT prepared with AI assistance (Claude Code, Anthropic). The team rewrites it in its own words and "
         "checks every number before submission. Use of AI is described in Appendix C and in AI_USE.md. "
         "Items the team still has to confirm are listed in section 10.")
@@ -506,6 +507,14 @@ doc.add_paragraph("What the visitor sees: the decision and the headline numbers 
 doc.add_paragraph("Commands: \"run_endterm.bat\" installs the packages and starts the site; "
                   "\"run_endterm.bat update\" (or \"python src/update.py\") rebuilds every number from the raw files "
                   "and runs the checks (about six minutes).")
+shots = doc.add_table(rows=1, cols=2)
+shots.alignment = WD_TABLE_ALIGNMENT.CENTER
+for cell, name in zip(shots.rows[0].cells, ("site_home.jpg", "site_calculator.jpg")):
+    cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cell.paragraphs[0].add_run().add_picture(str(Path("docs/report_src/screenshots") / name), width=Cm(7.8))
+para("Figure 5. The website: the front page with the decision and the headline numbers (left) and the deposit "
+     "calculator with the median scenario (right). Screenshots of the site run locally on 2026-12-01.",
+     italic=True, size=9, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
 acc_rows = [
     ["1", "Clean clone installs without repair", "Pass (installation 4.8 min); a first attempt failed on a long file name, fixed"],
     ["2", "One command rebuilds every number", "Pass: 20 stages and 2 checks in 344 s"],

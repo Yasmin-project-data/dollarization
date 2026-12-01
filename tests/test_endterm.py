@@ -195,7 +195,8 @@ def test_app_renders_and_shows_artifact_numbers(artifact):
     assert not at.exception
     labels = {m.label: m.value for m in at.metric}
     breakeven = artifact["numbers"]["breakeven_change"]
-    assert labels["Break-even: tenge must weaken by more than"] == f"{breakeven:.1f}%"
+    assert labels["Break-even depreciation"] == f"{breakeven:.1f}%"
+    assert labels["Tenge deposit won"] == f"{artifact['numbers']['tenge_won_share']:.0f}%"
     assert seconds < 20
 
 
