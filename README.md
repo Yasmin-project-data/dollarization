@@ -38,7 +38,7 @@ Windows note: if `git clone` stops with "Filename too long", clone into a shorte
 
 `python src/update.py` runs 20 stages in a safe order (cleaning, final model, backtests, artifact, ledger) and then the checks; `--fast` skips the slow first-term stages, `--list` prints the stages. The website (`src/endterm_app.py`) only reads `model/endterm_artifact.json`; the provenance of every number is in `ledger/evidence_ledger.csv`. Publication as a static public site is planned for the Final.
 
-Documents for the endterm: `DATA.md` (data audit), `prereg/prereg.md` (pre-registration), `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `AI_USE.md`, `CONTRIBUTIONS.md`, `DECLARATION.md`, `tests/acceptance.md`. Tests: `python -m pytest`. Reproducibility of the endterm numbers: `python src/check_endterm.py` (headline within +-0.01 pp).
+Report (draft, Word): `docs/endterm_report.docx`, built from the artifact by `docs/report_src/make_endterm_report.py` (needs `pip install python-docx`). Documents for the endterm: `DATA.md` (data audit), `prereg/prereg.md` (pre-registration), `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `AI_USE.md`, `CONTRIBUTIONS.md`, `DECLARATION.md`, `tests/acceptance.md`. Tests: `python -m pytest`. Reproducibility of the endterm numbers: `python src/check_endterm.py` (headline within +-0.01 pp).
 
 ## Quick start: one command (first term)
 

@@ -33,6 +33,7 @@ Prompts (verbatim, from the chat that Gulzat keeps; the full export is available
 | D08 | `src/endterm_app.py` | wrote the read-only website | **TO COMPLETE** | tests: renders, shows artifact numbers, calculator equals the break-even formula, does not estimate anything, plain message when the artifact is missing |
 | D09 | `tests/test_endterm.py` | wrote the tests | **TO COMPLETE** | assistant ran `python -m pytest`: all tests pass at the time of writing |
 | D10 | `DECISIONS.md`, `REUSE.md`, `CONTRIBUTIONS.md`, `DECLARATION.md`, `tests/acceptance.md`, README addition | drafted the documents | **TO COMPLETE**: rewrite in your own words | **TO COMPLETE** |
+| D11 | `docs/endterm_report.docx`, `docs/report_src/make_endterm_report.py`, `outputs/figures/endterm_*.png` | wrote the report text and the script that builds the document and its four charts from `model/endterm_artifact.json` | **TO COMPLETE**: rewrite the report in your own words, check every statement | assistant: the document passes the Word-format validator; numbers are read from the artifact and result files, not typed (a few measured values in the acceptance table are typed from `tests/acceptance.md`); **TO COMPLETE** by the members |
 
 Claims and references checked against original sources: the Association of Financiers' survey figures were read from news reports (Zakon.kz, NUR.KZ, bes.media), **not** from the Association's own publication; they are not used in any number on the website. **TO COMPLETE:** open the primary source before using them.
 

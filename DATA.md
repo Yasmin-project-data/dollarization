@@ -43,7 +43,7 @@ Official sources: all six series come from official publishers (NBK, Bureau of N
 | Rounding of CPI | monthly values are rounded to 0.1, so computed y/y can differ from the official figure by about 0.1 pp | documented |
 | Revisions | NBK deposit figures may be revised (December 2019 includes final turnovers per an NBK footnote) | **TO CONFIRM** by re-downloading before submission |
 | Deposit rates | averages over all household deposits, not term-specific offers of a bank | stated as a limit on the website |
-| Currency of the data | the deposit and rate series end in 2026-08 although later months have been published | **TO CONFIRM and refresh**: download deposits, rates and CPI for the latest months, then `python src/update.py` |
+| Currency of the data | the deposit and rate series end in 2026-08 although later months are expected to have been published | **TO CONFIRM and refresh**: download deposits, rates and CPI for the latest months, then `python src/update.py` |
 
 ## 4. Release calendar for the next values
 
