@@ -97,8 +97,9 @@ st.write(
     f"A dollar deposit pays {pct(N['deposit_rate_fx'])} and a tenge deposit {pct(N['deposit_rate_kzt'])}. "
     f"The dollar deposit wins only if the tenge weakens by more than {pct(N['breakeven_change'])} in a year. "
     f"That happened in {100 - N['tenge_won_share']:.0f}% of 12-month windows since 2016, "
-    f"mostly around the large devaluations; the largest was in the stress scenario "
-    f"({pct(N['depreciation_stress'], 0)})."
+    f"mostly around the large devaluations. For comparison: the median 12-month change was "
+    f"{pct(N['depreciation_median'])}, and a stress case (the largest monthly jump in the first month, "
+    f"then the median pace) is {pct(N['depreciation_stress'], 0)}."
 )
 
 history = pd.DataFrame(HH["history"])
@@ -156,8 +157,9 @@ with tab_calc:
     rate_kzt = right.number_input("Tenge deposit rate, % per year", 0.0, 40.0, float(N["deposit_rate_kzt"]), 0.1)
     rate_fx = right.number_input("Dollar deposit rate, % per year", 0.0, 15.0, float(N["deposit_rate_fx"]), 0.1)
     scenarios = {row["scenario"]: row["tenge change, %"] for row in HH["scenario_table"]}
+    options = list(scenarios) + ["My own number"]
     choice = st.radio("Tenge change over the deposit term (past quantiles over 12 months)",
-                      list(scenarios) + ["My own number"], horizontal=True)
+                      options, index=options.index("Baseline (median)"), horizontal=True)
     change = (st.slider("Tenge change, % (+ means weaker tenge)", -20.0, 40.0, float(N["depreciation_median"]), 0.5)
               if choice == "My own number" else scenarios[choice])
     growth_kzt = 1 + rate_kzt / 100 * months / 12
