@@ -21,7 +21,7 @@ Team: Yasmin Pipilova, Gulzat Maratova.
 | Model layer (first term) | `src/model.py`, `tests/test_model.py`; commits 2026-10-06 | created with Claude Code (AI_USE.md): **TO COMPLETE (Gulzat)** |
 | First website and tests | `src/app.py`, `tests/test_app.py`, `tests/test_ingest.py`; commits 2026-10-06 and 2026-10-17 | created with Claude Code |
 | Documents and checks | `README.md`, acceptance records in `docs/acceptance_checks.md` (fresh clone, 1 min 23 s), fresh-clone run of 2026-10-18 | |
-| Endterm branch `endterm` | `src/update.py`, `src/clean_data.py`, `src/fx_backtest.py`, `src/build_artifact.py`, `src/check_endterm.py`, `src/endterm_app.py`, `tests/test_endterm.py`, `ledger/evidence_ledger.csv`, `docs/decision.json`, `DATA.md`, `prereg/prereg.md`, `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `tests/acceptance.md`; commits of 2026-12-01 to 2026-12-02 | created with Claude Code in Gulzat's sessions; **TO COMPLETE (Gulzat):** which parts you reviewed, changed and can explain |
+| Endterm branch `endterm` | `src/update.py`, `src/clean_data.py`, `src/fx_backtest.py`, `src/build_artifact.py`, `src/check_endterm.py`, `src/endterm_app.py`, `tests/test_endterm.py`, `ledger/evidence_ledger.csv`, `docs/decision.json`, `DATA.md`, `prereg/prereg.md`, `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `tests/acceptance.md`; commits of 2026-12-01 | created with Claude Code in Gulzat's sessions; **TO COMPLETE (Gulzat):** which parts you reviewed, changed and can explain |
 
 ## Shared work
 

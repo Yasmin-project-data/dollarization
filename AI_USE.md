@@ -8,12 +8,12 @@ Course rules: AI is allowed and must be disclosed (syllabus section 9, brief sec
 
 | Tool | Model shown in the session | Who used it | Dates |
 |---|---|---|---|
-| Claude Code (desktop app, Anthropic) | Claude Sonnet 5.5 | Gulzat | first term: 2026-10-06 to 2026-10-22; endterm: 2026-12-01 to 2026-12-02 |
+| Claude Code (desktop app, Anthropic) | Claude Sonnet 5.5 | Gulzat | first term: 2026-10-06 to 2026-10-22; endterm: 2026-12-01 |
 | Claude (chat) | not exposed | Yasmin | revision work 2026-11-10 to 2026-12-01: **TO COMPLETE (Yasmin)**: tool, version, dates |
 
 Web search by the assistant was used to find the Association of Financiers of Kazakhstan survey and published references (results quoted in the chat; no text was copied into the repository).
 
-## Entries for the endterm (Gulzat, Claude Code, 2026-12-01 to 2026-12-02)
+## Entries for the endterm (Gulzat, Claude Code, 2026-12-01)
 
 Prompts (verbatim, from the chat that Gulzat keeps; the full export is available on request):
 

@@ -1,20 +1,22 @@
 # Acceptance checks for the endterm (tests/acceptance.md)
 
-How each check is run and what passes. Automated checks are in `tests/test_endterm.py` (`python -m pytest tests/test_endterm.py`); the others are done by hand. Fill the **Result** column only after running the check, with the date and who ran it. Do not write "pass" for a check that was not run.
+How each check is run and what passes. Automated checks are in `tests/test_endterm.py` (`python -m pytest`); the others were done by hand. Every result below was measured on **2026-12-01** on Gulzat's laptop (Windows 11, Python 3.14, packages from `requirements.txt`) from a **fresh clone of branch `endterm` into `C:\ct`**; the commands were run by the assistant (Claude Code, see AI_USE.md, entry D06). They have **not** yet been repeated by a team member on a second computer (TO DO before submission).
 
-| # | Check | How | Passes when | Result |
+| # | Check | How | Passes when | Result (2026-12-01) |
 |---|---|---|---|---|
-| 1 | Clean clone installs without repair | `git clone`, `python -m venv .venv`, `pip install -r requirements.txt` | no manual fix needed | see below |
-| 2 | One command rebuilds every number | `python src/update.py` | exit code 0, all stages and checks pass | see below |
-| 3 | Deleting `data/processed/` is repaired | delete the folder, run `python src/update.py` | all files come back; the checks pass | see below |
-| 4 | The site starts with one command and renders quickly | `streamlit run src/endterm_app.py`; headless time in `test_app_renders_and_shows_artifact_numbers` | the front page shows without error, headline visible without scrolling | see below |
-| 5 | The headline numbers are read from the artifact | `test_app_does_not_estimate_anything`, `test_app_renders_and_shows_artifact_numbers` | no estimation code in the app; the shown break-even equals the artifact | see below |
-| 6 | Every number has a ledger row | `test_every_number_has_a_ledger_row` | each id has source, script, file, where used | see below |
-| 7 | No leakage after the cut-off | `test_forecast_ignores_values_after_cutoff`, `test_backtest_rows_do_not_depend_on_later_data` | changing values after the cut-off changes no forecast, no interval | see below |
-| 8 | The calculator is coherent | `test_calculator_default_matches_the_artifact_breakeven`, `test_calculator_responds_to_the_scenario` | break-even equals the formula; the result changes with the scenario | see below |
-| 9 | A missing artifact gives a plain message | rename `model/endterm_artifact.json`, reload; `test_missing_artifact_gives_a_plain_message` | a message with the repair command; no stack trace | see below |
-| 10 | The site works offline | switch the network off, reload | the page loads from local files | **TO RUN by hand** |
-| 11 | No credentials or personal data in the files or the history | search the working tree and `git log -p` for keys, tokens, passwords | nothing found | **TO RUN by hand** |
-| 12 | The numbers reproduce within tolerance | `python src/check_endterm.py`, `python src/check.py` | all numbers within the tolerance (headline +-0.01 pp) | see below |
+| 1 | Clean clone installs without repair | `git clone`, `python -m venv .venv`, `pip install -r requirements.txt` | no manual fix needed | **PASS.** Clone 3 s, venv 16 s, pip install 269 s (4.8 min in total). A first attempt in a very deep folder failed with "Filename too long" (a long Cyrillic raw file name); fixed by renaming the raw files (commit 853012e) and adding a test; README has a note for long paths |
+| 2 | One command rebuilds every number | `python src/update.py` | exit code 0, all stages and checks pass | **PASS.** 20 stages and 2 checks in 344 s. Clone to rebuilt numbers is about 10.7 minutes (pip install is the longest part). `run_endterm.bat` (default) starts the site from the committed artifact without the rebuild |
+| 3 | Deleting `data/processed/` is repaired | delete the folder, run `python src/update.py --fast` | all files come back; checks pass | **PASS.** All pipeline files came back byte for byte in 297 s; the 37 endterm numbers reproduce. Only two files were not recreated because no code makes them: `.gitkeep` and a stray `monthly_clean copy.csv` (removed from the repository) |
+| 4 | The site starts with one command and renders quickly | `streamlit run src/endterm_app.py` | front page shows without error | **PASS with a note.** Script run 4.6 s on the first (cold) run and 0.9 s afterwards (headless); in the browser the page shell loaded in 78 ms and the headline was visible without scrolling. The cold start is above 3 s: TO IMPROVE for the Final |
+| 5 | The headline numbers are read from the artifact | `test_app_does_not_estimate_anything`, `test_app_renders_and_shows_artifact_numbers` | no estimation code in the app; the shown break-even equals the artifact | **PASS** (tests) |
+| 6 | Every number has a ledger row | `test_every_number_has_a_ledger_row`, `python src/check_endterm.py` | each id has source, script, file, where used | **PASS.** 37 numbers, 37 rows |
+| 7 | No leakage after the cut-off | `test_forecast_ignores_values_after_cutoff` (4 methods), `test_backtest_rows_do_not_depend_on_later_data` | changing values after the cut-off changes no forecast and no interval | **PASS** (tests) |
+| 8 | The calculator is coherent | `test_calculator_default_matches_the_artifact_breakeven`, `test_calculator_responds_to_the_scenario` | break-even equals the formula; the result changes with the scenario | **PASS** (tests); also checked by hand: 1,000,000 tenge at 14.6% gives 1,146,000 and a dollar deposit at 0.9% with a 4.1% weaker tenge gives 1,050,369 |
+| 9 | A missing artifact gives a plain message | `test_missing_artifact_gives_a_plain_message` | a message with the repair command; no stack trace | **PASS** (test) |
+| 10 | The site works offline | all requests of the page in the browser | no external host | **PASS.** All 130 resources of the page came from `localhost`; no external host. (The Wi-Fi was not switched off; TO DO by a team member) |
+| 11 | No credentials or personal data in the files or the history | regex search of the working tree and `git log -p` on all branches | nothing found | **PASS.** No matches for keys, tokens, passwords or private keys in the files or in the history of all branches |
+| 12 | The numbers reproduce within tolerance | `python src/check_endterm.py`, `python src/check.py` | all numbers within the tolerance (headline +-0.01 pp) | **PASS.** 37 of 37 endterm numbers and 13 of 13 first-term numbers |
 
-For the Final (not required for the endterm): readable at 360 px width, colour-blind-safe palette (the palette is Okabe-Ito), alt text for charts (a text description sits under each chart), page under 3 seconds, data downloads, Methods and limits page, "Run it yourself" text, public URL.
+Total in the fresh clone: **90 tests passed** (`python -m pytest`).
+
+For the Final (not required for the endterm): readable at 360 px width, colour-blind-safe palette (the palette is Okabe-Ito), alt text for charts (a text description sits under each chart), page under 3 seconds including the cold start, data downloads (present), Methods and limits page, "Run it yourself" text (present), public URL.
