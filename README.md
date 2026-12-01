@@ -16,7 +16,26 @@ Main result so far: on the 26 months held out from estimation, the model does **
 
 If `model/artifact.json` is missing or unreadable, the website shows a notice instead of the driver panel and scenario control, and the data panels keep working.
 
-## Quick start: one command
+## Endterm: tenge or dollars (branch `endterm`)
+
+The endterm product is a deposit desk for Kazakh households: should savings go into a tenge or a dollar deposit? It keeps the dollarization work as context and as a secondary view for bank treasuries.
+
+```bat
+run_endterm.bat
+```
+
+or, in two commands (the same thing):
+
+```bash
+python src/update.py
+streamlit run src/endterm_app.py
+```
+
+`python src/update.py` runs 20 stages in a safe order (cleaning, final model, backtests, artifact, ledger) and then the checks; `--fast` skips the slow first-term stages, `--list` prints the stages. The website (`src/endterm_app.py`) only reads `model/endterm_artifact.json`; the provenance of every number is in `ledger/evidence_ledger.csv`. Publication as a static public site is planned for the Final.
+
+Documents for the endterm: `DATA.md` (data audit), `prereg/prereg.md` (pre-registration), `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `AI_USE.md`, `CONTRIBUTIONS.md`, `DECLARATION.md`, `tests/acceptance.md`. Tests: `python -m pytest`. Reproducibility of the endterm numbers: `python src/check_endterm.py` (headline within +-0.01 pp).
+
+## Quick start: one command (first term)
 
 On Windows, from the project folder (double-click `run.bat`, or type it in a terminal):
 

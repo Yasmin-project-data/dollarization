@@ -135,7 +135,8 @@ st.markdown(
     "- The rates are National Bank averages over all household deposits, not an offer from a bank; "
     "no exchange-rate spread, no tax, no deposit-insurance limits.\n"
     "- The 12-month windows overlap, so they are about ten independent years, not 116 observations.\n"
-    "- The rule is a decision aid built on past years; it is not a forecast of the tenge."
+    "- The rule is a decision aid built on past years; it is not a forecast of the tenge.\n"
+    "- This page is an educational project of two students. It is not investment advice."
 )
 
 # ---------------------------------------------------------------------------
