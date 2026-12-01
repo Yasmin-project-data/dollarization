@@ -23,11 +23,11 @@ Prompts (verbatim, from the chat that Gulzat keeps; the full export is available
 
 | ID | Material (exact location) | What the AI did | Student action | Verification by the student |
 |---|---|---|---|---|
-| D01 | `docs/decision.json` (commit d60474c), the decision text on the website | drafted the decision, rule and loss wording | **TO COMPLETE (Gulzat/Yasmin)**: choices of decision-maker, date, threshold are the team's | **TO COMPLETE** |
+| D01 | `docs/decision.json` (commit 92030f4), the decision text on the website | drafted the decision, rule and loss wording | **TO COMPLETE (Gulzat/Yasmin)**: choices of decision-maker, date, threshold are the team's | **TO COMPLETE** |
 | D02 | `DATA.md`, addition to `data/raw/SOURCES.md` | drafted the source table, gaps and notes from existing files | **TO COMPLETE**: fill the items marked TO CONFIRM | **TO COMPLETE** |
 | D03 | `prereg/prereg.md` | drafted the pre-registration; numbers copied from `model/endterm_artifact.json` | **TO COMPLETE**: confirm every rule before the freeze commit | **TO COMPLETE** |
 | D04 | `docs/model_card.md` | drafted the model card and the named past failure | **TO COMPLETE** | **TO COMPLETE**: compare each number with the ledger |
-| D05 | `src/clean_data.py` (commit 0c5a826) | merged the cleaning rule (Yasmin's, commit 7fd5a47, and a later addition in `src/revision_m2.py`) into one script | **TO COMPLETE** | assistant ran the script: outlier log identical byte for byte; cleaned table equal to the committed one within floating-point rounding; test `test_cleaning_rebuilds_the_committed_file` |
+| D05 | `src/clean_data.py` (commit 23e915f) | merged the cleaning rule (Yasmin's, commit 7fd5a47, and a later addition in `src/revision_m2.py`) into one script | **TO COMPLETE** | assistant ran the script: outlier log identical byte for byte; cleaned table equal to the committed one within floating-point rounding; test `test_cleaning_rebuilds_the_committed_file` |
 | D06 | `src/update.py`, `src/build_artifact.py`, `src/check_endterm.py`, `ledger/evidence_ledger.csv` | wrote the one-command pipeline, the artifact builder and the checks | **TO COMPLETE** | assistant ran the full pipeline (20 stages) and the checks; tests in `tests/test_endterm.py` |
 | D07 | `src/fx_backtest.py`, `outputs/fx_backtest_*.csv` | wrote the 12-month exchange-rate rolling-origin backtest and the regret tables | **TO COMPLETE** | tests: no leakage after the cut-off, backtest rows independent of later data, Diebold-Mariano detects a better method |
 | D08 | `src/endterm_app.py` | wrote the read-only website | **TO COMPLETE** | tests: renders, shows artifact numbers, calculator equals the break-even formula, does not estimate anything, plain message when the artifact is missing |
