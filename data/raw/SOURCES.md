@@ -73,3 +73,18 @@
 - Note: dates in the file are the first day of each month; converted to monthly periods in src/ingest.py
 - Period in file: 1992-01 to 2026-07 (415 months)
 - Publication lag: about 2 months (August 2026 not yet available on 2026-10-04)
+
+## Households' net purchases of US dollars (exchange offices)
+- Files: data/raw/fx_exchange_offices/ (11 Excel files, one per year, one sheet per month, named "month_YY")
+- Publisher: National Bank of the Republic of Kazakhstan (NBK)
+- Table title (as recorded by the team): "Purchase/sale of cash foreign currency by exchange offices of the Republic of Kazakhstan"
+- URL: TO CONFIRM (team: add the NBK page address and the menu path used to download the files)
+- Retrieved: TO CONFIRM (team: add the download date; files were added to the repository on 2026-12-01)
+- Years by file (read from the first sheet name of each file): 2016 (the .xlsx), 2017 "покпродрус201712", 2018 "покпродрус201812", 2019 "Сайт рус7", 2020 "Сайт рус14 (1)", 2021 "Сайт рус14", 2022 "1222 рус", 2023 "1223 рус", 2024 "1224 рус", 2025 "1225 рус", 2026 "1026 рус" (January to October)
+- Period used: 2016-01 to 2026-10 (130 monthly values), built by src/build_fx_purchases.py into data/processed/fx_purchases.csv
+- Frequency: monthly
+- Units: 2016-2017 files give purchase and sale in thousand USD (2016: net = sale - purchase; 2017: net given as a column); from 2018 the net sale is given in million tenge. 2016-2017 values are converted to million tenge with the monthly average USD/KZT rate.
+- Variable: net USD purchases = sales minus purchases of USD by exchange offices in the "Total" row, USD column. Positive means households were net buyers of dollars. In the model it is divided by the previous month's total household deposits.
+- Known data problems (all handled in src/build_fx_purchases.py, see docs/data_cleaning_log.md): the sheet named "august_18" is titled "September" inside the file (the script takes the month from the sheet name and prints a warning); a duplicate sheet for 2019 ("7_1") was removed; two formats of the NBK files (see Units)
+- Revisions: not checked (TO CONFIRM)
+- Note: cash purchases at exchange offices are only a part of households' dollar buying (bank transfers and card conversions are not covered)
