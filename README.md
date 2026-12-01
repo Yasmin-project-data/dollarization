@@ -20,16 +20,21 @@ If `model/artifact.json` is missing or unreadable, the website shows a notice in
 
 The endterm product is a deposit desk for Kazakh households: should savings go into a tenge or a dollar deposit? It keeps the dollarization work as context and as a secondary view for bank treasuries.
 
+To see the website (installs the packages the first time, then starts it from the committed artifact):
+
 ```bat
 run_endterm.bat
 ```
 
-or, in two commands (the same thing):
+To rebuild every number from the raw data and check them (about 6 minutes), then start the website:
 
-```bash
-python src/update.py
-streamlit run src/endterm_app.py
+```bat
+run_endterm.bat update
 ```
+
+The same by hand: `pip install -r requirements.txt`, `streamlit run src/endterm_app.py` (site) and `python src/update.py` (rebuild).
+
+Windows note: if `git clone` stops with "Filename too long", clone into a shorter folder (for example `C:\projects`) or run `git config --global core.longpaths true` first.
 
 `python src/update.py` runs 20 stages in a safe order (cleaning, final model, backtests, artifact, ledger) and then the checks; `--fast` skips the slow first-term stages, `--list` prints the stages. The website (`src/endterm_app.py`) only reads `model/endterm_artifact.json`; the provenance of every number is in `ledger/evidence_ledger.csv`. Publication as a static public site is planned for the Final.
 
