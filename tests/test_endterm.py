@@ -133,6 +133,15 @@ def test_no_script_blocks_on_a_plot_window():
     assert 'MPLBACKEND="Agg"' in source
 
 
+def test_raw_file_names_are_short_and_ascii():
+    """A long Cyrillic file name made `git clone` fail on Windows ("Filename too long")."""
+    for path in (ROOT / "data" / "raw").rglob("*"):
+        if path.is_file():
+            relative = path.relative_to(ROOT).as_posix()
+            assert relative.isascii(), relative
+            assert len(relative) <= 100, f"{relative} is {len(relative)} characters long"
+
+
 # ---------------------------------------------------------------------------
 # Artifact, ledger and numbers
 # ---------------------------------------------------------------------------
