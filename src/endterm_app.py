@@ -237,6 +237,13 @@ with tab_model:
     st.subheader("Model behind the dollarization nowcast")
     st.write("Error-correction model of the monthly change in dollarization, with the households' net dollar "
              "purchases of the previous month as an extra driver.")
+    st.write(
+        f"Final model: {MD['final_model'].lower()}. On the test period (2024-07 onwards) its error is "
+        f"{N['final_model_rmse_ratio']:.2f} times the naive error, not significantly different "
+        f"(Diebold-Mariano p = {N['final_model_dm_p']:.2f}). Residual tests: Ljung-Box on 4 lags "
+        f"p = {N['final_model_lb4_p']:.3f}, on 12 lags p = {N['final_model_lb12_p']:.3f}, Jarque-Bera "
+        f"p = {N['final_model_jb_p']:.4f}."
+    )
     coef = pd.DataFrame(MD["coefficients"])
     st.dataframe(coef.round(4), hide_index=True, width="stretch")
     st.write("**Do insignificant drivers act through dollar purchases?** (indirect effect, bootstrap 95% interval)")

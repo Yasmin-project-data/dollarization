@@ -146,5 +146,25 @@
  "nowcast_coverage80": {
   "value": 79.34782608695652,
   "tolerance": 0.01
+ },
+ "final_model_lb4_p": {
+  "value": 0.0190447197663151,
+  "tolerance": 0.01
+ },
+ "final_model_lb12_p": {
+  "value": 0.0565324115805286,
+  "tolerance": 0.01
+ },
+ "final_model_jb_p": {
+  "value": 0.0001753414820021,
+  "tolerance": 0.01
+ },
+ "final_model_rmse_ratio": {
+  "value": 0.9595513708175448,
+  "tolerance": 0.01
+ },
+ "final_model_dm_p": {
+  "value": 0.8376313503019857,
+  "tolerance": 0.01
  }
 }

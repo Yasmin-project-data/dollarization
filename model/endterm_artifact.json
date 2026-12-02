@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-01T10:55:59+00:00",
+  "generated_at": "2026-12-02T02:46:22+00:00",
   "git_commit": null,
   "data_last_month": "2026-08",
   "sources": {
@@ -62,7 +62,12 @@
   "nowcast_rmse_ratio": 0.8238395809621586,
   "nowcast_dm_p": 0.1371668692851827,
   "nowcast_months": 92,
-  "nowcast_coverage80": 79.34782608695652
+  "nowcast_coverage80": 79.34782608695652,
+  "final_model_lb4_p": 0.0190447197663151,
+  "final_model_lb12_p": 0.0565324115805286,
+  "final_model_jb_p": 0.0001753414820021,
+  "final_model_rmse_ratio": 0.9595513708175448,
+  "final_model_dm_p": 0.8376313503019857
  },
  "decision": {
   "status": "DRAFT written with AI help: the team must confirm every choice and rewrite the text in its own words (see AI_USE.md, entry D01)",
@@ -1529,6 +1534,7 @@
   ]
  },
  "model": {
+  "final_model": "A, purchases not cleaned",
   "coefficients": [
    {
     "term": "const",
@@ -1618,36 +1624,24 @@
     "month of largest": "2019-06"
    }
   ],
-  "diagnostics_final_script": [
+  "final_model_test": [
    {
-    "test": "Breusch-Godfrey (4)",
-    "H0": "no autocorrelation",
-    "p-value": 0.0099093944837713,
-    "problem at 5%": true
+    "forecast": "A, purchases not cleaned",
+    "RMSE": 0.5001295434866462,
+    "MAE": 0.3733457647330094,
+    "RMSE ratio vs naive": 0.9595513708175448,
+    "MAE ratio vs naive": 0.8529268489964009,
+    "better months": 18.0,
+    "DM p": 0.8376313503019857
    },
    {
-    "test": "Ljung-Box (12)",
-    "H0": "no autocorrelation",
-    "p-value": 0.0436828136094319,
-    "problem at 5%": true
-   },
-   {
-    "test": "Breusch-Pagan",
-    "H0": "homoskedastic",
-    "p-value": 0.1905681662748538,
-    "problem at 5%": false
-   },
-   {
-    "test": "Jarque-Bera",
-    "H0": "normal residuals",
-    "p-value": 0.0002736815459574,
-    "problem at 5%": true
-   },
-   {
-    "test": "CUSUM",
-    "H0": "stable coefficients",
-    "p-value": 0.9920881433848598,
-    "problem at 5%": false
+    "forecast": "naive",
+    "RMSE": 0.521211848262519,
+    "MAE": 0.4377230769230772,
+    "RMSE ratio vs naive": 1.0,
+    "MAE ratio vs naive": 1.0,
+    "better months": null,
+    "DM p": null
    }
   ],
   "mediation": [
@@ -1698,26 +1692,6 @@
   ],
   "significant_indirect": [
    "inflation_yoy"
-  ],
-  "final_choice_test": [
-   {
-    "forecast": "A simple (BIC choice)",
-    "RMSE": 0.5034625160263693,
-    "MAE": 0.373314250791427,
-    "RMSE ratio vs naive": 0.965946030783226,
-    "MAE ratio vs naive": 0.8528548538395453,
-    "better months": 18.0,
-    "DM p": 0.8680563251875383
-   },
-   {
-    "forecast": "naive",
-    "RMSE": 0.521211848262519,
-    "MAE": 0.4377230769230772,
-    "RMSE ratio vs naive": 1.0,
-    "MAE ratio vs naive": 1.0,
-    "better months": null,
-    "DM p": null
-   }
   ],
   "stationarity": [
    {
@@ -1928,7 +1902,7 @@
  "flags": [
   "The dollarization nowcast is lower in error than the naive forecast but not significantly (Diebold-Mariano p = 0.14).",
   "No exchange-rate method beat the naive 'no change' forecast at 12 months (best ratio 1.29).",
-  "Residual tests failed at 5%: Breusch-Godfrey (4), Ljung-Box (12), Jarque-Bera.",
+  "Residual tests of the final model failed at 5%: Ljung-Box (4 lags), Jarque-Bera.",
   "The nowcast was worse than naive in 2019, 2025."
  ]
 }

@@ -42,7 +42,9 @@ STAGES = [
     ("final model choice", "src/revision_final_choice.py", False),
     ("autocorrelation", "src/revision_autocorr.py", False),
     # revision_lags_final.py must run BEFORE revision_diagnostics_final.py: both write
-    # outputs/final_model_*.csv and the second one holds the final model.
+    # outputs/final_model_*.csv. Those files (and revision_final_choice.py) describe the variant with CLEANED
+    # purchases, a candidate. The FINAL model (purchases not cleaned, confirmed 2026-12-02) is the one in
+    # revision_autocorr.py (outputs/autocorr_*.csv, chosen_model_ols_vs_gls.csv), backtest.py and scenarios.py.
     ("final lag grid", "src/revision_lags_final.py", False),
     ("final model diagnostics", "src/revision_diagnostics_final.py", False),
     ("dollarization scenarios", "src/scenarios.py", False),

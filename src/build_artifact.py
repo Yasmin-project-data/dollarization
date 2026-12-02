@@ -215,14 +215,34 @@ def main():
             "empirical", "src/backtest.py", "outputs/backtest_forecasts.csv", "Treasury: record")
 
     # --- model tables --------------------------------------------------------------------
+    # The final model is "A, purchases not cleaned" (confirmed by the team on 2026-12-02): its coefficients
+    # are in chosen_model_ols_vs_gls.csv, its residual tests in autocorr_diagnostics.csv and its test-period
+    # accuracy in autocorr_test.csv, all written by src/revision_autocorr.py. The scripts
+    # revision_lags_final.py, revision_diagnostics_final.py and revision_final_choice.py describe the
+    # variant with CLEANED purchases and are not used for the final model.
+    final_name = "A, purchases not cleaned"
     coef = pd.read_csv(OUT / "chosen_model_ols_vs_gls.csv").rename(columns={"Unnamed: 0": "term"})
     diag = pd.read_csv(OUT / "autocorr_diagnostics.csv")
-    final_diag = pd.read_csv(OUT / "final_model_diagnostics.csv")
+    final_diag = diag[diag["model"] == final_name].iloc[0]
     med = pd.read_csv(OUT / "mediation_purchases.csv")
-    final_test = pd.read_csv(OUT / "final_choice_test.csv")
+    final_test = pd.read_csv(OUT / "autocorr_test.csv")
+    ft = final_test.set_index("forecast")
     outliers = pd.read_csv(OUT / "outlier_log.csv")
     stationarity = pd.read_csv(OUT / "stationarity_tests.csv")
-    failed = [r["test"] for r in records(final_diag) if r.get("problem at 5%") in (True, "True")]
+    resid_tests = [("Ljung-Box (4 lags)", final_diag["Ljung-Box(4) p"], "final_model_lb4_p"),
+                   ("Ljung-Box (12 lags)", final_diag["Ljung-Box(12) p"], "final_model_lb12_p"),
+                   ("Jarque-Bera", final_diag["Jarque-Bera p"], "final_model_jb_p")]
+    for label, p_value, key in resid_tests:
+        led.add(key, p_value, "p-value", f"Final model residual test: {label}", src_dep,
+                "test of the residuals of the model with purchases not cleaned", "src/revision_autocorr.py",
+                "outputs/autocorr_diagnostics.csv", "Model: diagnostics; Home: limits")
+    led.add("final_model_rmse_ratio", ft.loc[final_name, "RMSE ratio vs naive"], "ratio",
+            "Final model: test-period RMSE vs naive", src_dep, "validation/test split fixed in advance",
+            "src/revision_autocorr.py", "outputs/autocorr_test.csv", "Model: accuracy")
+    led.add("final_model_dm_p", ft.loc[final_name, "DM p"], "p-value",
+            "Final model: Diebold-Mariano p vs naive on the test period", src_dep, "DM test on squared errors",
+            "src/revision_autocorr.py", "outputs/autocorr_test.csv", "Model: accuracy")
+    failed = [label for label, p_value, _ in resid_tests if p_value < 0.05]
     sig_indirect = [r["variable"] for r in records(med) if r.get("significant indirect") in (True, "True")]
 
     flags = []
@@ -233,7 +253,7 @@ def main():
         flags.append("No exchange-rate method beat the naive 'no change' forecast at 12 months "
                      f"(best ratio {acc12.drop('naive')['RMSE_ratio_vs_naive'].min():.2f}).")
     if failed:
-        flags.append("Residual tests failed at 5%: " + ", ".join(failed) + ".")
+        flags.append("Residual tests of the final model failed at 5%: " + ", ".join(failed) + ".")
     by_year = pd.read_csv(OUT / "backtest_by_year.csv")
     worse = by_year[by_year["RMSE ratio vs naive"] > 1]
     if len(worse):
@@ -262,10 +282,9 @@ def main():
                      "scenarios": records(pd.read_csv(OUT / "scenarios.csv")),
                      "nowcast_accuracy": records(bt_acc.reset_index()),
                      "nowcast_by_year": records(by_year)},
-        "model": {"coefficients": records(coef), "diagnostics_candidates": records(diag),
-                  "diagnostics_final_script": records(final_diag),
+        "model": {"final_model": final_name, "coefficients": records(coef),
+                  "diagnostics_candidates": records(diag), "final_model_test": records(final_test),
                   "mediation": records(med), "significant_indirect": sig_indirect,
-                  "final_choice_test": records(final_test),
                   "stationarity": records(stationarity)},
         "data": {"outliers": records(outliers),
                  "cleaning_rule": "Monthly change beyond Q1 - 3*IQR or Q3 + 3*IQR from 2016-01 is replaced by linear interpolation."},
