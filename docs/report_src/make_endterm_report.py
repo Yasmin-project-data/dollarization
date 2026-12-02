@@ -287,8 +287,8 @@ para(f"Data to {art['meta']['data_last_month']}. Numbers built {art['meta']['gen
 para("Repository (public): https://github.com/Yasmin-project-data/dollarization, branch endterm. The default branch "
      "main still shows the first-term version; the work described here is on the branch endterm.", size=10, after=8)
 callout("DRAFT prepared with AI assistance (Claude Code, Anthropic). The team rewrites it in its own words and "
-        "checks every number before submission. Use of AI is described in Appendix C and in AI_USE.md. "
-        "Items the team still has to confirm are listed in section 10.")
+        "checks every number before submission. Use of AI is described in Appendix B and in AI_USE.md. "
+        "Items the team still has to confirm are listed in section 12.")
 
 doc.add_heading("Summary", level=1)
 doc.add_paragraph(
@@ -549,8 +549,79 @@ for text in (
         "This is an educational project of two students, not investment advice."):
     bullet(text)
 
-# 9 ------------------------------------------------------------------------
-doc.add_heading("9. Next steps for the Final", level=1)
+# 9 (new) ------------------------------------------------------------------
+doc.add_heading("9. What the evidence shows, and how strongly", level=1)
+doc.add_paragraph(
+    "For each main claim, where the evidence is and how far it carries. \"Strong\" means the result would survive "
+    "the objections we know of; \"weak\" means it points in a direction but is not distinguishable from chance.")
+table(["Claim", "Evidence", "Strength and caveat"],
+      [[f"The tenge deposit paid more than the dollar deposit in {N['tenge_won_share']:.0f}% of 12-month windows.",
+        "outputs/fx_backtest_forecasts.csv; ledger id tenge_won_share.",
+        "Strong for 2016-2025 and these average rates. The windows overlap (about ten independent years); no "
+        "spreads or tax."],
+       [f"No method beat the naive forecast of the exchange rate at 12 months (best ratio {f2(N['fx_best_other_ratio'])}).",
+        "outputs/fx_backtest_accuracy.csv; Diebold-Mariano p between 0.22 and 0.28.",
+        "Strong as a negative result; the differences are not significant in either direction."],
+       [f"Always choosing the tenge deposit had the lowest regret ({f1(N['regret_mean_tengegoal_tenge'])}% against "
+        f"{f1(N['regret_mean_tengegoal_usd'])}% for always dollars).",
+        "outputs/fx_backtest_decisions.csv.",
+        "Moderate: it depends on the average rates and the regret measure; the worst window cost "
+        f"{f1(N['regret_worst_tengegoal_tenge'])}%."],
+       [f"The dollarization nowcast has {f2(N['nowcast_rmse_ratio'])} times the naive error.",
+        "outputs/backtest_accuracy.csv (92 months); outputs/autocorr_test.csv (test period).",
+        f"Weak: not significant (p = {f2(N['nowcast_dm_p'])} in the rolling test, p = {f2(N['final_model_dm_p'])} on "
+        "the test period); worse than naive in 2019 and 2025."],
+       ["Dollar purchases of households carry part of the effect of inflation on dollarization.",
+        "outputs/mediation_purchases.csv (bootstrap).",
+        "Weak to moderate: one driver out of four, opposite signs of the direct and indirect effect, residual tests fail."],
+       ["The numbers can be rebuilt and no forecast uses data after its origin.",
+        "Fresh clone: 90 tests passed and all recorded numbers reproduced (acceptance table, section 7); tests that change data after a cut-off.",
+        "Strong for the forecasts. Disclosed limits: the model of the nowcast was chosen on a period that overlaps "
+        "the backtest from 2019, and the outlier thresholds use the whole sample."]],
+      [5.6, 5.0, 6.0], font=8.5)
+
+# 10 (new) -----------------------------------------------------------------
+doc.add_heading("10. Questions we expect, and our answers", level=1)
+qa = [
+    ("How accurate is your model?",
+     f"We do not claim that it is accurate. For the exchange rate, no method beat \"no change\" at 12 months, so the page "
+     f"does not forecast it. For dollarization the model's error is {f2(N['nowcast_rmse_ratio'])} times the naive error, "
+     f"which is not significant (p = {f2(N['nowcast_dm_p'])}). What we can show is that the tests are honest and the "
+     "intervals are calibrated (about 79% coverage for an 80% interval)."),
+    ("Why keep a model that does not beat the benchmark?",
+     "The household page does not depend on a forecast: it uses the break-even and the history. The nowcast is a "
+     "secondary view for banks; it describes the past and its limits are stated on the page. The brief says a model "
+     "that loses to its benchmark is a result."),
+    ("Is the dollar not the safe choice?",
+     f"It pays only if the tenge weakens by more than {f1(N['breakeven_change'])}% in a year; that happened in "
+     f"{100 - N['tenge_won_share']:.0f}% of windows. Dollars win in episodes of sharp weakening, which is why the page "
+     "shows the worst case next to the average."),
+    ("Why 12 months, and why regret?",
+     "A deposit term is typically a year, and the brief requires the backtest horizon to equal the decision horizon. "
+     "Regret is the money lost against the better deposit, in percent of the amount; it is easy to explain and can be "
+     "computed for a household with goals in tenge or in dollars."),
+    ("How do you know there is no leakage?",
+     "The forecast function takes a series and a cut-off month and uses nothing later; tests change every value after "
+     "the cut-off and require identical forecasts and intervals for all four methods. Deposit rates at each origin are "
+     "those of that month."),
+    ("The residual tests fail. Why do you keep the model?",
+     "Two tests fail (Ljung-Box on 4 lags, Jarque-Bera). Models that remove the autocorrelation forecast worse, and "
+     "the non-normality comes from one month (June 2019), which we treat as a real event. We keep the simpler model for "
+     "the nowcast, say that conclusions about single coefficients are conditional, and do not use it for the household "
+     "decision."),
+    ("What would change your recommendation?",
+     "If the break-even depreciation fell below the median past depreciation (about "
+     f"{f1(N['depreciation_median'])}% a year) the tenge deposit would lose its margin and the page would show a split; "
+     "a regime like 2022, where drifts failed, would be a reason to distrust the history."),
+    ("Who did what, and what was done with AI?",
+     "CONTRIBUTIONS.md lists files and versions by member; AI_USE.md lists every AI-assisted file, the prompts that "
+     "exist and what was checked. Each member can explain any file, including those written by the other."),
+]
+for question, answer in qa:
+    rich([("Q. " + question + " ", True), (answer, False)])
+
+# 11 -----------------------------------------------------------------------
+doc.add_heading("11. Next steps for the Final", level=1)
 for text in (
         "Publish the site as a static page with a public address and check it at 360 px width and under three seconds "
         "including the cold start.",
@@ -564,7 +635,7 @@ for text in (
     bullet(text)
 
 # 10 -----------------------------------------------------------------------
-doc.add_heading("10. Open items the team must confirm", level=1)
+doc.add_heading("12. Open items the team must confirm", level=1)
 for text in (
         "The date of the decision (the base-rate meeting of 4 December 2026 is a placeholder to check against the "
         "National Bank calendar) and the wording of the decision.",
@@ -577,21 +648,10 @@ for text in (
 
 # Appendices ----------------------------------------------------------------
 doc.add_page_break()
-doc.add_heading("Appendix A. Key numbers and where they come from", level=1)
-ledger = pd.read_csv(LEDGER).set_index("id")
-keys = ["dollarization_latest", "breakeven_change", "tenge_won_share", "regret_mean_tengegoal_tenge",
-        "regret_mean_tengegoal_usd", "fx_best_other_ratio", "fx_naive_coverage", "forecast_naive_rate",
-        "nowcast_rmse_ratio", "nowcast_dm_p", "threshold_pp", "threshold_const_pp"]
-rows = []
-for k in keys:
-    r, v = ledger.loc[k], N[k]
-    value = v if isinstance(v, str) else f"{v:.2f}"
-    rows.append([k, r["label"], f"{value} {r['unit']}", r["script"]])
-table(["Id", "Meaning", "Value", "Script"], rows, [3.9, 6.3, 3.0, 3.4], font=8)
-doc.add_paragraph(f"All {len(ledger)} numbers of the website have such a row in ledger/evidence_ledger.csv with source, "
-                  "date retrieved, transformation, script, file and where used.")
-
-doc.add_heading("Appendix B. Files", level=1)
+doc.add_heading("Appendix A. Files and where the numbers come from", level=1)
+ledger = pd.read_csv(LEDGER)
+doc.add_paragraph(f"Every one of the {len(ledger)} numbers of the website has a row in ledger/evidence_ledger.csv with its source, "
+                  "date retrieved, transformation, script, file and where it is used.")
 for lead, text in (
         ("Pipeline: ", "src/update.py (20 stages and checks), src/clean_data.py, src/fx_backtest.py, src/build_artifact.py, "
          "src/check_endterm.py."),
@@ -602,7 +662,7 @@ for lead, text in (
         ("Tests: ", "tests/test_endterm.py and the first-term tests (90 in total).")):
     bullet(text, lead)
 
-doc.add_heading("Appendix C. Use of AI, reuse and contributions", level=1)
+doc.add_heading("Appendix B. Use of AI, reuse and contributions", level=1)
 doc.add_paragraph(
     "AI tools were used for code, tests and drafts of the documents and of this report: Claude Code (Anthropic, model "
     "shown in the session: Claude Sonnet 5.5) by Gulzat, and a Claude chat by Yasmin for the revision scripts. The "
