@@ -78,8 +78,8 @@
 - Files: data/raw/fx_exchange_offices/ (11 Excel files, one per year, one sheet per month, named "month_YY")
 - Publisher: National Bank of the Republic of Kazakhstan (NBK)
 - Table title (as recorded by the team): "Purchase/sale of cash foreign currency by exchange offices of the Republic of Kazakhstan"
-- URL: TO CONFIRM (team: add the NBK page address and the menu path used to download the files)
-- Retrieved: TO CONFIRM (team: add the download date; files were added to the repository on 2026-12-01)
+- URL: https://nationalbank.kz/ru/news/pokupkaprodazha-inostrannoy-valyuty-/rubrics/1539 (page title: "Покупка/продажа иностранной валюты"; address given by Yasmin, opens on 2026-12-02)
+- Retrieved: 2026-11-27 (date given by Yasmin; the files were added to the repository on 2026-12-01)
 - File names: the 11 files were renamed on 2026-12-01 from their original download names to short ASCII names (`NN_nbk_offices_YYYY.xls`, NN = the order in which src/build_fx_purchases.py reads them) because the longest original name made `git clone` fail on Windows ("Filename too long"). The content was not changed: the series built from them is byte-identical before and after. Year in the new name = year on the first sheet of the file. Original names: 2016 "Покупкапродажа наличной иностранной валюты обменными пунктами Республики Казахстан январьдекабрь 2016г.xlsx"; 2017 "покпродрус201712.xls"; 2018 "покпродрус201812.xls"; 2019 "Сайт рус7.xls"; 2020 "Сайт рус14 (1).xls"; 2021 "Сайт рус14.xls"; 2022 "1222 рус.xls"; 2023 "1223 рус.xls"; 2024 "1224 рус.xls"; 2025 "1225 рус.xls"; 2026 "1026 рус.xls" (January to October).
 - Period used: 2016-01 to 2026-10 (130 monthly values), built by src/build_fx_purchases.py into data/processed/fx_purchases.csv
 - Frequency: monthly

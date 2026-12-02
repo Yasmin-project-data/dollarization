@@ -13,7 +13,7 @@ Raw files in `data/raw/` are exactly as downloaded and are never edited by hand.
 | Household deposit interest rates, tenge and foreign currency | NBK, "Interest rates on deposits by maturity and currency" (copied from the on-screen table) | monthly | 2026-10-04 | percent per year, average over all household deposits | monthly | 2010-01 to 2026-08 |
 | Consumer price index, previous month = 100 | Bureau of National Statistics (Taldau), code KSP 261601 | early the following month | 2026-10-04 | percent, rounded to 0.1 | monthly | 2011-01 to 2026-09 |
 | Brent crude oil price | IMF via FRED, `POILBREUSDM` | about 2 months | 2026-10-04 | USD per barrel | monthly | 1992-01 to 2026-07 |
-| Households' net USD purchases at exchange offices | NBK, "Purchase and sale of cash foreign currency by exchange offices" | **TO CONFIRM** | **TO CONFIRM** | thousand USD (2016-2017) or million tenge (2018 on) | monthly | 2016-01 to 2026-10 (130 months) |
+| Households' net USD purchases at exchange offices | NBK, "Purchase and sale of cash foreign currency by exchange offices" (https://nationalbank.kz/ru/news/pokupkaprodazha-inostrannoy-valyuty-/rubrics/1539) | **TO CONFIRM** | 2026-11-27 | thousand USD (2016-2017) or million tenge (2018 on) | monthly | 2016-01 to 2026-10 (130 months) |
 
 Official sources: all six series come from official publishers (NBK, Bureau of National Statistics, IMF).
 
