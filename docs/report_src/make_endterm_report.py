@@ -341,7 +341,7 @@ table(["Series", "Source", "Coverage", "Retrieved"],
        ["Consumer price index", "Bureau of National Statistics (Taldau), KSP 261601", "2011-01 to 2026-09", "2026-10-04"],
        ["Brent crude oil", "IMF via FRED, POILBREUSDM", "1992-01 to 2026-07", "2026-10-04"],
        ["Households' net dollar purchases at exchange offices", "NBK exchange-office statistics",
-        "2016-01 to 2026-10", "TO CONFIRM"]],
+        "2016-01 to 2026-10", "2026-11-27"]],
       [5.2, 5.6, 3.4, 2.4])
 doc.add_paragraph(
     "All series come from official publishers. The target series, the USD/KZT rate, has 200 monthly observations. "
@@ -470,9 +470,13 @@ doc.add_paragraph(
     f"inflation: the indirect effect through purchases is {infl['indirect a*b']:.2f} (95% interval "
     f"{infl['95% CI low']:.2f} to {infl['95% CI high']:.2f}), with a direct effect of the opposite sign "
     f"({infl['direct (in eq. b)']:+.2f}, not significant), so it is a suppression effect, not a plain mediation; for "
-    "the exchange rate, the deposit-rate gap and oil the indirect effect is not significant. Second, residual tests "
-    "of the final model fail at 5% "
-    "(Breusch-Godfrey on 4 lags, Ljung-Box on 12 lags, Jarque-Bera). A model with more lags or with autocorrelated "
+    "the exchange rate, the deposit-rate gap and oil the indirect effect is not significant. Second, two residual "
+    f"tests of the final model fail at 5% (Ljung-Box on 4 lags, p = {N['final_model_lb4_p']:.3f}; Jarque-Bera, "
+    f"p = {N['final_model_jb_p']:.4f}) and the Ljung-Box test on 12 lags passes narrowly "
+    f"(p = {N['final_model_lb12_p']:.3f}). The final model leaves the purchases of the previous month uncleaned, "
+    f"because the spike of June 2019 is treated as a real event; on the test period (July 2024 onwards) its error is "
+    f"{N['final_model_rmse_ratio']:.2f} times the naive error (Diebold-Mariano p = {N['final_model_dm_p']:.2f}). "
+    "A model with more lags or with autocorrelated "
     "errors removes the autocorrelation but forecasts worse, so we kept the simpler model for the nowcast and report "
     "the failure; conclusions about individual coefficients are conditional on this.")
 
@@ -564,11 +568,9 @@ doc.add_heading("10. Open items the team must confirm", level=1)
 for text in (
         "The date of the decision (the base-rate meeting of 4 December 2026 is a placeholder to check against the "
         "National Bank calendar) and the wording of the decision.",
-        "Source page, menu path, download date and release calendar of the exchange-office statistics; whether the "
-        "figures are revised.",
+        "The release calendar of the exchange-office statistics and whether their figures are revised (the NBK page "
+        "address and the download date of 27 November 2026 are recorded in SOURCES.md).",
         "The check of the Brent values for March and June 2026 against FRED (the cleaning log still has a placeholder).",
-        "Which version of the dollarization model is the final one: two result files give slightly different test "
-        "errors (0.5001 and 0.5035) and different p-values for the autocorrelation test (0.017 and 0.019).",
         "The fields of AI_USE.md, CONTRIBUTIONS.md and DECLARATION.md that only the members can complete, and the "
         "freeze of the pre-registration in a separate commit."):
     bullet(text)

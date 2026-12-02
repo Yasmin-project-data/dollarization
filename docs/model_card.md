@@ -37,6 +37,6 @@ Six series from the National Bank of Kazakhstan, the Bureau of National Statisti
 ## 6. Limits
 
 - Overlapping 12-month windows: about ten independent years, not 116 observations.
-- Estimates are associations over 2016-2026 under a floating tenge, not causal effects. Residual tests of the dollarization model fail at 5% (Breusch-Godfrey on 4 lags, Ljung-Box on 12 lags, Jarque-Bera); the tests and the reasons we keep the model are in `docs/data_cleaning_log.md` and on the website.
+- Estimates are associations over 2016-2026 under a floating tenge, not causal effects. Residual tests of the final dollarization model fail at 5% (Ljung-Box on 4 lags p = 0.019 and Jarque-Bera p = 0.0002; Ljung-Box on 12 lags, p = 0.057, passes narrowly); the tests and the reasons we keep the model are in `docs/data_cleaning_log.md` and on the website.
 - No spreads, taxes or deposit-insurance limits.
 - Results depend on the 2016-2026 regime; they should not be used for a fixed exchange rate.
