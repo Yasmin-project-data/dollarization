@@ -1,0 +1,11 @@
+Series,Form,ADF p,KPSS p,Zivot-Andrews p (break)
+"Dollarization, %",Level,0.000,0.010,0.005 (2017-10)
+"Dollarization, %",First difference,0.000,0.017,0.000 (2022-02)
+"Depreciation, 1 month, %",Level,0.000,0.100,n/a
+"Depreciation, 1 month, %",First difference,0.000,0.100,n/a
+Rate spread,Level,0.901,0.010,n/a
+Rate spread,First difference,0.000,0.100,n/a
+"Inflation, annual",Level,0.240,0.100,0.136 (2022-02)
+"Inflation, annual",First difference,0.062,0.100,0.002 (2023-02)
+Brent (log),Level,0.188,0.010,n/a
+Brent (log),First difference,0.000,0.100,n/a
