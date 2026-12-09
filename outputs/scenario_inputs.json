@@ -1,0 +1,549 @@
+{
+ "start_period": "2026-08",
+ "y0": 19.1706,
+ "p0": 0.46509281290687354,
+ "coef": {
+  "const": 0.6883354965825774,
+  "y_L1": -0.031419003095286877,
+  "dep_scaled": 0.9024710731194053,
+  "rate_spread": -0.05399565817980653,
+  "inflation_yoy": 0.020274093631413737,
+  "log_brent_lag1": 0.019418191221520935,
+  "purchases_L1": 0.27358190125700366
+ },
+ "fixed": {
+  "rate_spread": 13.7,
+  "inflation_yoy": 9.9223,
+  "log_brent_lag1": 4.427646301934973
+ },
+ "fx_year_pct": {
+  "p10": -5.002318363206227,
+  "p50": 4.073039739595363,
+  "p90": 14.678838060461574
+ },
+ "purch_pct": {
+  "p10": 0.371187370353133,
+  "p50": 0.6476126692802286,
+  "p90": 1.0237365809881271
+ },
+ "stress_month_pct": 17.55707163474154,
+ "resid_sd": 0.7973230221315969,
+ "thresholds": {
+  "amber": 0.6,
+  "red_behavioural": 0.44
+ },
+ "history": [
+  {
+   "period": "2016-01",
+   "dollarization_pct": 80.3596
+  },
+  {
+   "period": "2016-02",
+   "dollarization_pct": 78.1756
+  },
+  {
+   "period": "2016-03",
+   "dollarization_pct": 75.1619
+  },
+  {
+   "period": "2016-04",
+   "dollarization_pct": 71.9419
+  },
+  {
+   "period": "2016-05",
+   "dollarization_pct": 70.6147
+  },
+  {
+   "period": "2016-06",
+   "dollarization_pct": 67.8025
+  },
+  {
+   "period": "2016-07",
+   "dollarization_pct": 68.0427
+  },
+  {
+   "period": "2016-08",
+   "dollarization_pct": 67.9547
+  },
+  {
+   "period": "2016-09",
+   "dollarization_pct": 66.9092
+  },
+  {
+   "period": "2016-10",
+   "dollarization_pct": 65.1584
+  },
+  {
+   "period": "2016-11",
+   "dollarization_pct": 64.7116
+  },
+  {
+   "period": "2016-12",
+   "dollarization_pct": 62.2423
+  },
+  {
+   "period": "2017-01",
+   "dollarization_pct": 60.4401
+  },
+  {
+   "period": "2017-02",
+   "dollarization_pct": 59.0254
+  },
+  {
+   "period": "2017-03",
+   "dollarization_pct": 58.3118
+  },
+  {
+   "period": "2017-04",
+   "dollarization_pct": 56.2263
+  },
+  {
+   "period": "2017-05",
+   "dollarization_pct": 55.4804
+  },
+  {
+   "period": "2017-06",
+   "dollarization_pct": 54.9854
+  },
+  {
+   "period": "2017-07",
+   "dollarization_pct": 55.1488
+  },
+  {
+   "period": "2017-08",
+   "dollarization_pct": 57.0668
+  },
+  {
+   "period": "2017-09",
+   "dollarization_pct": 57.1813
+  },
+  {
+   "period": "2017-10",
+   "dollarization_pct": 56.6079
+  },
+  {
+   "period": "2017-11",
+   "dollarization_pct": 54.7214
+  },
+  {
+   "period": "2017-12",
+   "dollarization_pct": 52.4423
+  },
+  {
+   "period": "2018-01",
+   "dollarization_pct": 51.4136
+  },
+  {
+   "period": "2018-02",
+   "dollarization_pct": 50.2735
+  },
+  {
+   "period": "2018-03",
+   "dollarization_pct": 49.4248
+  },
+  {
+   "period": "2018-04",
+   "dollarization_pct": 49.3346
+  },
+  {
+   "period": "2018-05",
+   "dollarization_pct": 47.9057
+  },
+  {
+   "period": "2018-06",
+   "dollarization_pct": 47.1235
+  },
+  {
+   "period": "2018-07",
+   "dollarization_pct": 46.9263
+  },
+  {
+   "period": "2018-08",
+   "dollarization_pct": 49.5185
+  },
+  {
+   "period": "2018-09",
+   "dollarization_pct": 50.0113
+  },
+  {
+   "period": "2018-10",
+   "dollarization_pct": 49.359
+  },
+  {
+   "period": "2018-11",
+   "dollarization_pct": 48.8639
+  },
+  {
+   "period": "2018-12",
+   "dollarization_pct": 47.7306
+  },
+  {
+   "period": "2019-01",
+   "dollarization_pct": 46.225
+  },
+  {
+   "period": "2019-02",
+   "dollarization_pct": 45.1507
+  },
+  {
+   "period": "2019-03",
+   "dollarization_pct": 44.4917
+  },
+  {
+   "period": "2019-04",
+   "dollarization_pct": 42.8931
+  },
+  {
+   "period": "2019-05",
+   "dollarization_pct": 43.0467
+  },
+  {
+   "period": "2019-06",
+   "dollarization_pct": 45.8707
+  },
+  {
+   "period": "2019-07",
+   "dollarization_pct": 45.0228
+  },
+  {
+   "period": "2019-08",
+   "dollarization_pct": 45.3799
+  },
+  {
+   "period": "2019-09",
+   "dollarization_pct": 44.3675
+  },
+  {
+   "period": "2019-10",
+   "dollarization_pct": 43.6781
+  },
+  {
+   "period": "2019-11",
+   "dollarization_pct": 43.2358
+  },
+  {
+   "period": "2019-12",
+   "dollarization_pct": 41.7698
+  },
+  {
+   "period": "2020-01",
+   "dollarization_pct": 41.8041
+  },
+  {
+   "period": "2020-02",
+   "dollarization_pct": 42.3911
+  },
+  {
+   "period": "2020-03",
+   "dollarization_pct": 47.4367
+  },
+  {
+   "period": "2020-04",
+   "dollarization_pct": 44.1816
+  },
+  {
+   "period": "2020-05",
+   "dollarization_pct": 42.8045
+  },
+  {
+   "period": "2020-06",
+   "dollarization_pct": 41.5693
+  },
+  {
+   "period": "2020-07",
+   "dollarization_pct": 41.4448
+  },
+  {
+   "period": "2020-08",
+   "dollarization_pct": 40.9892
+  },
+  {
+   "period": "2020-09",
+   "dollarization_pct": 41.5888
+  },
+  {
+   "period": "2020-10",
+   "dollarization_pct": 41.3426
+  },
+  {
+   "period": "2020-11",
+   "dollarization_pct": 40.7764
+  },
+  {
+   "period": "2020-12",
+   "dollarization_pct": 38.7066
+  },
+  {
+   "period": "2021-01",
+   "dollarization_pct": 39.3605
+  },
+  {
+   "period": "2021-02",
+   "dollarization_pct": 37.046
+  },
+  {
+   "period": "2021-03",
+   "dollarization_pct": 36.3078
+  },
+  {
+   "period": "2021-04",
+   "dollarization_pct": 35.9082
+  },
+  {
+   "period": "2021-05",
+   "dollarization_pct": 35.29
+  },
+  {
+   "period": "2021-06",
+   "dollarization_pct": 35.2809
+  },
+  {
+   "period": "2021-07",
+   "dollarization_pct": 35.0501
+  },
+  {
+   "period": "2021-08",
+   "dollarization_pct": 35.0832
+  },
+  {
+   "period": "2021-09",
+   "dollarization_pct": 34.7549
+  },
+  {
+   "period": "2021-10",
+   "dollarization_pct": 34.3727
+  },
+  {
+   "period": "2021-11",
+   "dollarization_pct": 36.3647
+  },
+  {
+   "period": "2021-12",
+   "dollarization_pct": 34.6515
+  },
+  {
+   "period": "2022-01",
+   "dollarization_pct": 35.9911
+  },
+  {
+   "period": "2022-02",
+   "dollarization_pct": 38.7208
+  },
+  {
+   "period": "2022-03",
+   "dollarization_pct": 36.0074
+  },
+  {
+   "period": "2022-04",
+   "dollarization_pct": 34.8393
+  },
+  {
+   "period": "2022-05",
+   "dollarization_pct": 33.7948
+  },
+  {
+   "period": "2022-06",
+   "dollarization_pct": 35.02
+  },
+  {
+   "period": "2022-07",
+   "dollarization_pct": 35.1872
+  },
+  {
+   "period": "2022-08",
+   "dollarization_pct": 35.2302
+  },
+  {
+   "period": "2022-09",
+   "dollarization_pct": 34.6124
+  },
+  {
+   "period": "2022-10",
+   "dollarization_pct": 34.7565
+  },
+  {
+   "period": "2022-11",
+   "dollarization_pct": 35.24
+  },
+  {
+   "period": "2022-12",
+   "dollarization_pct": 33.9544
+  },
+  {
+   "period": "2023-01",
+   "dollarization_pct": 34.1349
+  },
+  {
+   "period": "2023-02",
+   "dollarization_pct": 32.7279
+  },
+  {
+   "period": "2023-03",
+   "dollarization_pct": 32.7025
+  },
+  {
+   "period": "2023-04",
+   "dollarization_pct": 32.2094
+  },
+  {
+   "period": "2023-05",
+   "dollarization_pct": 31.399
+  },
+  {
+   "period": "2023-06",
+   "dollarization_pct": 30.3808
+  },
+  {
+   "period": "2023-07",
+   "dollarization_pct": 29.7117
+  },
+  {
+   "period": "2023-08",
+   "dollarization_pct": 29.177
+  },
+  {
+   "period": "2023-09",
+   "dollarization_pct": 28.9675
+  },
+  {
+   "period": "2023-10",
+   "dollarization_pct": 27.9979
+  },
+  {
+   "period": "2023-11",
+   "dollarization_pct": 27.2763
+  },
+  {
+   "period": "2023-12",
+   "dollarization_pct": 26.807
+  },
+  {
+   "period": "2024-01",
+   "dollarization_pct": 26.5775
+  },
+  {
+   "period": "2024-02",
+   "dollarization_pct": 26.0578
+  },
+  {
+   "period": "2024-03",
+   "dollarization_pct": 25.8136
+  },
+  {
+   "period": "2024-04",
+   "dollarization_pct": 25.2845
+  },
+  {
+   "period": "2024-05",
+   "dollarization_pct": 25.1331
+  },
+  {
+   "period": "2024-06",
+   "dollarization_pct": 25.4446
+  },
+  {
+   "period": "2024-07",
+   "dollarization_pct": 24.6407
+  },
+  {
+   "period": "2024-08",
+   "dollarization_pct": 24.2521
+  },
+  {
+   "period": "2024-09",
+   "dollarization_pct": 23.8078
+  },
+  {
+   "period": "2024-10",
+   "dollarization_pct": 23.4378
+  },
+  {
+   "period": "2024-11",
+   "dollarization_pct": 24.5775
+  },
+  {
+   "period": "2024-12",
+   "dollarization_pct": 24.6787
+  },
+  {
+   "period": "2025-01",
+   "dollarization_pct": 24.8152
+  },
+  {
+   "period": "2025-02",
+   "dollarization_pct": 25.0967
+  },
+  {
+   "period": "2025-03",
+   "dollarization_pct": 24.9837
+  },
+  {
+   "period": "2025-04",
+   "dollarization_pct": 24.5555
+  },
+  {
+   "period": "2025-05",
+   "dollarization_pct": 23.8404
+  },
+  {
+   "period": "2025-06",
+   "dollarization_pct": 23.0703
+  },
+  {
+   "period": "2025-07",
+   "dollarization_pct": 23.1662
+  },
+  {
+   "period": "2025-08",
+   "dollarization_pct": 22.7049
+  },
+  {
+   "period": "2025-09",
+   "dollarization_pct": 22.5051
+  },
+  {
+   "period": "2025-10",
+   "dollarization_pct": 22.5842
+  },
+  {
+   "period": "2025-11",
+   "dollarization_pct": 22.2715
+  },
+  {
+   "period": "2025-12",
+   "dollarization_pct": 21.895
+  },
+  {
+   "period": "2026-01",
+   "dollarization_pct": 22.1018
+  },
+  {
+   "period": "2026-02",
+   "dollarization_pct": 21.6683
+  },
+  {
+   "period": "2026-03",
+   "dollarization_pct": 20.971
+  },
+  {
+   "period": "2026-04",
+   "dollarization_pct": 20.2948
+  },
+  {
+   "period": "2026-05",
+   "dollarization_pct": 20.8075
+  },
+  {
+   "period": "2026-06",
+   "dollarization_pct": 19.8393
+  },
+  {
+   "period": "2026-07",
+   "dollarization_pct": 19.2617
+  },
+  {
+   "period": "2026-08",
+   "dollarization_pct": 19.1706
+  }
+ ]
+}

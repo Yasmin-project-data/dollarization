@@ -130,6 +130,22 @@ print("\n3 x 3 grid, %:")
 print(grid.loc[list(fx_scen), list(p_scen)].round(2).to_string())
 res.to_csv(out / "scenarios.csv", index=False)
 
+# Inputs for the interactive simulator on the website (the browser repeats simulate() with these values)
+import json
+sim_inputs = {
+    "start_period": f"{last:%Y-%m}", "y0": float(y0), "p0": float(p0),
+    "coef": {k: float(v) for k, v in b.items()},
+    "fixed": {k: float(v) for k, v in fixed.items()},
+    "fx_year_pct": {"p10": float((np.exp(fx_q[0.10]) - 1) * 100), "p50": float((np.exp(fx_q[0.50]) - 1) * 100),
+                    "p90": float((np.exp(fx_q[0.90]) - 1) * 100)},
+    "purch_pct": {"p10": float(p_q[0.10]), "p50": float(p_q[0.50]), "p90": float(p_q[0.90])},
+    "stress_month_pct": float(worst_month),
+    "resid_sd": float(np.std(resid, ddof=len(b))),
+    "thresholds": {"amber": AMBER, "red_behavioural": RED_BEHAV},
+    "history": [{"period": f"{t:%Y-%m}", "dollarization_pct": float(v)} for t, v in raw["dollarization_pct"].loc[START:last].items()],
+}
+(out / "scenario_inputs.json").write_text(json.dumps(sim_inputs, indent=1), encoding="utf-8")
+
 # ---------- 4. Charts ----------
 hist = raw["dollarization_pct"].loc[:last].iloc[-36:]
 fig, axes = plt.subplots(1, 4, figsize=(20, 5), sharey=True)

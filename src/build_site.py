@@ -42,37 +42,40 @@ def p1(x):
 
 # ---------------------------------------------------------------- charts (inline SVG)
 
+PLOTLY = "https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"
+_chart_no = [0]
+
+
+def plot_div(div_id, traces, layout_extra=None, height=340):
+    """An interactive Plotly chart: hover shows values, drag to zoom, double-click to reset."""
+    layout = {"height": height, "margin": {"l": 44, "r": 10, "t": 10, "b": 40}, "hovermode": "x unified",
+              "legend": {"orientation": "h", "y": -0.18}, "font": {"family": "system-ui, sans-serif", "size": 12},
+              "plot_bgcolor": "#fff", "paper_bgcolor": "#fff",
+              "xaxis": {"gridcolor": "#eef1f5"}, "yaxis": {"gridcolor": "#eef1f5", "zeroline": False}}
+    for k, v in (layout_extra or {}).items():
+        layout[k] = {**layout.get(k, {}), **v} if isinstance(v, dict) else v
+    return (f'<div id="{div_id}" class="plot"></div><script>document.addEventListener("DOMContentLoaded",function(){{'
+            f'Plotly.newPlot("{div_id}",{json.dumps(traces)},{json.dumps(layout)},'
+            f'{{responsive:true,displayModeBar:false}});}});</script>')
+
+
 def line_chart(title, desc, xs, series, y_label, band=None, step=10, zero=True):
-    """xs: list of 'YYYY-MM'; series: list of (name, colour, values)."""
-    w, h, l, r, t, b = 480, 270, 34, 8, 24, 30
-    vals = [v for _, _, ys in series for v in ys] + (list(band[0]) + list(band[1]) if band else [])
-    lo, hi = min(vals + ([0] if zero else [])), max(vals)
-    lo, hi = step * int(lo // step) - (step if zero else 0), step * int(hi // step) + step
-    def X(i): return l + (w - l - r) * i / (len(xs) - 1)
-    def Y(v): return t + (h - t - b) * (hi - v) / (hi - lo)
-    g = []
+    """xs: periods; series: list of (name, colour, values). Interactive (Plotly)."""
+    _chart_no[0] += 1
+    xs = [x[:7] for x in xs]
+    traces = []
     if band:
-        up = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(band[1]))
-        dn = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in reversed(list(enumerate(band[0]))))
-        g.append(f'<polygon points="{up} {dn}" fill="#0072B2" fill-opacity=".15"/>')
-    for tick in range(lo, hi + 1, step):
-        g.append(f'<line x1="{l}" x2="{w-r}" y1="{Y(tick):.1f}" y2="{Y(tick):.1f}" stroke="#e5e5e5"/>'
-                 f'<text x="{l-6}" y="{Y(tick)+4:.1f}" text-anchor="end">{tick}</text>')
-    g.append(f'<line x1="{l}" x2="{w-r}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="{GREY}" stroke-dasharray="3 3"/>')
-    for i, x in enumerate(xs):
-        if x[5:7] == "01" and int(x[:4]) % 3 == 1:
-            g.append(f'<text x="{X(i):.1f}" y="{h-b+18}" text-anchor="middle">{x[:4]}</text>')
+        traces.append({"x": xs, "y": [round(v, 3) for v in band[0]], "mode": "lines", "line": {"width": 0},
+                       "showlegend": False, "hoverinfo": "skip", "name": "80% low"})
+        traces.append({"x": xs, "y": [round(v, 3) for v in band[1]], "mode": "lines", "line": {"width": 0},
+                       "fill": "tonexty", "fillcolor": "rgba(0,114,178,0.15)", "name": "80% interval", "hoverinfo": "skip"})
     for name, colour, ys in series:
-        pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(ys))
-        g.append(f'<polyline fill="none" stroke="{colour}" stroke-width="2" points="{pts}"/>')
-    legend = "".join(f'<span><i style="background:{c}"></i>{e(n)}</span>' for n, c, _ in series)
-    if band:
-        legend += '<span><i style="background:rgba(0,114,178,.2)"></i>80% interval</span>'
+        traces.append({"x": xs[:len(ys)], "y": [round(v, 3) for v in ys], "mode": "lines", "name": name,
+                       "line": {"color": colour, "width": 2}, "hovertemplate": "%{y:.2f}"})
     return (f'<figure class="line"><figcaption>{e(title)}</figcaption>'
-            f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="t{id(title)} d{id(title)}" style="font-size:15px">'
-            f'<title id="t{id(title)}">{e(title)}</title><desc id="d{id(title)}">{e(desc)}</desc>'
-            f'<text x="2" y="14" class="ax">{e(y_label)}</text>{"".join(g)}</svg>'
-            f'<div class="legend">{legend}</div><details class="alt"><summary>Chart description</summary>{e(desc)}</details></figure>')
+            + plot_div(f"chart{_chart_no[0]}", traces, {"yaxis": {"title": {"text": y_label}}})
+            + f'<p class="hint">Hover to see values · drag to zoom · double-click to reset</p>'
+            f'<details class="alt"><summary>Chart description</summary>{e(desc)}</details></figure>')
 
 
 def bar_chart(title, desc, rows, unit, highlight):
@@ -143,7 +146,10 @@ main{max-width:1040px;margin:0 auto;padding:0 16px}
 figure{margin:8px 0}figcaption{font-weight:700;font-size:1.02rem;margin-bottom:6px}
 svg{width:100%;height:auto;font-size:13px;fill:#333}.ax{fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-figure.line svg{max-width:640px}
+.plot{width:100%;min-height:300px;overflow:hidden}.hint{font-size:.78rem;color:var(--muted);margin:2px 0 0}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0}
+.sim label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between}.sim input[type=range]{width:100%;accent-color:var(--tenge)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.presets button{font:inherit;font-size:.82rem;border:1px solid #c9d1dd;background:#fff;border-radius:16px;padding:4px 10px;cursor:pointer}.presets button:hover{background:var(--bg)}
 .hb{margin:7px 0;font-size:.88rem}.hb>div{display:flex;align-items:center;gap:8px}.hb i{display:block;height:16px;border-radius:4px}.hb b{font-size:.85rem;white-space:nowrap}
 .alt summary{font-weight:600;color:var(--muted);font-size:.8rem}
 .alt{font-size:.8rem;color:var(--muted);margin:.4em 0 0}
@@ -182,7 +188,7 @@ def page(name, title, body, hero=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="Tenge or dollar deposit: a decision aid for Kazakh households, KBTU student project.">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style>{f'<script defer src="{PLOTLY}"></script>' if 'class="plot"' in body else ''}</head><body>
 <div class="top"><div class="bar"><div class="brand">TENGE <span>or</span> DOLLARS</div><nav aria-label="Main" style="display:flex;gap:16px;flex-wrap:wrap">{nav}</nav></div></div>
 {hero}<main>{body}</main>
 <footer>Educational project of two KBTU students (Data Analysis and Economic Forecasting). Not investment advice.
@@ -482,6 +488,55 @@ dots = "".join(
     f'<span class="sd" title="{e(r["period"])}: {e(r["signal"])}" style="background:{ {"green": "var(--green)", "amber": "var(--amber)", "red": "var(--red)"}[r["signal"]] }"></span>'
     for r in signals[-24:])
 
+SIM = json.loads((ROOT / "outputs" / "scenario_inputs.json").read_text(encoding="utf-8"))
+sim_hist = SIM["history"][-36:]
+simulator = f"""
+<h3 style="margin:22px 0 4px">Build your own scenario</h3>
+<p class="sub">Move the sliders: the model runs 12 months ahead from {e(SIM['start_period'])} ({SIM['y0']:.1f}%). Spread, inflation and Brent stay at their last values.</p>
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" onclick="setSim({SIM['fx_year_pct']['p10']:.2f},{SIM['purch_pct']['p50']:.2f},0)">Strong tenge</button>
+<button type="button" onclick="setSim({SIM['fx_year_pct']['p50']:.2f},{SIM['purch_pct']['p50']:.2f},0)">Baseline</button>
+<button type="button" onclick="setSim({SIM['fx_year_pct']['p90']:.2f},{SIM['purch_pct']['p90']:.2f},0)">Weak tenge + panic buying</button>
+<button type="button" onclick="setSim({SIM['fx_year_pct']['p50']:.2f},{SIM['purch_pct']['p50']:.2f},1)">Stress shock</button>
+</div>
+<div class="sim">
+<div><label for="sfx">Tenge over 12 months <span id="vfx"></span></label>
+<input id="sfx" type="range" min="-15" max="35" step="0.1" value="{SIM['fx_year_pct']['p50']:.1f}" oninput="runSim()">
+<div class="hint">− stronger tenge · + weaker tenge (past range: {SIM['fx_year_pct']['p10']:+.1f}% to {SIM['fx_year_pct']['p90']:+.1f}%)</div></div>
+<div><label for="spu">Dollar buying, % of deposits a month <span id="vpu"></span></label>
+<input id="spu" type="range" min="0" max="2" step="0.01" value="{SIM['purch_pct']['p50']:.2f}" oninput="runSim()">
+<div class="hint">last 3 years: {SIM['purch_pct']['p10']:.2f} (low) · {SIM['purch_pct']['p50']:.2f} (normal) · {SIM['purch_pct']['p90']:.2f} (high)</div></div>
+<div><label for="ssh">Shock in month 1 (+{SIM['stress_month_pct']:.1f}%, as in 2020-03)</label>
+<input id="ssh" type="checkbox" onchange="runSim()" style="width:22px;height:22px"></div>
+</div>
+<div class="cards">
+<div class="card"><div class="lbl">Dollarization in 12 months</div><div class="big" id="oy"></div><span id="och"></span></div>
+<div class="card"><div class="lbl">Of the change: revaluation</div><div class="big" id="orv" style="color:var(--usd)"></div>tenge moves, dollar deposits re-priced</div>
+<div class="card"><div class="lbl">Of the change: behaviour</div><div class="big" id="obh" style="color:var(--tenge)"></div>households really moving money</div>
+<div class="card"><div class="lbl">Bank signal months</div><div class="big" id="osg"></div>amber / red out of 12</div>
+</div>
+{plot_div("simchart", [], {"yaxis": {"title": {"text": "Dollarization, %"}}}, 320)}
+<p class="hint">Dashed line: scenario path. Hover for monthly values.</p>
+<script>
+var S={json.dumps({k: SIM[k] for k in ['y0','p0','coef','fixed','stress_month_pct','thresholds','start_period']})},H={json.dumps(sim_hist)};
+function setSim(fx,pu,sh){{sfx.value=fx;spu.value=pu;ssh.checked=!!sh;runSim();}}
+function addMonths(p,k){{var y=+p.slice(0,4),m=+p.slice(5,7)-1+k;y+=Math.floor(m/12);m=m%12+1;return y+'-'+(m<10?'0':'')+m;}}
+function runSim(){{var fx=+sfx.value,pu=+spu.value,c=S.coef,f=S.fixed,base=(Math.pow(1+fx/100,1/12)-1)*100;
+vfx.textContent=(fx>0?'+':'')+fx.toFixed(1)+'%';vpu.textContent=pu.toFixed(2)+'%';
+var y=S.y0,p=S.p0,xs=[S.start_period],ys=[y],rv=0,bh=0,am=0,rd=0;
+for(var h=0;h<12;h++){{var dep=(h==0&&ssh.checked)?S.stress_month_pct:base,s=y/100,ds=dep*s*(1-s);
+var dy=c.const+c.y_L1*y+c.dep_scaled*ds+c.rate_spread*f.rate_spread+c.inflation_yoy*f.inflation_yoy+c.log_brent_lag1*f.log_brent_lag1+c.purchases_L1*p;
+var r=c.dep_scaled*ds;rv+=r;bh+=dy-r;if(dy>S.thresholds.amber){{if(dy-r>S.thresholds.red_behavioural)rd++;else am++;}}
+y+=dy;p=pu;xs.push(addMonths(S.start_period,h+1));ys.push(y);}}
+oy.textContent=y.toFixed(1)+'%';och.textContent=((y-S.y0)>=0?'+':'')+(y-S.y0).toFixed(2)+' pp from today';
+orv.textContent=(rv>=0?'+':'')+rv.toFixed(2)+' pp';obh.textContent=(bh>=0?'+':'')+bh.toFixed(2)+' pp';osg.textContent=am+' / '+rd;
+var tr=[{{x:H.map(function(d){{return d.period}}),y:H.map(function(d){{return d.dollarization_pct}}),mode:'lines',name:'Actual',line:{{color:'#14213d',width:2}},hovertemplate:'%{{y:.2f}}'}},
+{{x:xs,y:ys,mode:'lines+markers',name:'Scenario',line:{{color:'#D55E00',width:2,dash:'dash'}},marker:{{size:5}},hovertemplate:'%{{y:.2f}}'}}];
+if(window.Plotly)Plotly.react('simchart',tr,document.getElementById('simchart').layout||{{}});}}
+document.addEventListener('DOMContentLoaded',function(){{setTimeout(runSim,0);}});
+</script>
+"""
+
 dollar = f"""
 <section class="step"><span class="tag">Where we are</span>
 <h2><span class="num">1</span>One deposit in five is in foreign currency</h2>
@@ -517,6 +572,7 @@ No direct effect, but it acts through dollar purchases: its direct and indirect 
 <p class="sub">Three paths of the exchange rate × three levels of dollar buying, plus a stress shock. Today: {N['dollarization_latest']:.1f}%.</p>
 {tree}
 <p class="alt">Darker = higher dollarization. Only a weak tenge combined with high dollar buying pushes it up; the stress shock triggers one amber month and no red.</p>
+{simulator}
 </section>
 
 <section class="step"><span class="tag">Signal for banks</span>
