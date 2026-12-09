@@ -42,16 +42,20 @@ def p1(x):
 
 # ---------------------------------------------------------------- charts (inline SVG)
 
-def line_chart(title, desc, xs, series, y_label):
+def line_chart(title, desc, xs, series, y_label, band=None, step=10, zero=True):
     """xs: list of 'YYYY-MM'; series: list of (name, colour, values)."""
     w, h, l, r, t, b = 480, 270, 34, 8, 24, 30
-    vals = [v for _, _, ys in series for v in ys]
-    lo, hi = min(vals + [0]), max(vals)
-    lo, hi = 5 * int(lo // 5) - 5, 5 * int(hi // 5) + 5
+    vals = [v for _, _, ys in series for v in ys] + (list(band[0]) + list(band[1]) if band else [])
+    lo, hi = min(vals + ([0] if zero else [])), max(vals)
+    lo, hi = step * int(lo // step) - (step if zero else 0), step * int(hi // step) + step
     def X(i): return l + (w - l - r) * i / (len(xs) - 1)
     def Y(v): return t + (h - t - b) * (hi - v) / (hi - lo)
     g = []
-    for tick in range(lo, hi + 1, 10):
+    if band:
+        up = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(band[1]))
+        dn = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in reversed(list(enumerate(band[0]))))
+        g.append(f'<polygon points="{up} {dn}" fill="#0072B2" fill-opacity=".15"/>')
+    for tick in range(lo, hi + 1, step):
         g.append(f'<line x1="{l}" x2="{w-r}" y1="{Y(tick):.1f}" y2="{Y(tick):.1f}" stroke="#e5e5e5"/>'
                  f'<text x="{l-6}" y="{Y(tick)+4:.1f}" text-anchor="end">{tick}</text>')
     g.append(f'<line x1="{l}" x2="{w-r}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="{GREY}" stroke-dasharray="3 3"/>')
@@ -62,6 +66,8 @@ def line_chart(title, desc, xs, series, y_label):
         pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(ys))
         g.append(f'<polyline fill="none" stroke="{colour}" stroke-width="2" points="{pts}"/>')
     legend = "".join(f'<span><i style="background:{c}"></i>{e(n)}</span>' for n, c, _ in series)
+    if band:
+        legend += '<span><i style="background:rgba(0,114,178,.2)"></i>80% interval</span>'
     return (f'<figure class="line"><figcaption>{e(title)}</figcaption>'
             f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="t{id(title)} d{id(title)}" style="font-size:15px">'
             f'<title id="t{id(title)}">{e(title)}</title><desc id="d{id(title)}">{e(desc)}</desc>'
@@ -163,12 +169,15 @@ th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertic
 .doc h1{margin-top:26px}.doc h2{margin-top:28px}.doc section{background:#fff;border-radius:14px;padding:16px 18px;margin:16px 0}
 code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:.9em}pre{background:#0b2545;color:#e6eef7;padding:12px;overflow-x:auto;border-radius:10px}
 footer{max-width:1040px;margin:30px auto 0;padding:18px 16px 34px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line)}
+.heat td,.heat th{text-align:center}.heat td small{color:#333}.heat tbody th{text-align:left;background:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.sd{width:18px;height:18px;border-radius:50%;display:inline-block}
 @media (max-width:520px){.step{padding:18px 14px}.row{grid-template-columns:80px 1fr}.mk span{font-size:.7rem}.mk b{font-size:.82rem}}
 """
 
 
 def page(name, title, body, hero=""):
-    links = [("index.html", "Home"), ("methods.html", "Methods and limits"), ("run.html", "Run it yourself")]
+    links = [("index.html", "Deposit decision"), ("dollarization.html", "Dollarization forecast"),
+             ("methods.html", "Methods and limits"), ("run.html", "Run it yourself")]
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in links)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -316,7 +325,7 @@ win.innerHTML='<b>'+(u>k?'Dollar':'Tenge')+' deposit wins</b> by '+f(Math.abs(u-
 <p>Keep in dollars only what you will pay in dollars (travel, tuition).</p></div>
 <div class="card"><div class="lbl" style="color:#9fc6e8">Bank treasuries · {e(sig['period'])}</div>
 <div class="light" style="font-size:1.15rem;margin-top:4px"><span class="dot" style="background:{sig_colour}"></span>{e(sig['label'])}</div>
-<p>{e(sig['action'])} <a style="color:#7cc4f2" href="methods.html#treasury">Rule</a></p></div>
+<p>{e(sig['action'])} <a style="color:#7cc4f2" href="dollarization.html">Dollarization forecast →</a></p></div>
 </div></section>
 """
 
@@ -398,11 +407,149 @@ python src/build_site.py</pre>
 {table([{'Source': k, 'Retrieved': v['retrieved']} for k, v in art['meta']['sources'].items()], ['Source', 'Retrieved'])}
 """
 
+# ---------------------------------------------------------------- dollarization forecast page
+
+import csv
+
+
+def read_csv(path):
+    with open(ROOT / path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+monthly = [r for r in read_csv("data/processed/monthly.csv") if r["period"] >= "2016-01"]
+bt = read_csv("outputs/backtest_forecasts.csv")
+signals = read_csv("outputs/decision_signals.csv")
+NA = {r["forecast"]: r for r in TR["nowcast_accuracy"]}
+coefs = {r["term"]: r for r in MD["coefficients"]}
+first, last = monthly[0], monthly[-1]
+
+dchart1 = line_chart(
+    f"Dollarization fell from {float(first['dollarization_pct']):.0f}% in {first['period'][:4]} to {N['dollarization_latest']:.1f}% today",
+    f"Two lines, {first['period']} to {last['period']}: the share of household deposits held in foreign currency, and the same share "
+    "at a constant exchange rate (without revaluation). Both fall steadily; the headline jumps in months when the tenge weakens.",
+    [r["period"] + "-01" for r in monthly],
+    [("Dollarization, %", "#D55E00", [float(r["dollarization_pct"]) for r in monthly]),
+     ("At constant exchange rate, %", "#0072B2", [float(r["dollarization_const_pct"]) for r in monthly if r["dollarization_const_pct"]] or [0])],
+    "Share of deposits in foreign currency, %", zero=False)
+
+dchart2 = line_chart(
+    f"One month ahead, the model missed by {NA['model']['RMSE']:.2f} pp on average; the naive guess by {NA['naive']['RMSE']:.2f} pp",
+    f"Lines from {bt[0]['month'][:7]} to {bt[-1]['month'][:7]}: actual dollarization, the model's forecast made one month earlier, and its "
+    "80% interval (shaded). The forecast follows the actual line closely; misses are largest in June 2019 and in 2025.",
+    [r["month"] for r in bt],
+    [("Actual", "#14213d", [float(r["actual"]) for r in bt]), ("Model forecast", "#0072B2", [float(r["model"]) for r in bt])],
+    "Dollarization, %", band=([float(r["lo80"]) for r in bt], [float(r["hi80"]) for r in bt]), step=10, zero=False)
+
+years = bar_chart(
+    "Better than naive in 6 of 8 years (ratio below 1 = better)",
+    "Bars: RMSE of the model divided by RMSE of the naive forecast, by year. Below 1 in 2020-2024 and 2026, above 1 in 2019 and 2025.",
+    [(str(r["month"]), r["RMSE ratio vs naive"]) for r in TR["nowcast_by_year"]], "×",
+    {str(r["month"]) for r in TR["nowcast_by_year"] if r["RMSE ratio vs naive"] < 1})
+
+# scenario tree as a 4 x 3 grid
+fx_rows = []
+for r in TR["scenarios"]:
+    if r["exchange rate"] not in fx_rows:
+        fx_rows.append(r["exchange rate"])
+buy_cols = []
+for r in TR["scenarios"]:
+    if r["USD buying"] not in buy_cols:
+        buy_cols.append(r["USD buying"])
+cell = {(r["exchange rate"], r["USD buying"]): r for r in TR["scenarios"]}
+vals = [r["dollarization 2027-08, %"] for r in TR["scenarios"]]
+vmin, vmax = min(vals), max(vals)
+
+
+def heat(v):
+    k = (v - vmin) / (vmax - vmin or 1)
+    return f"rgba(213,94,0,{0.10 + 0.55 * k:.2f})"
+
+
+tree = '<div class="tbl"><table class="heat"><thead><tr><th>Exchange rate ↓ / USD buying →</th>' + "".join(
+    f"<th>{e(c.split(' (')[0])}</th>" for c in buy_cols) + "</tr></thead><tbody>"
+for fx in fx_rows:
+    tree += f"<tr><th>{e(fx)}</th>"
+    for b in buy_cols:
+        r = cell[(fx, b)]
+        flag = " · amber" if r["amber months"] else ""
+        tree += (f'<td style="background:{heat(r["dollarization 2027-08, %"])}"><b>{r["dollarization 2027-08, %"]:.1f}%</b>'
+                 f'<br><small>{r["change over 12 months, pp"]:+.1f} pp{flag}</small></td>')
+    tree += "</tr>"
+tree += "</tbody></table></div>"
+
+dots = "".join(
+    f'<span class="sd" title="{e(r["period"])}: {e(r["signal"])}" style="background:{ {"green": "var(--green)", "amber": "var(--amber)", "red": "var(--red)"}[r["signal"]] }"></span>'
+    for r in signals[-24:])
+
+dollar = f"""
+<section class="step"><span class="tag">Where we are</span>
+<h2><span class="num">1</span>One deposit in five is in foreign currency</h2>
+{dchart1}
+</section>
+
+<section class="step"><span class="tag">What moves it</span>
+<h2><span class="num">2</span>Two forces drive the monthly change</h2>
+<div class="cards">
+<div class="card"><div class="lbl">Revaluation</div><div class="big" style="color:var(--usd)">≈ {coefs['dep_scaled']['GLS coef']:.2f}</div>
+When the tenge weakens, existing dollar deposits are worth more in tenge. The coefficient close to 1 means this is pure arithmetic, not new behaviour.</div>
+<div class="card"><div class="lbl">Households buying dollars</div><div class="big" style="color:var(--tenge)">+{coefs['purchases_raw_L1']['GLS coef']:.2f} pp</div>
+for each 1% of deposits that households spent on dollars in exchange offices last month (p = {coefs['purchases_raw_L1']['GLS p']:.3f}).</div>
+<div class="card"><div class="lbl">Inflation</div><div class="big">indirect</div>
+No direct effect, but it acts through dollar purchases: its direct and indirect effects cancel out (suppression).</div>
+</div>
+<details><summary>All coefficients</summary>{table(MD['coefficients'], list(MD['coefficients'][0].keys()))}</details>
+</section>
+
+<section class="step"><span class="tag">Forecast record</span>
+<h2><span class="num">3</span>How well we forecast next month</h2>
+<div class="cards" style="margin-bottom:14px">
+<div class="card"><div class="lbl">Error vs naive</div><div class="big">{N['nowcast_rmse_ratio']:.2f}×</div>{100*(1-N['nowcast_rmse_ratio']):.0f}% smaller error over {N['nowcast_months']} months</div>
+<div class="card"><div class="lbl">Better months</div><div class="big">{NA['model']['better months']:.0f} / {N['nowcast_months']}</div>but not significant: Diebold-Mariano p = {N['nowcast_dm_p']:.2f}</div>
+<div class="card"><div class="lbl">80% interval held</div><div class="big">{N['nowcast_coverage80']:.0f}%</div>of months (target 80%)</div>
+</div>
+{dchart2}
+{years}
+</section>
+
+<section class="step"><span class="tag">Scenarios</span>
+<h2><span class="num">4</span>Where dollarization goes by 2027-08</h2>
+<p class="sub">Three paths of the exchange rate × three levels of dollar buying, plus a stress shock. Today: {N['dollarization_latest']:.1f}%.</p>
+{tree}
+<p class="alt">Darker = higher dollarization. Only a weak tenge combined with high dollar buying pushes it up; the stress shock triggers one amber month and no red.</p>
+</section>
+
+<section class="step"><span class="tag">Signal for banks</span>
+<h2><span class="num">5</span>Should the treasury raise its dollar buffer?</h2>
+<div class="cards">
+<div class="card" style="border-left:6px solid var(--green)"><div class="lbl">Green</div>Normal month: no action.</div>
+<div class="card" style="border-left:6px solid var(--amber)"><div class="lbl">Amber</div>Rise above {N['threshold_pp']:.2f} pp in a month: watch.</div>
+<div class="card" style="border-left:6px solid var(--red)"><div class="lbl">Red</div>Also above {N['threshold_const_pp']:.2f} pp at a constant rate: households are really moving to dollars, raise the buffer.</div>
+</div>
+<p style="margin-top:14px"><b>Last 24 months:</b></p><div class="dots">{dots}</div>
+<div class="ask" style="margin-top:14px"><div class="card"><div class="lbl" style="color:#9fc6e8">{e(rule['latest']['period'])}</div>
+<div class="light" style="font-size:1.15rem"><span class="dot" style="background:{sig_colour}"></span>{e(rule['latest']['label'])}</div>
+<p>{e(rule['latest']['action'])}</p></div></div>
+</section>
+"""
+
+dhero = f"""<section class="hero"><div class="in">
+<h1>Dollarization <span class="t">forecast</span></h1>
+<p class="lead">Share of household deposits held in foreign currency: what drives it, how well we forecast it one month ahead, where it can go.</p>
+<div class="kpis">
+<div class="kpi d"><b>{N['dollarization_latest']:.1f}%</b><span>dollarization, {e(art['meta']['data_last_month'])}</span></div>
+<div class="kpi"><b>{N['dollarization_change']:+.2f} pp</b><span>change in the last month</span></div>
+<div class="kpi t"><b>{N['nowcast_rmse_ratio']:.2f}×</b><span>our error vs the naive forecast</span></div>
+<div class="kpi"><b>{min(vals):.1f}–{max(vals):.1f}%</b><span>scenario range for 2027-08</span></div>
+</div></div></section>"""
+
+
 # ---------------------------------------------------------------- write
 
 OUT.mkdir(exist_ok=True)
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
 (OUT / "index.html").write_text(page("index.html", "Tenge or dollars? Deposit desk", home, hero), encoding="utf-8")
+(OUT / "dollarization.html").write_text(page("dollarization.html", "Dollarization forecast", dollar, dhero), encoding="utf-8")
 (OUT / "methods.html").write_text(page("methods.html", "Methods and limits", '<div class="doc">' + methods + "</div>"), encoding="utf-8")
 (OUT / "run.html").write_text(page("run.html", "Run it yourself", '<div class="doc">' + run + "</div>"), encoding="utf-8")
 data_dir = OUT / "data"
@@ -416,4 +563,4 @@ with open(data_dir / "deposit_history.csv", "w", encoding="utf-8") as f:
     f.write(",".join(cols) + "\n")
     for row in hist:
         f.write(",".join(str(row[c]) for c in cols) + "\n")
-print("Website written to docs/: index.html, methods.html, run.html and docs/data/")
+print("Website written to docs/: index.html, dollarization.html, methods.html, run.html and docs/data/")

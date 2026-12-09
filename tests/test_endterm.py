@@ -236,5 +236,5 @@ def test_static_site_builds_with_seven_beats():
         assert f'<span class="tag">{beat}</span>' in home
     assert home.count('<span class="num">') == 7
     assert home.count("<svg") <= 3 and home.count("<desc") == home.count("<svg")
-    for page in ["methods.html", "run.html", "data/endterm_artifact.json", "data/evidence_ledger.csv"]:
+    for page in ["dollarization.html", "methods.html", "run.html", "data/endterm_artifact.json", "data/evidence_ledger.csv"]:
         assert (ROOT / "docs" / page).exists()
