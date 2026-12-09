@@ -18,6 +18,8 @@ If `model/artifact.json` is missing or unreadable, the website shows a notice in
 
 ## Endterm: tenge or dollars (branch `endterm`)
 
+**Public website:** https://yasmin-project-data.github.io/dollarization/ (static pages in `docs/`, built by `python src/build_site.py` from `model/endterm_artifact.json`; the last stage of `python src/update.py`). The local Streamlit version stays available: `streamlit run src/endterm_app.py`.
+
 The endterm product is a deposit desk for Kazakh households: should savings go into a tenge or a dollar deposit? It keeps the dollarization work as context and as a secondary view for bank treasuries.
 
 To see the website (installs the packages the first time, then starts it from the committed artifact):
@@ -36,7 +38,7 @@ The same by hand: `pip install -r requirements.txt`, `streamlit run src/endterm_
 
 Windows note: if `git clone` stops with "Filename too long", clone into a shorter folder (for example `C:\projects`) or run `git config --global core.longpaths true` first.
 
-`python src/update.py` runs 20 stages in a safe order (cleaning, final model, backtests, artifact, ledger) and then the checks; `--fast` skips the slow first-term stages, `--list` prints the stages. The website (`src/endterm_app.py`) only reads `model/endterm_artifact.json`; the provenance of every number is in `ledger/evidence_ledger.csv`. Publication as a static public site is planned for the Final.
+`python src/update.py` runs 21 stages in a safe order (cleaning, final model, backtests, artifact, ledger, static website) and then the checks; `--fast` skips the slow first-term stages, `--list` prints the stages. The website (`src/endterm_app.py`) only reads `model/endterm_artifact.json`; the provenance of every number is in `ledger/evidence_ledger.csv`. The public static site is built from the same artifact by `src/build_site.py`.
 
 Report (draft, Word): `docs/endterm_report.docx`, built from the artifact by `docs/report_src/make_endterm_report.py` (needs `pip install python-docx`). Documents for the endterm: `DATA.md` (data audit), `prereg/prereg.md` (pre-registration), `docs/model_card.md`, `DECISIONS.md`, `REUSE.md`, `AI_USE.md`, `CONTRIBUTIONS.md`, `DECLARATION.md`, `tests/acceptance.md`. Tests: `python -m pytest`. Reproducibility of the endterm numbers: `python src/check_endterm.py` (headline within +-0.01 pp).
 

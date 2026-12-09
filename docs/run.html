@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run it yourself</title><meta name="description" content="Tenge or dollar deposit: a decision aid for Kazakh households, KBTU student project.">
+<style>
+:root{--ink:#1a1a1a;--muted:#555;--line:#e3e3e3;--bg:#fff;--soft:#f5f7f9;--blue:#0072B2;--orange:#D55E00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
+header{padding-top:18px;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:14px;padding:10px 0}
+nav a{color:var(--blue);text-decoration:none;font-weight:600}nav a[aria-current]{color:var(--ink)}
+h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}h2{font-size:1.25rem;margin:1.8em 0 .4em}
+.beat{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:8px;padding:10px 12px}.kpi b{display:block;font-size:1.45rem}.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:16px 0}figcaption{font-weight:700;margin-bottom:6px}svg{width:100%;height:auto;font-size:13px;fill:#333;max-width:680px}
+.ax{fill:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.alt{font-size:.82rem;color:var(--muted);margin:.3em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.box{border-left:6px solid var(--blue);background:var(--soft);padding:10px 14px;border-radius:4px;margin:12px 0}
+.ask{border-left-color:var(--orange)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.calc label{font-size:.88rem;color:var(--muted)}
+.calc input,.calc select{width:100%;font:inherit;padding:6px;border:1px solid #bbb;border-radius:6px}
+#result{font-size:1.05rem;margin-top:10px}code{background:var(--soft);padding:1px 4px;border-radius:3px;font-size:.9em}pre{background:var(--soft);padding:10px;overflow-x:auto;border-radius:6px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:14px 16px 30px;color:var(--muted);font-size:.85rem}
+</style></head><body>
+<header><nav aria-label="Main"><a href="index.html">Home</a><a href="methods.html">Methods and limits</a><a href="run.html" aria-current=page>Run it yourself</a></nav></header><main>
+<h1>Run it yourself</h1>
+<p>Everything on this site is rebuilt from the raw data by one command.</p>
+<h2>Windows, one command</h2>
+<pre>git clone https://github.com/Yasmin-project-data/dollarization.git
+cd dollarization
+git checkout endterm
+run_endterm.bat update</pre>
+<p><code>run_endterm.bat update</code> creates the Python environment, runs every stage
+(<code>python src/update.py</code>: data, cleaning, models, backtests, artifact and ledger, checks) and rebuilds this website
+(<code>python src/build_site.py</code>, output in <code>docs/</code>).</p>
+<h2>Any system</h2>
+<pre>pip install -r requirements.txt
+python src/update.py
+python src/build_site.py</pre>
+<h2>Update with new data (Update Drill)</h2>
+<ol><li>Put the new raw file in <code>data/raw/</code> (do not edit the old ones) and note the date in <code>data/raw/SOURCES.md</code>.</li>
+<li>Run <code>python src/update.py</code>, then <code>python src/build_site.py</code>.</li>
+<li>Check that the checks pass, write a short change note in <code>DECISIONS.md</code>, commit and push.</li></ol>
+<h2>Download the data</h2>
+<ul><li><a href="data/endterm_artifact.json">endterm_artifact.json</a>: every number on this site</li>
+<li><a href="data/evidence_ledger.csv">evidence_ledger.csv</a>: source, script and file of each number</li>
+<li><a href="data/monthly.csv">monthly.csv</a>: monthly data set (raw values)</li>
+<li><a href="data/monthly_clean.csv">monthly_clean.csv</a>: after outlier cleaning</li>
+<li><a href="data/fx_purchases.csv">fx_purchases.csv</a>: households' net dollar purchases in exchange offices</li>
+<li><a href="data/deposit_history.csv">deposit_history.csv</a>: 12-month returns of tenge and dollar deposits</li></ul>
+<h2>Sources</h2>
+<div class="tbl"><table><thead><tr><th>Source</th><th>Retrieved</th></tr></thead><tbody><tr><td>NBK, household deposits by currency</td><td>2026-10-04</td></tr><tr><td>NBK official USD/KZT rate (API)</td><td>2026-10-04</td></tr><tr><td>NBK, household deposit interest rates</td><td>2026-10-04</td></tr><tr><td>Bureau of National Statistics (Taldau), CPI</td><td>2026-10-04</td></tr><tr><td>IMF via FRED, Brent crude (POILBREUSDM)</td><td>2026-10-04</td></tr><tr><td>NBK, purchase and sale of cash foreign currency by exchange offices</td><td>TO CONFIRM (team: add the download date)</td></tr></tbody></table></div>
+</main>
+<footer>Educational project of two KBTU students (Data Analysis and Economic Forecasting). Not investment advice.
+Data to 2026-08; numbers built 2026-12-02 from
+<code>model/endterm_artifact.json</code>. Source code: <a href="https://github.com/Yasmin-project-data/dollarization/tree/endterm">https://github.com/Yasmin-project-data/dollarization</a> (branch endterm).</footer>
+</body></html>

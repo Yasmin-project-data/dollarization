@@ -52,6 +52,7 @@ STAGES = [
     ("dollarization backtest", "src/backtest.py", False),
     ("exchange-rate backtest (12 months)", "src/fx_backtest.py", False),
     ("artifact and ledger", "src/build_artifact.py", False),
+    ("static website (docs/)", "src/build_site.py", False),
 ]
 CHECKS = [
     ("endterm checks", "src/check_endterm.py"),

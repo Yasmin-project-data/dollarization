@@ -1,0 +1,12 @@
+{
+  "frozen_on": "2026-12-09",
+  "target": "Official NBK USD/KZT rate",
+  "target_date": "2026-12-11",
+  "method": "naive",
+  "last_value": 469.48,
+  "point": 469.48,
+  "lo80": 466.23,
+  "hi80": 472.05,
+  "actual": null,
+  "source": "https://nationalbank.kz/rss/get_rates.cfm?fdate=11.12.2026"
+}

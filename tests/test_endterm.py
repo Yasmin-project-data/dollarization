@@ -221,3 +221,19 @@ def test_missing_artifact_gives_a_plain_message(tmp_path, monkeypatch):
     at = run_app()
     assert not at.exception
     assert any("not found or could not be read" in e.value for e in at.error)
+
+
+# ---------------------------------------------------------------------------
+# Static website (docs/): seven beats, alt texts, no wide pages
+# ---------------------------------------------------------------------------
+
+def test_static_site_builds_with_seven_beats():
+    import subprocess, sys
+    subprocess.run([sys.executable, str(ROOT / "src" / "build_site.py")], check=True, cwd=ROOT)
+    home = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for beat in ["1 · The decision", "2 · The tension", "3 · The evidence", "4 · The forecast",
+                 "5 · The mechanism", "6 · The risk", "7 · The ask"]:
+        assert beat in home
+    assert home.count("<svg") <= 3 and home.count("<desc") == home.count("<svg")
+    for page in ["methods.html", "run.html", "data/endterm_artifact.json", "data/evidence_ledger.csv"]:
+        assert (ROOT / "docs" / page).exists()
