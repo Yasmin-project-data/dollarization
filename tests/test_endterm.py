@@ -231,9 +231,10 @@ def test_static_site_builds_with_seven_beats():
     import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / "src" / "build_site.py")], check=True, cwd=ROOT)
     home = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    for beat in ["1 · The decision", "2 · The tension", "3 · The evidence", "4 · The forecast",
-                 "5 · The mechanism", "6 · The risk", "7 · The ask"]:
-        assert beat in home
+    for beat in ["The decision", "The tension", "The evidence", "The forecast",
+                 "The mechanism", "The risk", "The ask"]:
+        assert f'<span class="tag">{beat}</span>' in home
+    assert home.count('<span class="num">') == 7
     assert home.count("<svg") <= 3 and home.count("<desc") == home.count("<svg")
     for page in ["methods.html", "run.html", "data/endterm_artifact.json", "data/evidence_ledger.csv"]:
         assert (ROOT / "docs" / page).exists()

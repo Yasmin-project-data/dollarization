@@ -2,92 +2,158 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tenge or dollars? Deposit desk</title><meta name="description" content="Tenge or dollar deposit: a decision aid for Kazakh households, KBTU student project.">
 <style>
-:root{--ink:#1a1a1a;--muted:#555;--line:#e3e3e3;--bg:#fff;--soft:#f5f7f9;--blue:#0072B2;--orange:#D55E00}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
-header{padding-top:18px;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:14px;padding:10px 0}
-nav a{color:var(--blue);text-decoration:none;font-weight:600}nav a[aria-current]{color:var(--ink)}
-h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}h2{font-size:1.25rem;margin:1.8em 0 .4em}
-.beat{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.kpi{background:var(--soft);border-radius:8px;padding:10px 12px}.kpi b{display:block;font-size:1.45rem}.kpi span{color:var(--muted);font-size:.85rem}
-figure{margin:16px 0}figcaption{font-weight:700;margin-bottom:6px}svg{width:100%;height:auto;font-size:13px;fill:#333;max-width:680px}
-.ax{fill:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.alt{font-size:.82rem;color:var(--muted);margin:.3em 0}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
-.box{border-left:6px solid var(--blue);background:var(--soft);padding:10px 14px;border-radius:4px;margin:12px 0}
-.ask{border-left-color:var(--orange)}
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.calc label{font-size:.88rem;color:var(--muted)}
-.calc input,.calc select{width:100%;font:inherit;padding:6px;border:1px solid #bbb;border-radius:6px}
-#result{font-size:1.05rem;margin-top:10px}code{background:var(--soft);padding:1px 4px;border-radius:3px;font-size:.9em}pre{background:var(--soft);padding:10px;overflow-x:auto;border-radius:6px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:14px 16px 30px;color:var(--muted);font-size:.85rem}
+:root{--ink:#14213d;--muted:#5b6475;--line:#e4e8ef;--bg:#f4f6fa;--card:#fff;--tenge:#0072B2;--usd:#D55E00;--navy:#0b2545;--green:#1b9e5a;--amber:#e69f00;--red:#c0392b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--tenge)}
+.top{background:var(--navy);color:#fff}
+.bar{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.brand{font-weight:800;margin-right:auto;letter-spacing:.02em}.brand span{color:#7cc4f2}
+.bar a{color:#cfe3f5;text-decoration:none;font-size:.92rem;font-weight:600}.bar a[aria-current]{color:#fff;border-bottom:2px solid #7cc4f2}
+main{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,#0b2545 0%,#13315c 60%,#1d4e89 100%);color:#fff;padding:34px 16px 40px}
+.hero .in{max-width:1040px;margin:0 auto}
+.hero h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.1;margin:0 0 10px}
+.hero h1 .t{color:#7cc4f2}.hero h1 .d{color:#ffb27a}
+.hero p.lead{font-size:1.08rem;max-width:640px;color:#dbe6f3;margin:0 0 22px}
+.verdict{display:inline-block;background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-size:1.05rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.verdict b{color:var(--tenge);font-size:1.5rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:1.8rem;line-height:1.1}.kpi span{font-size:.85rem;color:#cfe0f2}
+.kpi.t b{color:#7cc4f2}.kpi.d b{color:#ffb27a}
+.step{background:var(--card);border-radius:16px;padding:22px 20px;margin:22px 0;box-shadow:0 2px 10px rgba(20,33,61,.06)}
+.step h2{display:flex;gap:12px;align-items:center;font-size:1.3rem;margin:0 0 6px;line-height:1.25}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1rem}
+.tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sub{color:var(--muted);margin:0 0 14px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.who div{background:var(--bg);border-radius:12px;padding:12px 14px}.who b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.scale{position:relative;margin:58px 8px 62px;height:16px;border-radius:8px;background:linear-gradient(90deg,#d7ecfa 0%,#d7ecfa var(--be),#fde3d2 var(--be),#fde3d2 100%)}
+.mk{position:absolute;top:-8px;width:2px;height:32px;background:var(--ink)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78rem;text-align:center;line-height:1.2}
+.mk.up span{bottom:36px}.mk.dn span{top:36px}.mk b{display:block;font-size:.95rem}
+.mk.be{background:var(--usd);width:4px}.mk.be b{color:var(--usd)}
+.zones{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;font-weight:700;margin:0 8px}
+.zones .a{color:var(--tenge)}.zones .b{color:var(--usd)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+figure{margin:8px 0}figcaption{font-weight:700;font-size:1.02rem;margin-bottom:6px}
+svg{width:100%;height:auto;font-size:13px;fill:#333}.ax{fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+figure.line svg{max-width:640px}
+.hb{margin:7px 0;font-size:.88rem}.hb>div{display:flex;align-items:center;gap:8px}.hb i{display:block;height:16px;border-radius:4px}.hb b{font-size:.85rem;white-space:nowrap}
+.alt summary{font-weight:600;color:var(--muted);font-size:.8rem}
+.alt{font-size:.8rem;color:var(--muted);margin:.4em 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .big{font-size:2rem;font-weight:800;line-height:1.1}.card .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.rc{border:2px dashed var(--tenge);background:#f2f8fd}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.calc label{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:3px}
+.calc input,.calc select{width:100%;font:inherit;padding:8px;border:1px solid #c9d1dd;border-radius:8px;background:#fff}
+.res{margin-top:18px}.row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:8px 0}
+.track{background:var(--bg);border-radius:8px;height:34px;overflow:hidden}
+.fill{height:100%;border-radius:8px;color:#fff;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;transition:width .35s}
+.win{margin-top:12px;font-size:1.1rem;padding:10px 14px;border-radius:10px;background:var(--bg)}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.risk{background:#fff7f0;border-left:4px solid var(--usd);border-radius:10px;padding:10px 12px;font-size:.93rem}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--tenge)}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ask .card{border:0;background:var(--navy);color:#fff}.ask .card p{color:#dbe6f3;margin:.4em 0 0}
+.light{display:inline-flex;align-items:center;gap:8px;font-weight:800}.dot{width:14px;height:14px;border-radius:50%}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.doc h1{margin-top:26px}.doc h2{margin-top:28px}.doc section{background:#fff;border-radius:14px;padding:16px 18px;margin:16px 0}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:.9em}pre{background:#0b2545;color:#e6eef7;padding:12px;overflow-x:auto;border-radius:10px}
+footer{max-width:1040px;margin:30px auto 0;padding:18px 16px 34px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line)}
+@media (max-width:520px){.step{padding:18px 14px}.row{grid-template-columns:80px 1fr}.mk span{font-size:.7rem}.mk b{font-size:.82rem}}
 </style></head><body>
-<header><nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="methods.html">Methods and limits</a><a href="run.html">Run it yourself</a></nav></header><main>
-<h1>Tenge or dollars? Where should a household keep its savings for the next year?</h1>
-<p>A decision aid for Kazakh households choosing the currency of a 12-month deposit. Latest data: 2026-08.</p>
+<div class="top"><div class="bar"><div class="brand">TENGE <span>or</span> DOLLARS</div><nav aria-label="Main" style="display:flex;gap:16px;flex-wrap:wrap"><a href="index.html" aria-current=page>Home</a><a href="methods.html">Methods and limits</a><a href="run.html">Run it yourself</a></nav></div></div>
+<section class="hero"><div class="in">
+<h1>Save in <span class="t">tenge</span> or in <span class="d">dollars</span>?</h1>
+<p class="lead">A one-year deposit decision for Kazakh households — what ten years of data say, in one page.</p>
+<div class="verdict">The tenge deposit paid more in <b>69%</b> of years since 2016</div>
 <div class="kpis">
-<div class="kpi"><b>14.6%</b><span>tenge deposit rate (average)</span></div>
-<div class="kpi"><b>0.9%</b><span>dollar deposit rate (average)</span></div>
-<div class="kpi"><b>13.6%</b><span>tenge weakening needed for dollars to win</span></div>
-<div class="kpi"><b>69%</b><span>of past years the tenge deposit won</span></div>
-</div>
+<div class="kpi t"><b>14.6%</b><span>tenge deposit rate</span></div>
+<div class="kpi d"><b>0.9%</b><span>dollar deposit rate</span></div>
+<div class="kpi"><b>13.6%</b><span>the tenge must weaken this much for dollars to win</span></div>
+<div class="kpi"><b>4.1%</b><span>weakening in a typical year</span></div>
+</div></div></section><main>
+<section class="step"><span class="tag">The decision</span>
+<h2><span class="num">1</span>Your deposit matures. Renew in tenge or switch to dollars?</h2>
+<div class="who">
+<div><b>Who</b>A household with free savings (example: 1,000,000 tenge)</div>
+<div><b>Decision</b>12-month deposit in tenge, in dollars, or split</div>
+<div><b>Usually decided by</b>Headline rates and the feeling that "the dollar is safer"</div>
+</div></section>
 
-<h2><span class="beat">1 · The decision</span>Who decides what, and when</h2>
-<p><b>Who:</b> A Kazakhstani household with free savings (the example used is 1,000,000 tenge) that has to choose the currency of a deposit.<br><b>Decision:</b> Put a 12-month deposit in tenge or in US dollars (or split it) when the previous deposit matures.<br>
-<b>Without this page:</b> Compare the headline rates of the banks and rely on the feeling that the dollar is safer. Nobody tells them how large a depreciation they are betting on.</p>
+<section class="step"><span class="tag">The tension</span>
+<h2><span class="num">2</span>Dollars feel safe — but safety has a price</h2>
+<p class="sub">The dollar deposit wins only if the tenge weakens by more than <b>13.6%</b> within the year.</p>
+<div class="scale" style="--be:54.3%" role="img" aria-label="Scale of tenge weakening from 0 to 25 percent. Typical year 4.1%, break-even 13.6%, one year in ten 14.7%, stress shock 21.9%."><div class="mk up" style="left:16.3%"><span><b>4.1%</b>Typical year</span></div><div class="mk dn" style="left:58.7%"><span><b>14.7%</b>1 year in 10</span></div><div class="mk up be" style="left:54.3%"><span><b>13.6%</b>Break-even</span></div><div class="mk dn" style="left:87.8%"><span><b>21.9%</b>Stress shock</span></div></div>
+<div class="zones"><span class="a">← tenge deposit wins</span><span class="b">dollar deposit wins →</span></div>
+</section>
 
-<h2><span class="beat">2 · The tension</span>Dollars feel safe, but safety has a price</h2>
-<p>A dollar deposit pays 0.9% and a tenge deposit 14.6%. The dollar deposit pays more
-only if the tenge weakens by more than <b>13.6%</b> within the year. Since 2016 the median 12-month
-weakening was 4.1%; more than 14.7% happened in only one year in ten.</p>
+<section class="step"><span class="tag">The evidence</span>
+<h2><span class="num">3</span>Ten years of data point the same way</h2>
+<figure class="line"><figcaption>Tenge deposit beat the dollar deposit in 69% of years</figcaption><svg viewBox="0 0 480 270" role="img" aria-labelledby="t140525544197264 d140525544197264" style="font-size:15px"><title id="t140525544197264">Tenge deposit beat the dollar deposit in 69% of years</title><desc id="d140525544197264">Two lines: the 12-month return of a tenge deposit and of a dollar deposit valued in tenge, by month of opening (2016-01 to 2025-08). The tenge line is above the dollar line most of the time; the dollar line jumps above it only before large devaluations.</desc><text x="2" y="14" class="ax">Return over 12 months, %</text><line x1="34" x2="472" y1="240.0" y2="240.0" stroke="#e5e5e5"/><text x="28" y="244.0" text-anchor="end">-20</text><line x1="34" x2="472" y1="192.0" y2="192.0" stroke="#e5e5e5"/><text x="28" y="196.0" text-anchor="end">-10</text><line x1="34" x2="472" y1="144.0" y2="144.0" stroke="#e5e5e5"/><text x="28" y="148.0" text-anchor="end">0</text><line x1="34" x2="472" y1="96.0" y2="96.0" stroke="#e5e5e5"/><text x="28" y="100.0" text-anchor="end">10</text><line x1="34" x2="472" y1="48.0" y2="48.0" stroke="#e5e5e5"/><text x="28" y="52.0" text-anchor="end">20</text><line x1="34" x2="472" y1="144.0" y2="144.0" stroke="#6b6b6b" stroke-dasharray="3 3"/><text x="79.7" y="258" text-anchor="middle">2017</text><text x="216.8" y="258" text-anchor="middle">2020</text><text x="353.9" y="258" text-anchor="middle">2023</text><polyline fill="none" stroke="#0072B2" stroke-width="2" points="34.0,101.8 37.8,90.2 41.6,87.4 45.4,87.4 49.2,85.9 53.0,90.2 56.9,86.9 60.7,86.4 64.5,90.2 68.3,86.4 72.1,84.0 75.9,86.4 79.7,85.0 83.5,87.4 87.3,85.9 91.1,86.4 94.9,86.4 98.7,85.9 102.6,86.9 106.4,86.9 110.2,86.9 114.0,88.8 117.8,94.6 121.6,93.6 125.4,92.6 129.2,94.6 133.0,95.5 136.8,94.6 140.6,96.5 144.5,96.0 148.3,96.5 152.1,97.4 155.9,96.5 159.7,98.4 163.5,97.4 167.3,97.4 171.1,98.4 174.9,100.3 178.7,99.4 182.5,97.4 186.3,99.8 190.2,99.4 194.0,97.9 197.8,99.8 201.6,99.8 205.4,100.3 209.2,100.8 213.0,101.8 216.8,99.8 220.6,101.8 224.4,100.8 228.2,96.5 232.1,95.0 235.9,97.0 239.7,96.5 243.5,97.0 247.3,97.4 251.1,98.9 254.9,99.4 258.7,99.8 262.5,98.9 266.3,101.3 270.1,99.4 273.9,101.3 277.8,102.7 281.6,104.2 285.4,103.2 289.2,104.6 293.0,104.6 296.8,103.7 300.6,103.7 304.4,105.6 308.2,103.7 312.0,103.2 315.8,96.5 319.7,93.1 323.5,91.2 327.3,89.3 331.1,87.4 334.9,86.4 338.7,85.4 342.5,83.5 346.3,81.6 350.1,80.2 353.9,78.2 357.7,79.2 361.5,79.2 365.4,77.3 369.2,77.8 373.0,76.8 376.8,77.3 380.6,77.3 384.4,76.8 388.2,76.8 392.0,77.3 395.8,78.2 399.6,76.8 403.4,78.7 407.3,77.8 411.1,78.2 414.9,78.7 418.7,78.7 422.5,79.2 426.3,79.2 430.1,79.7 433.9,80.2 437.7,80.6 441.5,80.6 445.3,79.2 449.1,80.2 453.0,78.7 456.8,76.8 460.6,75.8 464.4,75.8 468.2,75.4 472.0,75.4"/><polyline fill="none" stroke="#D55E00" stroke-width="2" points="34.0,180.7 37.8,182.4 41.6,170.8 45.4,150.1 49.2,167.0 53.0,155.5 56.9,166.7 60.7,136.3 64.5,122.3 68.3,130.3 72.1,143.6 75.9,132.9 79.7,138.7 83.5,122.7 87.3,126.5 91.1,111.4 94.9,102.8 98.7,103.0 102.6,102.4 106.4,91.9 110.2,103.0 114.0,83.2 117.8,75.3 121.6,57.4 125.4,45.6 129.2,46.1 133.0,40.6 136.8,53.7 140.6,60.4 144.5,78.3 148.3,83.1 152.1,103.1 155.9,102.8 159.7,109.9 163.5,117.5 167.3,141.6 171.1,139.0 174.9,133.3 178.7,51.9 182.5,78.9 186.3,99.8 190.2,108.5 194.0,96.0 197.8,97.8 201.6,86.3 205.4,83.1 209.2,90.5 213.0,86.8 216.8,79.5 220.6,91.9 224.4,164.4 228.2,140.1 232.1,119.4 235.9,109.4 239.7,131.2 243.5,130.8 247.3,143.1 251.1,145.4 254.9,127.9 258.7,126.6 262.5,128.7 266.3,81.5 270.1,99.0 273.9,118.1 277.8,140.3 281.6,97.5 285.4,79.6 289.2,91.0 293.0,80.9 296.8,94.4 300.6,100.9 304.4,105.4 308.2,111.1 312.0,158.8 315.8,150.9 319.7,132.6 323.5,117.9 327.3,151.6 331.1,173.4 334.9,146.6 338.7,142.6 342.5,134.6 346.3,149.8 350.1,148.1 353.9,152.5 357.7,137.3 361.5,141.5 365.4,152.9 369.2,142.6 373.0,121.2 376.8,105.8 380.6,118.5 384.4,134.8 388.2,122.7 392.0,84.6 395.8,66.2 399.6,62.8 403.4,85.8 407.3,78.3 411.1,61.9 414.9,67.8 418.7,89.4 422.5,67.4 426.3,82.5 430.1,69.4 433.9,98.4 437.7,138.4 441.5,159.1 445.3,156.7 449.1,143.5 453.0,160.7 456.8,187.7 460.6,162.8 464.4,171.4 468.2,203.3 472.0,206.0"/></svg><div class="legend"><span><i style="background:#0072B2"></i>Tenge deposit</span><span><i style="background:#D55E00"></i>Dollar deposit, in tenge</span></div><details class="alt"><summary>Chart description</summary>Two lines: the 12-month return of a tenge deposit and of a dollar deposit valued in tenge, by month of opening (2016-01 to 2025-08). The tenge line is above the dollar line most of the time; the dollar line jumps above it only before large devaluations.</details></figure>
+<div class="grid2"><figure role="img" aria-label="Always tenge lost least: 1.2% vs 6.8% for always dollars. Bars: mean regret (loss against the better deposit, % of the amount) of each strategy for a household whose goal is in tenge, 12-month deposits opened 2016-01 to 2025-08. The shortest bars are &#x27;always tenge&#x27; and &#x27;follow the naive forecast&#x27;."><figcaption>Always tenge lost least: 1.2% vs 6.8% for always dollars</figcaption><div class="hb"><span>always tenge deposit</span><div><i style="width:15.4%;background:#0072B2"></i><b>1.17%</b></div></div><div class="hb"><span>follow forecast: naive</span><div><i style="width:15.4%;background:#0072B2"></i><b>1.17%</b></div></div><div class="hb"><span>follow forecast: drift60</span><div><i style="width:40.5%;background:#a9c2d6"></i><b>3.06%</b></div></div><div class="hb"><span>follow forecast: ar1</span><div><i style="width:51.2%;background:#a9c2d6"></i><b>3.88%</b></div></div><div class="hb"><span>follow forecast: drift12</span><div><i style="width:60.2%;background:#a9c2d6"></i><b>4.56%</b></div></div><div class="hb"><span>always dollar deposit</span><div><i style="width:89.3%;background:#a9c2d6"></i><b>6.76%</b></div></div><details class="alt"><summary>Chart description</summary>Bars: mean regret (loss against the better deposit, % of the amount) of each strategy for a household whose goal is in tenge, 12-month deposits opened 2016-01 to 2025-08. The shortest bars are &#x27;always tenge&#x27; and &#x27;follow the naive forecast&#x27;.</details></figure><figure role="img" aria-label="Nobody beat &#x27;the rate stays put&#x27; (best other: 1.29× its error). Bars: 12-month forecast error (RMSE) of each method divided by the naive error, 116 monthly origins. Naive is 1.00; every other method is above 1, so worse."><figcaption>Nobody beat &#x27;the rate stays put&#x27; (best other: 1.29× its error)</figcaption><div class="hb"><span>naive</span><div><i style="width:35.3%;background:#0072B2"></i><b>1.00×</b></div></div><div class="hb"><span>ar1</span><div><i style="width:45.5%;background:#a9c2d6"></i><b>1.29×</b></div></div><div class="hb"><span>drift60</span><div><i style="width:48.4%;background:#a9c2d6"></i><b>1.37×</b></div></div><div class="hb"><span>drift12</span><div><i style="width:89.3%;background:#a9c2d6"></i><b>2.53×</b></div></div><details class="alt"><summary>Chart description</summary>Bars: 12-month forecast error (RMSE) of each method divided by the naive error, 116 monthly origins. Naive is 1.00; every other method is above 1, so worse.</details></figure></div>
+</section>
 
-<h2><span class="beat">3 · The evidence</span>What the last ten years show</h2>
-<figure><figcaption>The tenge deposit beat the dollar deposit in 69% of 12-month windows</figcaption><svg viewBox="0 0 420 260" role="img" aria-labelledby="t139846745215184 d139846745215184"><title id="t139846745215184">The tenge deposit beat the dollar deposit in 69% of 12-month windows</title><desc id="d139846745215184">Two lines: the 12-month return of a tenge deposit and of a dollar deposit valued in tenge, by month of opening (2016-01 to 2025-08). The tenge line is above the dollar line most of the time; the dollar line jumps above it only before large devaluations.</desc><text x="2" y="12" class="ax">Return over 12 months, %</text><line x1="34" x2="412" y1="230.0" y2="230.0" stroke="#e5e5e5"/><text x="28" y="234.0" text-anchor="end">-20</text><line x1="34" x2="412" y1="183.8" y2="183.8" stroke="#e5e5e5"/><text x="28" y="187.8" text-anchor="end">-10</text><line x1="34" x2="412" y1="137.6" y2="137.6" stroke="#e5e5e5"/><text x="28" y="141.6" text-anchor="end">0</text><line x1="34" x2="412" y1="91.3" y2="91.3" stroke="#e5e5e5"/><text x="28" y="95.3" text-anchor="end">10</text><line x1="34" x2="412" y1="45.1" y2="45.1" stroke="#e5e5e5"/><text x="28" y="49.1" text-anchor="end">20</text><line x1="34" x2="412" y1="137.6" y2="137.6" stroke="#6b6b6b" stroke-dasharray="3 3"/><text x="73.4" y="248" text-anchor="middle">2017</text><text x="191.8" y="248" text-anchor="middle">2020</text><text x="310.1" y="248" text-anchor="middle">2023</text><polyline fill="none" stroke="#0072B2" stroke-width="2" points="34.0,96.9 37.3,85.8 40.6,83.0 43.9,83.0 47.1,81.6 50.4,85.8 53.7,82.6 57.0,82.1 60.3,85.8 63.6,82.1 66.9,79.8 70.2,82.1 73.4,80.7 76.7,83.0 80.0,81.6 83.3,82.1 86.6,82.1 89.9,81.6 93.2,82.6 96.5,82.6 99.7,82.6 103.0,84.4 106.3,89.9 109.6,89.0 112.9,88.1 116.2,89.9 119.5,90.9 122.7,89.9 126.0,91.8 129.3,91.3 132.6,91.8 135.9,92.7 139.2,91.8 142.5,93.6 145.8,92.7 149.0,92.7 152.3,93.6 155.6,95.5 158.9,94.6 162.2,92.7 165.5,95.0 168.8,94.6 172.1,93.2 175.3,95.0 178.6,95.0 181.9,95.5 185.2,96.0 188.5,96.9 191.8,95.0 195.1,96.9 198.3,96.0 201.6,91.8 204.9,90.4 208.2,92.3 211.5,91.8 214.8,92.3 218.1,92.7 221.4,94.1 224.6,94.6 227.9,95.0 231.2,94.1 234.5,96.4 237.8,94.6 241.1,96.4 244.4,97.8 247.7,99.2 250.9,98.3 254.2,99.7 257.5,99.7 260.8,98.7 264.1,98.7 267.4,100.6 270.7,98.7 273.9,98.3 277.2,91.8 280.5,88.6 283.8,86.7 287.1,84.9 290.4,83.0 293.7,82.1 297.0,81.2 300.2,79.3 303.5,77.5 306.8,76.1 310.1,74.2 313.4,75.2 316.7,75.2 320.0,73.3 323.3,73.8 326.5,72.8 329.8,73.3 333.1,73.3 336.4,72.8 339.7,72.8 343.0,73.3 346.3,74.2 349.5,72.8 352.8,74.7 356.1,73.8 359.4,74.2 362.7,74.7 366.0,74.7 369.3,75.2 372.6,75.2 375.8,75.6 379.1,76.1 382.4,76.5 385.7,76.5 389.0,75.2 392.3,76.1 395.6,74.7 398.9,72.8 402.1,71.9 405.4,71.9 408.7,71.5 412.0,71.5"/><polyline fill="none" stroke="#D55E00" stroke-width="2" points="34.0,172.8 37.3,174.5 40.6,163.3 43.9,143.4 47.1,159.7 50.4,148.6 53.7,159.5 57.0,130.2 60.3,116.7 63.6,124.4 66.9,137.2 70.2,126.9 73.4,132.5 76.7,117.1 80.0,120.7 83.3,106.2 86.6,97.9 89.9,98.1 93.2,97.5 96.5,87.3 99.7,98.1 103.0,79.0 106.3,71.4 109.6,54.2 112.9,42.8 116.2,43.3 119.5,38.0 122.7,50.6 126.0,57.1 129.3,74.3 132.6,78.9 135.9,98.1 139.2,97.9 142.5,104.7 145.8,112.1 149.0,135.2 152.3,132.7 155.6,127.2 158.9,48.9 162.2,74.9 165.5,95.0 168.8,103.4 172.1,91.3 175.3,93.1 178.6,82.0 181.9,78.9 185.2,86.1 188.5,82.5 191.8,75.4 195.1,87.4 198.3,157.2 201.6,133.8 204.9,113.9 208.2,104.3 211.5,125.3 214.8,124.8 218.1,136.6 221.4,138.9 224.6,122.1 227.9,120.8 231.2,122.8 234.5,77.4 237.8,94.2 241.1,112.6 244.4,134.0 247.7,92.7 250.9,75.5 254.2,86.5 257.5,76.8 260.8,89.8 264.1,96.1 267.4,100.4 270.7,105.8 273.9,151.8 277.2,144.2 280.5,126.5 283.8,112.4 287.1,144.8 290.4,165.9 293.7,140.0 297.0,136.2 300.2,128.5 303.5,143.2 306.8,141.6 310.1,145.8 313.4,131.1 316.7,135.2 320.0,146.1 323.3,136.2 326.5,115.6 329.8,100.8 333.1,113.0 336.4,128.7 339.7,117.0 343.0,80.4 346.3,62.6 349.5,59.4 352.8,81.5 356.1,74.3 359.4,58.5 362.7,64.2 366.0,85.0 369.3,63.7 372.6,78.3 375.8,65.7 379.1,93.7 382.4,132.2 385.7,152.1 389.0,149.8 392.3,137.1 395.6,153.7 398.9,179.6 402.1,155.7 405.4,163.9 408.7,194.6 412.0,197.3"/></svg><div class="legend"><span><i style="background:#0072B2"></i>Tenge deposit</span><span><i style="background:#D55E00"></i>Dollar deposit, in tenge</span></div><p class="alt">Two lines: the 12-month return of a tenge deposit and of a dollar deposit valued in tenge, by month of opening (2016-01 to 2025-08). The tenge line is above the dollar line most of the time; the dollar line jumps above it only before large devaluations.</p></figure>
-<figure><figcaption>Keeping savings in tenge cost least: 1.2% of the amount on average, against 6.8% for always dollars</figcaption><svg viewBox="0 0 420 282" role="img" aria-labelledby="t139846746206928 d139846746206928"><title id="t139846746206928">Keeping savings in tenge cost least: 1.2% of the amount on average, against 6.8% for always dollars</title><desc id="d139846746206928">Bars: mean regret (loss against the better deposit, % of the amount) of each strategy for a household whose goal is in tenge, 12-month deposits opened 2016-01 to 2025-08. The shortest bars are &#x27;always tenge&#x27; and &#x27;follow the naive forecast&#x27;.</desc><text x="2" y="18">always tenge deposit</text><rect x="2" y="22" width="49.6" height="16" fill="#0072B2" rx="2"/><text x="56.6" y="36">1.17%</text><text x="2" y="64">follow forecast: naive</text><rect x="2" y="68" width="49.6" height="16" fill="#0072B2" rx="2"/><text x="56.6" y="82">1.17%</text><text x="2" y="110">follow forecast: drift60</text><rect x="2" y="114" width="130.1" height="16" fill="#9cb8cc" rx="2"/><text x="137.1" y="128">3.06%</text><text x="2" y="156">follow forecast: ar1</text><rect x="2" y="160" width="164.6" height="16" fill="#9cb8cc" rx="2"/><text x="171.6" y="174">3.88%</text><text x="2" y="202">follow forecast: drift12</text><rect x="2" y="206" width="193.5" height="16" fill="#9cb8cc" rx="2"/><text x="200.5" y="220">4.56%</text><text x="2" y="248">always dollar deposit</text><rect x="2" y="252" width="287.0" height="16" fill="#9cb8cc" rx="2"/><text x="294.0" y="266">6.76%</text></svg><p class="alt">Bars: mean regret (loss against the better deposit, % of the amount) of each strategy for a household whose goal is in tenge, 12-month deposits opened 2016-01 to 2025-08. The shortest bars are &#x27;always tenge&#x27; and &#x27;follow the naive forecast&#x27;.</p></figure>
-<figure><figcaption>No method forecast the exchange rate better than &#x27;it stays where it is&#x27; (best other: 1.29 times its error)</figcaption><svg viewBox="0 0 420 190" role="img" aria-labelledby="t139846745290704 d139846745290704"><title id="t139846745290704">No method forecast the exchange rate better than &#x27;it stays where it is&#x27; (best other: 1.29 times its error)</title><desc id="d139846745290704">Bars: 12-month forecast error (RMSE) of each method divided by the naive error, 116 monthly origins. Naive is 1.00; every other method is above 1, so worse.</desc><text x="2" y="18">naive</text><rect x="2" y="22" width="113.4" height="16" fill="#0072B2" rx="2"/><text x="120.4" y="36">1.00×</text><text x="2" y="64">ar1</text><rect x="2" y="68" width="146.4" height="16" fill="#9cb8cc" rx="2"/><text x="153.4" y="82">1.29×</text><text x="2" y="110">drift60</text><rect x="2" y="114" width="155.6" height="16" fill="#9cb8cc" rx="2"/><text x="162.6" y="128">1.37×</text><text x="2" y="156">drift12</text><rect x="2" y="160" width="287.0" height="16" fill="#9cb8cc" rx="2"/><text x="294.0" y="174">2.53×</text></svg><p class="alt">Bars: 12-month forecast error (RMSE) of each method divided by the naive error, 116 monthly origins. Naive is 1.00; every other method is above 1, so worse.</p></figure>
+<section class="step"><span class="tag">The forecast</span>
+<h2><span class="num">4</span>Our forecast, frozen before the outcome</h2>
+<div class="cards">
+<div class="card"><div class="lbl">USD/KZT in 2027-08</div><div class="big">464.8</div>
+80% range 442–533 · naive forecast, its range held in 79% of past months ·
+<a href="https://github.com/Yasmin-project-data/dollarization/blob/endterm/prereg/prereg.md">pre-registration</a></div>
+<div class="card rc"><div class="lbl">Reality Check · USD/KZT on 2026-12-11</div><div class="big">469.48</div>
+80% range 466.23–472.05 · frozen 2026-12-09 ·
+<a href="https://github.com/Yasmin-project-data/dollarization/blob/endterm/prereg/reality_check.md">record</a><br><b>Result: not published yet — added here unchanged, close or not.</b></div>
+</div></section>
 
-<h2><span class="beat">4 · The forecast</span>What we expect, frozen before the outcome</h2>
-<p><b>12 months ahead</b> (frozen in <a href="https://github.com/Yasmin-project-data/dollarization/blob/endterm/prereg/prereg.md">prereg/prereg.md</a>): from the end of
-2026-08 to 2027-08, the naive forecast is 464.8 KZT per USD,
-80% interval 442 to 533. Its interval held the outcome in
-79% of past months.</p>
-<div class="box"><b>Reality Check.</b> Frozen on 2026-12-09 (commit time in
-<a href="https://github.com/Yasmin-project-data/dollarization/blob/endterm/prereg/reality_check.md">prereg/reality_check.md</a>): official USD/KZT rate for
-2026-12-11: forecast <b>469.48</b>, 80% interval 466.23 to 472.05
-(naive, last known 469.48).<br>
-Result: not published yet; it will be added here unchanged, whether the forecast is close or not.</div>
-
-<h2><span class="beat">5 · The mechanism</span>Try your own numbers</h2>
-<p>Plain arithmetic: the dollar deposit wins only when the tenge weakens by more than the break-even.</p>
+<section class="step"><span class="tag">The mechanism</span>
+<h2><span class="num">5</span>Try it with your own numbers</h2>
 <form class="calc" oninput="calc()" onsubmit="return false">
 <div><label for="amt">Amount, tenge</label><input id="amt" type="number" min="10000" step="100000" value="1000000"></div>
 <div><label for="mon">Months</label><input id="mon" type="number" min="1" max="12" value="12"></div>
-<div><label for="rk">Tenge rate, % a year</label><input id="rk" type="number" step="0.1" value="14.6"></div>
-<div><label for="rf">Dollar rate, % a year</label><input id="rf" type="number" step="0.1" value="0.9"></div>
-<div style="grid-column:1/-1"><label for="sc">Tenge change over the term (past 12-month quantiles)</label>
+<div><label for="rk">Tenge rate, %</label><input id="rk" type="number" step="0.1" value="14.6"></div>
+<div><label for="rf">Dollar rate, %</label><input id="rf" type="number" step="0.1" value="0.9"></div>
+<div style="grid-column:1/-1"><label for="sc">What happens to the tenge?</label>
 <select id="sc" onchange="document.getElementById('ch').value=this.value;calc()"><option value="-5.00">Tenge strengthens (p10): -5.0%</option><option value="4.07" selected>Baseline (median): +4.1%</option><option value="14.68">Tenge weakens (p90): +14.7%</option><option value="21.94">STRESS: shock in month 1: +21.9%</option></select></div>
-<div><label for="ch">or your own: tenge change, % (+ = weaker)</label><input id="ch" type="number" step="0.5" value="4.07"></div>
+<div><label for="ch">Or type your own, % (+ = weaker)</label><input id="ch" type="number" step="0.5" value="4.07"></div>
 </form>
-<p id="result" aria-live="polite"></p>
+<div class="res" aria-live="polite">
+<div class="row"><b style="color:var(--tenge)">Tenge</b><div class="track"><div id="bk" class="fill" style="background:var(--tenge)"></div></div></div>
+<div class="row"><b style="color:var(--usd)">Dollars</b><div class="track"><div id="bu" class="fill" style="background:var(--usd)"></div></div></div>
+<div id="win" class="win"></div></div>
 <script>
 function calc(){var a=+amt.value,m=+mon.value,rk=+document.getElementById('rk').value,rf=+document.getElementById('rf').value,c=+ch.value;
-var gk=1+rk/100*m/12,gf=1+rf/100*m/12,k=a*gk,u=a*gf*(1+c/100),be=(gk/gf-1)*100,f=function(x){return Math.round(x).toLocaleString('en-US')};
-result.innerHTML='Tenge deposit: <b>'+f(k)+' KZT</b> · Dollar deposit: <b>'+f(u)+' KZT</b><br>Better: <b>'+(u>k?'dollar':'tenge')+
-' deposit</b> by '+f(Math.abs(u-k))+' KZT. Break-even weakening: <b>'+be.toFixed(1)+'%</b>.';}calc();
-</script>
+var gk=1+rk/100*m/12,gf=1+rf/100*m/12,k=a*gk,u=a*gf*(1+c/100),be=(gk/gf-1)*100,mx=Math.max(k,u)||1,f=function(x){return Math.round(x).toLocaleString('en-US')};
+bk.style.width=(100*k/mx)+'%';bu.style.width=(100*u/mx)+'%';bk.textContent=f(k)+' ₸';bu.textContent=f(u)+' ₸';
+win.innerHTML='<b>'+(u>k?'Dollar':'Tenge')+' deposit wins</b> by '+f(Math.abs(u-k))+' ₸ · break-even weakening '+be.toFixed(1)+'%';}calc();
+</script></section>
 
-<h2><span class="beat">6 · The risk</span>When this advice is wrong</h2>
-<p>Regret = what the household loses compared with the better deposit, in percent of the amount. In the backtest the rule &#x27;always tenge&#x27; lost on average 1.2% of the amount and &#x27;always dollars&#x27; 6.8%; in the worst window the wrong choice cost 11.4% (tenge deposit when the dollar won) and 27.2% (dollar deposit when the tenge won).</p>
-<ul><li>The dollarization nowcast is lower in error than the naive forecast but not significantly (Diebold-Mariano p = 0.14).</li><li>No exchange-rate method beat the naive &#x27;no change&#x27; forecast at 12 months (best ratio 1.29).</li><li>Residual tests of the final model failed at 5%: Ljung-Box (4 lags), Jarque-Bera.</li><li>The nowcast was worse than naive in 2019, 2025.</li>
-<li>Rates are National Bank averages, not a bank's offer; no exchange spread, tax or deposit-insurance limit.</li>
-<li>The 12-month windows overlap: about ten independent years, not 116 observations.</li></ul>
+<section class="step"><span class="tag">The risk</span>
+<h2><span class="num">6</span>When this advice goes wrong</h2>
+<div class="cards">
+<div class="card"><div class="lbl">Worst year for "always tenge"</div><div class="big" style="color:var(--usd)">−11.4%</div>of the amount, when a sharp devaluation hit</div>
+<div class="card"><div class="lbl">Worst year for "always dollars"</div><div class="big" style="color:var(--usd)">−27.2%</div>of the amount, when the tenge held</div>
+</div>
+<details><summary>What this page cannot tell you</summary><div class="risks" style="margin-top:10px">
+<div class="risk">The dollarization nowcast is lower in error than the naive forecast but not significantly (Diebold-Mariano p = 0.14).</div><div class="risk">No exchange-rate method beat the naive &#x27;no change&#x27; forecast at 12 months (best ratio 1.29).</div><div class="risk">Residual tests of the final model failed at 5%: Ljung-Box (4 lags), Jarque-Bera.</div><div class="risk">The nowcast was worse than naive in 2019, 2025.</div>
+<div class="risk">Rates are National Bank averages, not a bank's offer; no exchange spread, tax or insurance limit.</div>
+<div class="risk">12-month windows overlap: about ten independent years, not 116 observations.</div>
+</div></details></section>
 
-<h2><span class="beat">7 · The ask</span>What we ask you to do</h2>
-<div class="box ask"><b>Households:</b> before renewing a deposit, ask yourself whether you really expect the tenge to weaken by more
-than 13.6% this year. If not, the tenge deposit has paid more in 69% of past years.
-If you need dollars for a known payment, keep that part in dollars and the rest in tenge.<br>
-<b>Bank treasuries (secondary view):</b> the dollarization signal for 2026-08 is
-<b>No signal</b>: Normal month. No change to the foreign-currency liquidity buffer is needed. (rule in <a href="methods.html#treasury">Methods</a>).</div>
+<section class="step"><span class="tag">The ask</span>
+<h2><span class="num">7</span>What we ask you to do</h2>
+<div class="ask">
+<div class="card"><div class="lbl" style="color:#9fc6e8">Households</div><div style="font-size:1.15rem;font-weight:800;margin-top:4px">Expect less than 13.6% weakening? Choose tenge.</div>
+<p>Keep in dollars only what you will pay in dollars (travel, tuition).</p></div>
+<div class="card"><div class="lbl" style="color:#9fc6e8">Bank treasuries · 2026-08</div>
+<div class="light" style="font-size:1.15rem;margin-top:4px"><span class="dot" style="background:var(--green)"></span>No signal</div>
+<p>Normal month. No change to the foreign-currency liquidity buffer is needed. <a style="color:#7cc4f2" href="methods.html#treasury">Rule</a></p></div>
+</div></section>
 </main>
 <footer>Educational project of two KBTU students (Data Analysis and Economic Forecasting). Not investment advice.
 Data to 2026-08; numbers built 2026-12-02 from
